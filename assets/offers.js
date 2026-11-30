@@ -132,7 +132,7 @@
       price: [
         { label: '90-day pilot implementation', amount: '$200 an hour' }
       ],
-      note: 'The work is priced at $200 an hour from the realistic hours required to perform it. Each quote lists the hours and the total before work starts. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200.',
+      note: 'The work is priced at $200 an hour from the realistic hours required to perform it. Each quote lists the hours and the total before work starts. Every package is built from our $200 an hour rate. Other work is quoted per job at $200 an hour, with travel at actual cost. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -150,7 +150,7 @@
       price: [
         { label: 'Fractional Executive seat', amount: '$200 an hour' }
       ],
-      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200.',
+      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. Every package is built from our $200 an hour rate. Other work is quoted per job at $200 an hour, with travel at actual cost. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
