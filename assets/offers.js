@@ -7,7 +7,7 @@
   'use strict';
 
   var BOOK = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-  var EXTRA = 'Additional work you ask for beyond the package is billed at $200 an hour.';
+  var EXTRA = 'Additional work you ask for beyond the quoted scope is billed at $200 an hour.';
   var TRAVEL = 'Travel time, mileage, lodging and meals are invoiced at actual cost and are not built into the price.';
 
   // price rows: { label, amount }. Edit amounts here and every page updates.
@@ -29,7 +29,6 @@
     analysis: {
       title: 'Operational Health Analysis',
       lead: 'This is a remote review of one branch. There is no onsite visit.',
-      // NAME-PLACEHOLDER: "Operational Health Analysis" is a placeholder name until Daniel confirms it.
       steps: [
         { h: 'Send your reports', t: 'You send your P&L and the standard service and parts reports for the branch from your dealer system.' },
         { h: 'We review the numbers', t: 'HEDS reviews the branch reports remotely against our benchmarks and identifies where performance is falling short.' },
@@ -38,7 +37,7 @@
       deliver: 'Your branch performance against HEDS benchmarks, a projection of what closing each gap is worth in dollars calculated from your own numbers, and a written report with recommendations for the branch.',
       see: { links: [{ t: 'Dealer KPI Library', h: 'dealer-kpi-library.html' }], then: 'then, when findings are presented, talk about the ', next: { t: '90-day pilot implementation', h: 'index.html#pilot' } },
       price: [ { label: 'Operational Health Analysis, one branch, remote', amount: '$1,200' } ],
-      note: 'If you want an onsite review, the Single Location Audit is the onsite option. If you book the $3,200 Single Location Audit within 30 days, your $1,200 is credited toward it, so you pay $2,000 more. The credit applies once.',
+      note: 'If you want an onsite review, the Single Location Audit is the onsite option. If you book the $1,600 Single Location Audit within 30 days, your $1,200 is credited toward it, so you pay $400 more. The credit applies once.',
       extra: true, travel: false,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -55,8 +54,8 @@
       deliver: 'A findings report with dollar quantified leaks, a department by department scorecard against industry benchmarks, and a prioritized fix list ranked by dollar impact and ease of implementation.',
       see: { links: [{ t: 'Due Diligence Scorecard', h: 'due-diligence-scorecard.html' }], then: 'then book the ', next: { t: 'Operational Health Analysis', h: 'index.html#health-analysis' } },
       price: [
-        { label: 'Single Location Audit, 1 day', amount: '$3,200' },
-        { label: 'Full Branch Audit, 2 days', amount: '$5,600' },
+        { label: 'Single Location Audit, 8 hours', amount: '$1,600' },
+        { label: 'Full Branch Audit, 16 hours', amount: '$3,200' },
         { label: 'Multi Branch Audit, 1 day per site', amount: '$2,800 per site' },
         { label: 'Multi Branch Audit, 2 days per site', amount: '$4,800 per site' },
         { label: 'Acquisition Due Diligence, 3 days', amount: '$8,000' },
@@ -110,7 +109,6 @@
         { h: 'HEDS reads the record', t: 'HEDS works out utilization, availability, cost per operating hour and repair and maintenance cost against replacement value, and reviews preventive maintenance compliance and the causes of downtime.' },
         { h: 'You decide', t: 'You use the findings to decide whether to repair, rebuild, replace, rent or buy.' }
       ],
-      // DELIVERABLE-TBC: Daniel to confirm the package name, scope and report format for fleet owners.
       deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
       see: { links: [{ t: 'fleet KPI table', h: 'fleet-owners.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
       price: [ { label: 'Rate, quoted from the realistic hours required', amount: '$200 an hour' } ],
@@ -133,7 +131,7 @@
       price: [
         { label: '90-day pilot implementation', amount: '$200 an hour' }
       ],
-      note: 'The work is priced at $200 an hour from the realistic hours required to perform it. Each quote lists the hours and the total before work starts. Every package is built from our $200 an hour rate. Other work is quoted per job at $200 an hour, with travel at actual cost. For example, one-off work that takes 16 hours is quoted at $3,200, which is 16 hours at $200 an hour.',
+      note: 'The work is priced at $200 an hour from the realistic hours required to perform it. Each quote lists the hours and the total before work starts. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -151,7 +149,7 @@
       price: [
         { label: 'Fractional Executive seat', amount: '$200 an hour' }
       ],
-      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. Every package is built from our $200 an hour rate. Other work is quoted per job at $200 an hour, with travel at actual cost. For example, one-off work that takes 16 hours is quoted at $3,200, which is 16 hours at $200 an hour.',
+      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
