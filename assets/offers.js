@@ -113,7 +113,8 @@
       // DELIVERABLE-TBC: Daniel to confirm the package name, scope and report format for fleet owners.
       deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
       see: { links: [{ t: 'fleet KPI table', h: 'fleet-owners.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
-      price: [ { label: 'Fleet owner package, up to 25 machines', amount: '$3,200' } ],
+      price: [ { label: 'Rate, quoted from the realistic hours required', amount: '$200 an hour' } ],
+      note: 'Each service is priced from the realistic hours required to perform it, and the quote lists the hours and the total before work starts. There is no set package or project price. The estimated hours for each fleet service are on the fleet owners page.',
       extra: true, travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
