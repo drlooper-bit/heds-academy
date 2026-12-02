@@ -41,7 +41,7 @@
       'Annual owning costs plus annual operating costs, divided by annual operating hours. Owning costs are the fixed costs, such as purchase price less residual value, interest, insurance and taxes. Operating costs are fuel, wear parts, preventive maintenance and repairs.',
       '',
       [S.ce],
-      'It is the number that belongs in a bid and in a keep, sell or rent decision. A machine that sits spreads its fixed cost over fewer hours, so its cost per hour climbs.'],
+      'It is the number that belongs in a bid and in a keep, sell or rent decision. A machine that sits spreads its fixed cost over fewer hours, so its cost per hour climbs. Fleet operating cost is also used to compare OEMs and show which brand delivers the best uptime and the lowest cost of ownership.'],
     ['Repair and Maintenance Cost as a Percent of Estimated Replacement Value',
       'Equipment repair and maintenance costs divided by estimated replacement value, times 100. Estimated replacement value is what it would cost to replace the asset with an equivalent one.',
       'Comparator survey results for 2026: top quarter spend 8% or less of replacement value, bottom quarter spend 21% or more. These are survey results, not HEDS targets.',
