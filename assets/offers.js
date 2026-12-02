@@ -37,7 +37,7 @@
       deliver: 'Your branch performance against HEDS benchmarks, a projection of what closing each gap is worth in dollars calculated from your own numbers, and a written report with recommendations for the branch.',
       see: { links: [{ t: 'Dealer KPI Library', h: 'dealer-kpi-library.html' }], then: 'then, when findings are presented, talk about the ', next: { t: '90-day pilot implementation', h: 'index.html#pilot' } },
       price: [ { label: 'Operational Health Analysis, one branch, remote', amount: '$1,200' } ],
-      note: 'If you want an onsite review, the Single Location Audit is the onsite option. If you book the $1,600 Single Location Audit within 30 days, your $1,200 is credited toward it, so you pay $400 more. The credit applies once.',
+      note: 'If you want an onsite review, the Single Location Audit is the onsite option. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, your $1,200 is credited toward it. You pay $400 more. The credit applies once.',
       extra: true, travel: false,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
