@@ -140,16 +140,16 @@
       title: 'Fractional Executive',
       lead: 'HEDS holds one named seat for an agreed term, runs the daily and weekly rhythm with your managers, and reports the numbers to you every week.',
       steps: [
-        { h: 'Name the seat', t: 'You and HEDS agree which seat we will fill, for how long, which managers we will lead and coach, and the onsite days.' },
+        { h: 'Name the seat', t: 'You and HEDS agree which seat we will fill, for how long, which managers we will lead and coach, the onsite days, and the decision rights.' },
         { h: 'Set the baseline', t: 'In the first 30 days we pull your reports, start the daily WIP stand-up and the weekly meetings, and give you a written baseline against the HEDS targets.' },
         { h: 'Run the rhythm', t: 'We close the first leaks with your managers, put the standards in writing, and send you the scorecard every week.' },
-        { h: 'Review and hand over', t: 'At the end of the term you decide whether the seat ends, is extended, or is handed to a permanent leader, and we hand over the standards and the scorecard.' }
+        { h: 'Review and hand over', t: 'At the end of the term you decide whether the seat ends, is extended, or is handed to a permanent leader. We can help you recruit, and we hand over the standards and the scorecard.' }
       ],
       deliver: 'A named leader in the seat, a written baseline, an action plan with an owner and a target for each leak, a weekly scorecard, a monthly review with you, and written standards your managers keep after the term.',
       price: [
         { label: 'Fractional Executive seat', amount: '$200 an hour' }
       ],
-      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
+      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
