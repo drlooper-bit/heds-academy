@@ -24,8 +24,6 @@
     rsd: ['HEDS Rental Service Manager Dashboard', 'rental-service-manager-dashboard.html']
   };
 
-  var NONE = 'No published industry benchmark found, and HEDS has set no target.';
-
   var oec = T && T.maintenance_cost_oec ? T.maintenance_cost_oec.text : '8% to 10% of OEC. Above 10% is a WARN.';
 
   var CORE = [
@@ -36,12 +34,12 @@
       'It shows whether the fleet works the hours you planned for it, and where idle iron or a fleet too big for the work is hiding. Plan the hours for your season.'],
     ['Equipment Availability and Downtime',
       'Scheduled hours minus downtime hours, divided by scheduled hours, times 100. Downtime is the same measure seen from the other side.',
-      NONE,
+      '',
       [S.sf, S.fz],
       'An unavailable machine stalls the crew standing around it, and that cost rarely shows up in the repair bill. Time spent waiting on a part or a dealer technician sits inside downtime.'],
     ['Cost per Operating Hour',
       'Annual owning costs plus annual operating costs, divided by annual operating hours. Owning costs are the fixed costs, such as purchase price less residual value, interest, insurance and taxes. Operating costs are fuel, wear parts, preventive maintenance and repairs.',
-      'No published benchmark found, and HEDS has set no target. The right number depends on the machine and the hours it works.',
+      '',
       [S.ce],
       'It is the number that belongs in a bid and in a keep, sell or rent decision. A machine that sits spreads its fixed cost over fewer hours, so its cost per hour climbs.'],
     ['Repair and Maintenance Cost as a Percent of Estimated Replacement Value',
@@ -56,17 +54,17 @@
       'HEDS reads maintenance cost against what the fleet cost to buy. This is a different measure from the replacement value row above, with a different denominator and technician labor left out, so do not compare the two targets.'],
     ['Preventive Maintenance Compliance',
       'Preventive maintenance services completed by their due interval divided by preventive maintenance services due, times 100. The industry definition allows an agreed window around the due date.',
-      'No published industry benchmark found, and no settled HEDS target. Track it weekly by unit and class.',
+      '',
       [S.pm, S.defs],
       'A missed service shows up later as a breakdown. Set the interval in engine hours for machines that run all day without traveling far.'],
     ['Mean Time Between Failures',
       'Total uptime hours divided by the number of genuine breakdowns.',
-      'No published number. The Comparator reports that stronger fleets showed a higher mean time between failures, without printing the hours.',
+      '',
       [S.defs, S.c26],
       'It tells you how long a machine works before it fails on shift. One failure in a paving train, a crusher line or a plant can stop the whole crew.'],
     ['Engine Idle Percent',
       'Hours reported at idle by telematics divided by total meter hours, times 100. Without telematics, use total meter hours minus working hours, divided by total meter hours.',
-      'No published industry benchmark found, and HEDS has set no target.',
+      '',
       [S.defs, S.iso],
       'Idle time burns fuel, adds meter hours that cut resale value, and wears the engine without moving material.']
   ];
@@ -74,17 +72,17 @@
   var SECONDARY = [
     ['Fleet Utilization, Dollars Based',
       'Actual internal job charges divided by the target job charges, times 100. Machines can be grouped by category with an average rate.',
-      NONE,
+      '',
       [S.defs],
       'Hours treat a small unit and a large one alike. Dollars give more weight to the machines that cost more to own.'],
     ['Down Events per 1,000 Hours',
       'Down events times 1,000, divided by equipment hours worked.',
-      NONE,
+      '',
       [S.defs],
       'It states reliability as a failure rate, which makes machines with different hour counts easier to compare.'],
     ['Emergency Work Hours as a Percent of Maintenance Hours',
       'Hours on emergency work orders divided by total maintenance hours, times 100.',
-      NONE,
+      '',
       [S.defs, S.c26],
       'It is the lagging partner to preventive maintenance compliance. High emergency hours usually mean the planned program is not keeping up.'],
     ['Preventive and Predictive Maintenance as a Percent of Maintenance Hours',
@@ -104,7 +102,7 @@
       'It shows whether the fleet is being eaten by capital, by the shop or by fuel, and each one points to a different fix.'],
     ['Mean Time to Repair',
       'Total hands-on mechanical repair hours divided by total completed repair jobs.',
-      NONE,
+      '',
       [S.rsd],
       'It shows how long a repair takes once a machine is in the shop. Add the time spent waiting on parts to see how long the machine is really down.']
   ];
@@ -128,8 +126,8 @@
       var c0 = el('td', 'dd-kpi', r[0]); c0.setAttribute('data-label', 'KPI');
       var c1 = el('td', '', r[1]); c1.setAttribute('data-label', 'Formula');
       var c2 = el('td'); c2.setAttribute('data-label', 'Benchmark or HEDS target, and source');
-      c2.appendChild(el('div', '', r[2]));
-      var src = el('div'); src.style.cssText = 'margin-top:6px;font-size:0.78rem;color:var(--muted,#94a3b8);';
+      if (r[2]) c2.appendChild(el('div', '', r[2]));
+      var src = el('div'); src.style.cssText = (r[2] ? 'margin-top:6px;' : '') + 'font-size:0.78rem;color:var(--muted,#94a3b8);';
       r[3].forEach(function (x, i) { if (i) src.appendChild(document.createTextNode(' and ')); src.appendChild(link(x)); });
       c2.appendChild(src);
       var c3 = el('td', '', r[4]); c3.setAttribute('data-label', 'Why it matters');
