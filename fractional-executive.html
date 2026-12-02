@@ -68,8 +68,7 @@ body {
 }
 .header-logo:hover { transform: scale(1.05); }
 .header-text { flex: 1; }
-.header-text .site-name {
-  display: block;
+.header-text h1 {
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--accent);
@@ -117,8 +116,7 @@ a.tab-btn.active, .tab-btn.active {
 @media (max-width: 767px) {
   .header { padding: 10px 14px !important; gap: 12px; }
   .header-logo { width: 48px !important; height: 48px !important; }
-  .header-text .site-name {
-  display: block; font-size: clamp(1.05rem, 4.2vw, 1.3rem) !important; line-height: 1.2; }
+  .header-text h1 { font-size: clamp(1.05rem, 4.2vw, 1.3rem) !important; line-height: 1.2; }
   .header-text p { font-size: 0.7rem !important; line-height: 1.25; }
   .tab-nav {
     display: grid !important;
@@ -169,7 +167,7 @@ a.tab-btn.active, .tab-btn.active {
   text-align: center;
   margin: 0 0 24px;
 }
-.hero h1 {
+.hero h2 {
   font-size: 1.8rem;
   font-weight: 800;
   color: var(--accent);
@@ -230,7 +228,7 @@ a.tab-btn.active, .tab-btn.active {
   color: var(--muted);
   font-size: 0.8rem;
 }
-.footer a { color: #cbd5e1; text-decoration: underline; }
+.footer a { color: var(--muted); text-decoration: none; }
 .footer img {
   width: 72px;
   height: 72px;
@@ -246,28 +244,10 @@ a.tab-btn.active, .tab-btn.active {
 a.in-copy { color: var(--accent); }
 @media (max-width: 639px) {
   .hero { padding: 20px 16px !important; margin-bottom: 20px; }
-  .hero h1 { font-size: clamp(1.25rem, 5vw, 1.55rem) !important; line-height: 1.3; }
+  .hero h2 { font-size: clamp(1.25rem, 5vw, 1.55rem) !important; line-height: 1.3; }
   .hero p { font-size: 0.92rem !important; }
   .card { padding: 18px 16px !important; margin-bottom: 16px; }
   .cta-btn { width: 100%; text-align: center; }
-}
-
-.faq details { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 10px 0; }
-.faq details:last-of-type { border-bottom: 0; }
-.faq summary { cursor: pointer; font-weight: 600; color: var(--fg); font-size: 1rem; }
-.faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.faq details p { margin: 8px 0 0; }
-@media (max-width: 767px) {
-  .site-header-group { display: contents; }
-  .tab-nav:not(.sub-nav) { position: sticky; top: 0; z-index: 100; grid-template-columns: repeat(4, 1fr) !important; }
-  .tab-nav:not(.sub-nav) .tab-btn { font-size: 0.7rem !important; padding: 6px 2px !important; }
-  .table.stack, .table.stack tbody, .table.stack tr, .table.stack td { display: block; width: 100%; }
-  .table.stack tr.stack-head { display: none; }
-  .table.stack tr { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; padding: 8px 12px; }
-  .table.stack td { border: 0; padding: 6px 0; overflow-wrap: anywhere; }
-  .table.stack td::before { content: attr(data-label); display: block; color: var(--accent); font-weight: 600; font-size: 0.78rem; }
-  .table.stack td:first-child { font-weight: 700; }
-  .table.stack td:first-child::before { display: none; }
 }
 </style>
 </head>
@@ -278,7 +258,7 @@ a.in-copy { color: var(--accent); }
     <img src="LOGO_HEDS_small.png" alt="HEDS Logo" width="96" height="96" class="header-logo" onerror="this.style.display='none'">
   </a>
   <div class="header-text">
-    <div class="site-name">HEDS</div>
+    <h1>HEDS</h1>
     <p>Heavy Equipment Dealer Solutions LLC</p>
   </div>
 </header>
@@ -306,41 +286,39 @@ a.in-copy { color: var(--accent); }
   <span id="operating-seats"></span>
   <span id="seats"></span>
   <div class="hero">
-    <h1>Senior leadership for your whole equipment business, without the full time hire.</h1>
+    <h2>Senior leadership for your whole equipment business, without the full-time hire.</h2>
     <p>A senior seat that sits empty costs more than its salary. Departments drift, managers work to different standards, and the owner gets pulled back into daily problems.</p>
     <p>We bring years of experience and a trained eye into your operation, focusing on specific projects and outcomes that move the needle.</p>
     <p>HEDS places an experienced operating executive in the seat that runs your dealership, rental company or fleet. The seat can be the General Manager, the VP of Operations or the Fleet Manager. It can also be the head of Product Support or the leader of sales and business development.</p>
     <p>We read the whole profit and loss and set the priorities across sales, rental, service, parts and fleet. We write the operating plan and run it with your team. Every week you get a scorecard, and every month you get a review of the numbers.</p>
-    <p class="price-note">The seat is priced at $200 an hour from the realistic hours it requires, and the quote lists the hours and the total before work starts. Travel time, mileage, lodging and meals are invoiced at actual cost.</p>
+    <p class="price-note">The seat is priced at $200 an hour from the realistic hours it requires, and the quote lists the hours and the total before work starts.</p>
+    <p class="price-note">Travel time, mileage, lodging and meals are invoiced at actual cost.</p>
     <p class="hero-cta"><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener" style="margin:6px;">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a> <a class="cta-btn" href="tel:3527245603" style="margin:6px;">Call (352) 724-5603</a></p>
   </div>
 
   <div class="card">
     <h2>Who This Is For</h2>
     <p>HEDS serves construction, agricultural, truck, forklift and crane rental dealers and rental companies. We also serve municipal and utility fleets and contractors with owned fleets. Private equity and search fund buyers of those businesses are served too.</p>
-    <div class="table-container"><table class="table stack">
-      <tr class="stack-head"><th>When</th><th>What it looks like</th><th>What the seat does</th></tr>
-      <tr><td data-label="When">A vacancy</td><td data-label="What it looks like">A General Manager, Fleet Manager, VP of Operations or department head has left or is leaving, and a search will take months.</td><td data-label="What the seat does">HEDS holds the seat so the business keeps running and the permanent hire walks into a working operation.</td></tr>
-      <tr><td data-label="When">A turnaround</td><td data-label="What it looks like">Margins are slipping, aged work orders and idle fleet are growing, or the P&amp;L no longer matches what the managers report.</td><td data-label="What the seat does">HEDS finds where the money leaks, writes the plan, and leads the fix.</td></tr>
-      <tr><td data-label="When">Growth</td><td data-label="What it looks like">Revenue is growing faster than the management system, and the owner is the only one who sees across departments.</td><td data-label="What the seat does">HEDS builds the rhythm, the scorecard and the standards so growth does not break the operation.</td></tr>
-      <tr><td data-label="When">A new branch or acquisition</td><td data-label="What it looks like">A new location is opening, or a purchased business must be brought to one standard.</td><td data-label="What the seat does">HEDS sets up the branch operating plan and brings each department to common standards.</td></tr>
-      <tr><td data-label="When">A succession gap</td><td data-label="What it looks like">The owner or a longtime leader is stepping back, and the next leader is not ready or not yet chosen.</td><td data-label="What the seat does">HEDS holds the seat, documents how the business is run, and helps define the permanent role.</td></tr>
-      <tr><td data-label="When">An owner stretched thin</td><td data-label="What it looks like">The owner keeps getting pulled into daily fires and has no time for strategy, customers or the OEM relationship.</td><td data-label="What the seat does">HEDS takes the daily leadership so the owner can lead.</td></tr>
-      <tr><td data-label="When">A new owner</td><td data-label="What it looks like">A private equity or search fund buyer has taken over and needs an operator who knows the industry.</td><td data-label="What the seat does">HEDS runs the operation with the new owner and reports against the buyer's plan.</td></tr>
+    <div class="table-container"><table class="table">
+      <tr><th>When</th><th>What it looks like</th><th>What the seat does</th></tr>
+      <tr><td>A vacancy</td><td>A General Manager, Fleet Manager, VP of Operations or department head has left or is leaving, and a search will take months.</td><td>HEDS holds the seat so the business keeps running and the permanent hire walks into a working operation.</td></tr>
+      <tr><td>A turnaround</td><td>Margins are slipping, aged work orders and idle fleet are growing, or the P&amp;L no longer matches what the managers report.</td><td>HEDS finds where the money leaks, writes the plan, and leads the fix.</td></tr>
+      <tr><td>Growth</td><td>Revenue is growing faster than the management system, and the owner is the only one who sees across departments.</td><td>HEDS builds the rhythm, the scorecard and the standards so growth does not break the operation.</td></tr>
+      <tr><td>A new branch or acquisition</td><td>A new location is opening, or a purchased business must be brought to one standard.</td><td>HEDS sets up the branch operating plan and brings each department to common standards.</td></tr>
+      <tr><td>A succession gap</td><td>The owner or a longtime leader is stepping back, and the next leader is not ready or not yet chosen.</td><td>HEDS holds the seat, documents how the business is run, and helps define the permanent role.</td></tr>
+      <tr><td>An owner stretched thin</td><td>The owner keeps getting pulled into daily fires and has no time for strategy, customers or the OEM relationship.</td><td>HEDS takes the daily leadership so the owner can lead.</td></tr>
+      <tr><td>A new owner</td><td>A private equity or search fund buyer has taken over and needs an operator who knows the industry.</td><td>HEDS runs the operation with the new owner and reports against the buyer's plan.</td></tr>
     </table></div>
   </div>
 
   <div class="card">
-    <h2>Engagement Options</h2>
-    <div class="table-container"><table class="table stack">
-      <tr class="stack-head"><th>Option</th><th>How it works</th><th>Typical fit</th></tr>
-      <tr><td data-label="Option">Interim seat</td><td data-label="How it works">HEDS holds the seat full time onsite for a term agreed in writing.</td><td data-label="Typical fit">The seat is empty, a leader has left, or a turnaround cannot wait for a hire.</td></tr>
-      <tr><td data-label="Option">Fractional seat</td><td data-label="How it works">HEDS holds the seat on agreed onsite days and runs a weekly remote scorecard review.</td><td data-label="Typical fit">The managers are in place, but nobody owns the whole result.</td></tr>
-      <tr><td data-label="Option">Bridge to a permanent hire</td><td data-label="How it works">HEDS holds the seat while you search, defines the role, helps you recruit and screen candidates, and hands over a documented operation.</td><td data-label="Typical fit">A vacancy or succession gap.</td></tr>
-      <tr><td data-label="Option">Operating plan project</td><td data-label="How it works">HEDS builds the whole business operating plan and trains your managers to run it, without holding a seat.</td><td data-label="Typical fit">The leadership exists and needs a plan and a rhythm.</td></tr>
-      <tr><td data-label="Option">Start with an Operational Health Analysis</td><td data-label="How it works">A remote review of one branch that puts a dollar figure on the leaks. The fee is $1,200.</td><td data-label="Typical fit">You want the dollar case before you commit to a seat.</td></tr>
+    <h2>Interim, Fractional or a Bridge to a Permanent Hire</h2>
+    <div class="table-container"><table class="table">
+      <tr><th>Seat</th><th>How it works</th><th>When it fits</th></tr>
+      <tr><td>Interim</td><td>HEDS holds the seat full time for an agreed term.</td><td>The seat is empty, a leader has left, or a turnaround cannot wait for a hire.</td></tr>
+      <tr><td>Fractional</td><td>HEDS holds the seat on agreed onsite days and keeps the weekly rhythm running between visits.</td><td>The managers are in place, but nobody owns the whole result.</td></tr>
+      <tr><td>Bridge to a permanent hire</td><td>HEDS holds the seat while you search, helps you recruit, defines the role, and hands over a documented operation.</td><td>A vacancy or succession gap.</td></tr>
     </table></div>
-    <p>The $1,200 Operational Health Analysis is credited in full toward the $1,600 Single Location Audit if you book within 30 days. It is a good starting point, but it is not required.</p>
   </div>
 
   <div class="card">
@@ -348,7 +326,7 @@ a.in-copy { color: var(--accent); }
     <div class="table-container"><table class="table">
       <tr><th>Item</th><th>What is written down</th></tr>
       <tr><td>The seat</td><td>Which seat HEDS will fill and which managers HEDS will lead and coach.</td></tr>
-      <tr><td>Time</td><td>The days onsite and the hours each week or month.</td></tr>
+      <tr><td>Time</td><td>The days onsite and the hours each week or month, quoted at $200 an hour.</td></tr>
       <tr><td>Decision rights</td><td>The seat makes day to day decisions within the approved budget. Hiring, firing and capital spending stay with the owner.</td></tr>
       <tr><td>Reports</td><td>The weekly scorecard and the monthly review.</td></tr>
       <tr><td>Handover</td><td>How the seat ends, is extended, or bridges to a permanent hire. This is stated at the start.</td></tr>
@@ -358,17 +336,17 @@ a.in-copy { color: var(--accent); }
   <div class="card">
     <h2>The Seats HEDS Fills</h2>
     <p>Each seat is written for the whole business first, then for the function. Where HEDS has set a target, it is in the scorecard below. For every other measure, the seat sets the baseline with you.</p>
-    <div class="table-container"><table class="table stack">
-      <tr class="stack-head"><th>Seat</th><th>What the seat does</th><th>Financial focus</th></tr>
-      <tr><td data-label="Seat">General Manager. Leads the sales, parts, service, rental and administrative leaders of one location or group.</td><td data-label="What the seat does">Runs the location business plan and the financial goals. Owns revenue, gross profit, expenses and budget across every department. Leads and coaches the department managers. Holds the OEM relationship and the manufacturer standards. Keeps safety and compliance in place.</td><td data-label="Financial focus">Location Absorption, gross profit and net profit by department against budget, operating expense control, working capital, equipment and parts inventory, and receivables.</td></tr>
-      <tr><td data-label="Seat">VP of Operations, multi branch. Leads the branch managers and department heads across several locations.</td><td data-label="What the seat does">Sets one operating standard across branches. Holds branch managers accountable for branch results. Coordinates sales, rental, service, parts and product support across locations. Leads integration after an acquisition and moves inventory and fleet between branches.</td><td data-label="Financial focus">Location Absorption by branch, branch to branch variance in margin, expense and inventory, the consolidated P&amp;L, and working capital.</td></tr>
-      <tr><td data-label="Seat">Product Support or Aftermarket. Leads parts, service, field service and logistics, and often product support sales and rental.</td><td data-label="What the seat does">Owns the Product Support P&amp;L. Sets the annual operating plan and budget. Works on billed technician hours, labor recovery, parts availability, inventory efficiency and customer response. Standardizes processes across branches. Builds service agreement, preventive maintenance and fleet health offers.</td><td data-label="Financial focus">Labor Recovery, Labor Utilization, Effective Labor Rate, Service Labor Gross Margin, Parts Gross Margin, Gross Parts Turns and Location Absorption.</td></tr>
-      <tr><td data-label="Seat">Service Director. Leads the shop and field service.</td><td data-label="What the seat does">Keeps work moving from estimate to approval to repair to invoice. Cuts rework and raises the first time fix rate. Recruits and keeps technicians. Recovers warranty accurately and on time.</td><td data-label="Financial focus">Labor Recovery, Labor Utilization, Effective Labor Rate, Last Labor to Invoice, First-Time Fix Rate, Service Labor Gross Margin and warranty write offs.</td></tr>
-      <tr><td data-label="Seat">Parts Director. Leads the parts counter, the warehouse and parts sales.</td><td data-label="What the seat does">Grows retail and wholesale parts sales. Sets stocking rules and reorder points. Improves fill rate and parts availability. Controls obsolete and excess stock. Manages back orders, emergency orders and core returns.</td><td data-label="Financial focus">Parts Gross Margin, Gross Parts Turns, Stock Order Percent, Obsolete and Excess Stock, Counter Fill Rate and Service Fill Rate.</td></tr>
-      <tr><td data-label="Seat">Rental Director. Leads the rental fleet and the rental desk.</td><td data-label="What the seat does">Plans and controls rental activity to the budgeted margin. Owns utilization, rates, fleet size and mix, and maintenance and repair cost. Reviews fleet age and replacement timing. Owns rental policies, return inspection and damage billing.</td><td data-label="Financial focus">Maintenance Cost as a Percent of OEC, Off Rent to Rent-Ready, Fleet Downtime, time and dollar utilization, rate realization and damage recovery.</td></tr>
-      <tr><td data-label="Seat">Fleet Manager, for owners of equipment fleets. Leads the equipment staff of a contractor, municipal or utility fleet. This is a different business from a rental company.</td><td data-label="What the seat does">Owns fleet strategy, acquisition, deployment, maintenance, replacement and disposal. Sets lifecycle rules from hours, condition, repair trend and cost per hour. Decides repair versus replace and rent versus buy. Runs preventive maintenance and builds the capital budget.</td><td data-label="Financial focus">Utilization, availability and cost per operating hour by machine and class. Also preventive maintenance compliance, total owning cost, and capital spend against the replacement plan.</td></tr>
-      <tr><td data-label="Seat">Sales and Business Development. Leads territory sales, inside sales and the sales managers.</td><td data-label="What the seat does">Sets the sales strategy and the annual business plan with unit targets, margin and market share. Coaches with pipeline reviews, territory reviews and ride alongs. Owns target accounts and strategic customers. Works pricing and major deal structure with the owner.</td><td data-label="Financial focus">Unit sales, revenue and gross margin by product line against plan, market share, and sales expense against gross profit. Also inventory days, quote to win rate and product support attach.</td></tr>
-      <tr><td data-label="Seat">Branch Manager. Leads sales, service, parts and often rental at one branch.</td><td data-label="What the seat does">Owns the full branch P&amp;L, including revenue, margin, expenses, payroll, receivables and inventory. Sets budgets and KPIs and turns variances into action. Keeps safety and staffing in place.</td><td data-label="Financial focus">Branch gross profit and net profit against budget, Location Absorption, Labor Recovery, Parts Gross Margin, branch inventory and receivables.</td></tr>
+    <div class="table-container"><table class="table">
+      <tr><th>Seat</th><th>What the seat does</th><th>Financial focus</th></tr>
+      <tr><td>General Manager. Leads the sales, parts, service, rental and administrative leaders of one location or group.</td><td>Runs the location business plan and the financial goals. Owns revenue, gross profit, expenses and budget across every department. Leads and coaches the department managers. Holds the OEM relationship and the manufacturer standards. Keeps safety and compliance in place.</td><td>Location Absorption, gross profit and net profit by department against budget, operating expense control, working capital, equipment and parts inventory, and receivables.</td></tr>
+      <tr><td>VP of Operations, multi branch. Leads the branch managers and department heads across several locations.</td><td>Sets one operating standard across branches. Holds branch managers accountable for branch results. Coordinates sales, rental, service, parts and product support across locations. Leads integration after an acquisition and moves inventory and fleet between branches.</td><td>Location Absorption by branch, branch to branch variance in margin, expense and inventory, the consolidated P&amp;L, and working capital.</td></tr>
+      <tr><td>Product Support or Aftermarket. Leads parts, service, field service and logistics, and often product support sales and rental.</td><td>Owns the Product Support P&amp;L. Sets the annual operating plan and budget. Works on billed technician hours, labor recovery, parts availability, inventory efficiency and customer response. Standardizes processes across branches. Builds service agreement, preventive maintenance and fleet health offers.</td><td>Labor Recovery, Labor Utilization, Effective Labor Rate, Service Labor Gross Margin, Parts Gross Margin, Gross Parts Turns and Location Absorption.</td></tr>
+      <tr><td>Service Director. Leads the shop and field service.</td><td>Keeps work moving from estimate to approval to repair to invoice. Cuts rework and raises the first time fix rate. Recruits and keeps technicians. Recovers warranty accurately and on time.</td><td>Labor Recovery, Labor Utilization, Effective Labor Rate, Last Labor to Invoice, First-Time Fix Rate, Service Labor Gross Margin and warranty write-offs.</td></tr>
+      <tr><td>Parts Director. Leads the parts counter, the warehouse and parts sales.</td><td>Grows retail and wholesale parts sales. Sets stocking rules and reorder points. Improves fill rate and parts availability. Controls obsolete and excess stock. Manages back orders, emergency orders and core returns.</td><td>Parts Gross Margin, Gross Parts Turns, Stock Order Percent, Obsolete and Excess Stock, Counter Fill Rate and Service Fill Rate.</td></tr>
+      <tr><td>Rental Director. Leads the rental fleet and the rental desk.</td><td>Plans and controls rental activity to the budgeted margin. Owns utilization, rates, fleet size and mix, and maintenance and repair cost. Reviews fleet age and replacement timing. Owns rental policies, return inspection and damage billing.</td><td>Maintenance Cost as a Percent of OEC, Off Rent to Rent-Ready, Fleet Downtime, time and dollar utilization, rate realization and damage recovery.</td></tr>
+      <tr><td>Fleet Manager, for owners of equipment fleets. Leads the equipment staff of a contractor, municipal or utility fleet. This is a different business from a rental company.</td><td>Owns fleet strategy, acquisition, deployment, maintenance, replacement and disposal. Sets lifecycle rules from hours, condition, repair trend and cost per hour. Decides repair versus replace and rent versus buy. Runs preventive maintenance and builds the capital budget.</td><td>Utilization, availability and cost per operating hour by machine and class. Also preventive maintenance compliance, total owning cost, and capital spend against the replacement plan.</td></tr>
+      <tr><td>Sales and Business Development. Leads territory sales, inside sales and the sales managers.</td><td>Sets the sales strategy and the annual business plan with unit targets, margin and market share. Coaches with pipeline reviews, territory reviews and ride alongs. Owns target accounts and strategic customers. Works pricing and major deal structure with the owner.</td><td>Unit sales, revenue and gross margin by product line against plan, market share, and sales expense against gross profit. Also inventory days, quote to win rate and product support attach.</td></tr>
+      <tr><td>Branch Manager. Leads sales, service, parts and often rental at one branch.</td><td>Owns the full branch P&amp;L, including revenue, margin, expenses, payroll, receivables and inventory. Sets budgets and KPIs and turns variances into action. Keeps safety and staffing in place.</td><td>Branch gross profit and net profit against budget, Location Absorption, Labor Recovery, Parts Gross Margin, branch inventory and receivables.</td></tr>
     </table></div>
     <p>The Fleet Manager seat follows the AEMP and CFMA definitions shown on the <a href="fleet-owners.html" style="color:var(--accent);">Fleet Owners page</a>.</p>
   </div>
@@ -388,30 +366,27 @@ a.in-copy { color: var(--accent); }
   </div>
 
   <div class="card">
-    <h2>The First 90 Days and What You Receive</h2>
+    <h2>The First 90 Days</h2>
     <div class="table-container"><table class="table">
-      <tr><th>Period</th><th>What happens in the seat</th></tr>
-      <tr><td>Days 1 to 30</td><td>We take the seat, meet the managers, pull your reports, and start the daily and weekly rhythm.</td></tr>
-      <tr><td>Days 31 to 60</td><td>We close the first leaks with your managers, put the standards in writing, and hold the weekly meetings.</td></tr>
-      <tr><td>Days 61 to 90</td><td>We make the rhythm hold without HEDS in the room and coach the managers to run it.</td></tr>
+      <tr><th>Period</th><th>What happens in the seat</th><th>What you receive</th></tr>
+      <tr><td>Days 1 to 30</td><td>We take the seat, meet the managers, pull your reports, and start the daily and weekly rhythm.</td><td>A written baseline of the business against the HEDS targets, with the first leaks to close.</td></tr>
+      <tr><td>Days 31 to 60</td><td>We close the first leaks with your managers, put the standards in writing, and hold the weekly meetings.</td><td>An operating plan with an owner and a target for each priority, and the weekly scorecard.</td></tr>
+      <tr><td>Days 61 to 90</td><td>We make the rhythm hold without HEDS in the room and coach the managers to run it.</td><td>A 90 day review against the baseline. You decide whether the seat ends, is extended, or is handed to a permanent leader.</td></tr>
     </table></div>
-    <p>Every seat produces these in writing.</p>
-    <ul style="margin-left:20px;">
-      <li>We deliver a written baseline of the business against the HEDS targets.</li>
-      <li>We deliver a ranked list of leaks with a dollar figure for each.</li>
-      <li>We write the operating plan, with owners, targets and dates.</li>
-      <li>We email the owner a one page scorecard every week.</li>
-      <li>We write a monthly review of each department P&amp;L and the plan.</li>
-      <li>We write down the standards for each department the seat leads.</li>
-      <li>We hold a 90 day review against the baseline and recommend whether to end, extend or hand over.</li>
-      <li>When the seat ends, we hand over a package. It holds a role profile and process documents. It also holds a map of key contacts and customers, open issues and risks, and upcoming dates.</li>
-    </ul>
   </div>
 
-  <div class="card" style="text-align:center;">
-    <h2>Talk With Us About Your Seat</h2>
-    <p>A discovery call is the place to talk about the seat and the numbers you already track.</p>
-    <p><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener" style="margin:6px;">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a></p>
+  <div class="card">
+    <h2>What You Receive</h2>
+    <ul style="margin-left:20px;">
+      <li>A written baseline of the business against the HEDS targets.</li>
+      <li>A ranked list of leaks with a dollar figure for each.</li>
+      <li>The operating plan, with owners, targets and dates.</li>
+      <li>A weekly one page scorecard emailed to the owner.</li>
+      <li>A monthly written review of each department P&amp;L and the plan.</li>
+      <li>Written standards for each department the seat leads.</li>
+      <li>A 90 day review against the baseline, with a recommendation to end, extend or hand over.</li>
+      <li>A handover package when the seat ends. It holds a role profile and process documents. It also holds a map of key contacts and customers, open issues and risks, and upcoming dates.</li>
+    </ul>
   </div>
 
   <div class="card">
@@ -439,40 +414,40 @@ a.in-copy { color: var(--accent); }
     <p>The seat answers for more than service and parts. It also answers for the P&amp;L, the absorption of the whole location, and the fleet and sales results. For measures without a set target, the first written deliverable is the baseline.</p>
   </div>
 
-  <div class="card faq">
+  <div class="card">
+    <h2>Engagement Options</h2>
+    <p>Each option is quoted from the realistic hours it requires. The quote lists the hours and the total before work starts. Travel time, mileage, lodging and meals are invoiced at actual cost.</p>
+    <div class="table-container"><table class="table">
+      <tr><th>Option</th><th>How it works</th><th>Typical fit</th></tr>
+      <tr><td>Interim seat</td><td>HEDS holds the seat full time onsite for a term agreed in writing.</td><td>An empty seat, a turnaround, or the early months after an acquisition.</td></tr>
+      <tr><td>Fractional seat</td><td>HEDS holds the seat on agreed onsite days and runs a weekly remote scorecard review.</td><td>Managers are in place but nobody owns the whole result.</td></tr>
+      <tr><td>Bridge to a permanent hire</td><td>HEDS holds the seat while you search, defines the role, helps you recruit and screen candidates, and hands over.</td><td>A vacancy or succession gap.</td></tr>
+      <tr><td>Operating plan project</td><td>HEDS builds the whole business operating plan and trains your managers to run it, without holding a seat.</td><td>The leadership exists and needs a plan and a rhythm.</td></tr>
+      <tr><td>Start with an Operational Health Analysis</td><td>A remote review of one branch that puts a dollar figure on the leaks. The fee is $1,200.</td><td>You want the dollar case before you commit to a seat.</td></tr>
+    </table></div>
+    <p>The Operational Health Analysis is a good starting point, but it is not required.</p>
+  </div>
+
+  <div class="card">
     <h2>Questions We Hear</h2>
-    <details>
-      <summary>What is the difference between a fractional executive and a consultant?</summary>
-      <p>A consultant recommends changes and steps away. An interim or fractional executive holds a named seat, owns results, leads the managers, and attends the leadership meetings. HEDS holds the seat and runs the rhythm with your team.</p>
-    </details>
-    <details>
-      <summary>Do you replace my managers?</summary>
-      <p>No. HEDS leads and coaches the managers you have. If a manager is the problem, HEDS says so in writing, and the decision is yours.</p>
-    </details>
-    <details>
-      <summary>What authority does the seat have?</summary>
-      <p>The authority is set in writing before the seat starts. The seat makes day to day decisions within the approved budget. Hiring, firing and capital spending stay with the owner.</p>
-    </details>
-    <details>
-      <summary>How many days a week will you be here?</summary>
-      <p>It depends on the seat. An interim seat is full time. A fractional seat is set in days or hours and written into the agreement. The weekly scorecard and the weekly managers meeting run in both cases.</p>
-    </details>
-    <details>
-      <summary>How does the seat end?</summary>
-      <p>At the 90 day review you choose to end, extend or hand over to a permanent leader. HEDS plans the handover from day one.</p>
-    </details>
-    <details>
-      <summary>Can the seat bridge to a permanent hire?</summary>
-      <p>Yes. HEDS can hold the seat while you search and define the role. We help you recruit and screen candidates, and we hand over a documented operation.</p>
-    </details>
-    <details>
-      <summary>Do you guarantee results?</summary>
-      <p>No. HEDS writes the plan, runs the rhythm, and reports the numbers every week. The results depend on your team carrying out the plan.</p>
-    </details>
-    <details>
-      <summary>Which businesses do you serve?</summary>
-      <p>We serve construction, agricultural, truck, forklift and crane rental dealers and rental companies. We also serve municipal and utility fleets and contractors with owned fleets. We serve private equity and search fund buyers of those businesses, and we work across the United States.</p>
-    </details>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">What is the difference between a fractional executive and a consultant?</h3>
+    <p>A consultant recommends changes and steps away. An interim or fractional executive holds a named seat, owns results, leads the managers, and attends the leadership meetings. HEDS holds the seat and runs the rhythm with your team.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">Do you replace my managers?</h3>
+    <p>No. HEDS leads and coaches the managers you have. If a manager is the problem, HEDS says so in writing, and the decision is yours.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">What authority does the seat have?</h3>
+    <p>The authority is set in writing before the seat starts. The seat makes day to day decisions within the approved budget. Hiring, firing and capital spending stay with the owner.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">How many days a week will you be here?</h3>
+    <p>It depends on the seat. An interim seat is full time. A fractional seat is set in days or hours and written into the agreement. The weekly scorecard and the weekly managers meeting run in both cases.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">How is the price set?</h3>
+    <p>The price is $200 an hour from the realistic hours the seat requires. The quote lists the hours and the total before work starts. Travel is invoiced at actual cost.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">How does the seat end?</h3>
+    <p>At the 90 day review you choose to end, extend or hand over to a permanent leader. HEDS plans the handover from day one.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">Can the seat bridge to a permanent hire?</h3>
+    <p>Yes. HEDS can hold the seat while you search and define the role. We help you recruit and screen candidates, and we hand over a documented operation.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">Do you guarantee results?</h3>
+    <p>No. HEDS writes the plan, runs the rhythm, and reports the numbers every week. The results depend on your team carrying out the plan.</p>
+    <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">Which businesses do you serve?</h3>
+    <p>Construction, agricultural, truck, forklift and crane rental dealers and rental companies. Municipal and utility fleets and contractors with owned fleets. Private equity and search fund buyers of those businesses. We work across the United States.</p>
   </div>
 
   <div class="card" style="text-align:center;">
@@ -480,20 +455,22 @@ a.in-copy { color: var(--accent); }
     <p>A discovery call is the place to talk about the seat, the business, and the numbers you already track. Call (352) 724-5603, or book a time.</p>
     <p><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener" style="margin:6px;">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a> <a class="cta-btn" href="tel:3527245603" style="margin:6px;">Call (352) 724-5603</a></p>
   </div>
+
+  <div data-offer="seats" data-offer-nocta><noscript><p>HEDS holds one named seat for an agreed term. The price is $200 an hour. Each seat is priced from the realistic hours it requires, and the quote lists the hours and the total before work starts. Travel time, mileage, lodging and meals are invoiced at actual cost. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Call (352) 724-5603 to talk about a seat.</p></noscript></div>
+
+  <p style="font-size:0.85rem;margin-top:12px;text-align:center;"><a href="index.html#fractional" style="color:var(--muted);">Open inside the Services tab</a> | <a href="index.html#health-analysis" style="color:var(--muted);">Operational Health Analysis</a></p>
 </div>
 
 <footer class="footer">
   <img src="LOGO_HEDS_small.png" alt="HEDS" width="72" height="72" loading="lazy" onerror="this.style.display='none'">
-  <p><strong style="color:var(--accent);">HEDS</strong>, Heavy Equipment Dealer Solutions LLC</p>
-  <p>Leesburg, Florida &nbsp;|&nbsp; <a href="mailto:daniel@hedsconsulting.net">daniel@hedsconsulting.net</a> &nbsp;|&nbsp; <a href="tel:3527245603">(352) 724-5603</a></p>
-  <p style="margin-top:8px;">
-    <a href="index.html#fractional">Open inside the Services tab</a> &nbsp;|&nbsp; <a href="index.html#health-analysis">Operational Health Analysis</a>
-  </p>
+  <p><strong style="color:var(--accent);">HEDS</strong> - Heavy Equipment Dealer Solutions LLC</p>
+  <p>Leesburg, Florida &nbsp;|&nbsp; <a href="mailto:daniel@hedsconsulting.net">daniel@hedsconsulting.net</a> &nbsp;|&nbsp; <a href="tel:3527245603">352-724-5603</a></p>
   <p style="margin-top:8px;">
     <a href="https://www.linkedin.com/company/heavy-equipment-dealer-solutions-llc" target="_blank" rel="noopener noreferrer" style="margin-right:16px;">LinkedIn</a>
-    <a href="https://www.instagram.com/heds_consulting/" target="_blank" rel="noopener noreferrer" style="margin-right:16px;">Instagram</a>
+    <a href="https://www.facebook.com/people/Heavy-Equipment-Dealer-Solutions/61595076603200/" target="_blank" rel="noopener noreferrer" style="margin-right:16px;">Facebook</a>
+    <a href="https://www.instagram.com/reel/DfH0-7vNrSC/" target="_blank" rel="noopener noreferrer" style="margin-right:16px;">Instagram</a>
   </p>
-  <p style="margin-top:8px;">© 2026 HEDS. All rights reserved.</p>
+  <p style="margin-top:8px;opacity:0.5;">© 2026 HEDS. All rights reserved.</p>
 </footer>
 </body>
 </html>
