@@ -103,15 +103,15 @@
 
     fleet: {
       title: 'HEDS for Fleet Owners',
-      lead: 'For construction companies, municipal fleets and utility fleets that own heavy equipment and depend on dealers and rental companies for parts and service.',
+      lead: 'For construction companies, municipal fleets and utility fleets that own heavy equipment and want to manage it on the fleet KPIs the industry uses.',
       steps: [
-        { h: 'Talk with HEDS', t: 'You book a discovery call to agree which dealers, rental companies and machines you want reviewed.' },
-        { h: 'Send the history', t: 'You send each machine\u2019s service work orders, parts purchases, down days and total maintenance cost for the period you want to judge.' },
-        { h: 'HEDS reads the record', t: 'HEDS works out maintenance cost as a percent of OEC, reviews the downtime and its causes, and scores each vendor on labor rate billed, parts on the shelf, work order close time and first time fix.' },
-        { h: 'You decide', t: 'You use the findings to decide whether to repair, rebuild, replace or buy, and to hold your dealer or rental company to a standard.' }
+        { h: 'Talk with HEDS', t: 'You book a discovery call to agree which machines and equipment classes you want reviewed.' },
+        { h: 'Send the history', t: 'You send each machine\u2019s engine hours, working hours, down days and total repair and maintenance cost for the period you want to judge.' },
+        { h: 'HEDS reads the record', t: 'HEDS works out utilization, availability, cost per operating hour and repair and maintenance cost against replacement value, and reviews preventive maintenance compliance and the causes of downtime.' },
+        { h: 'You decide', t: 'You use the findings to decide whether to repair, rebuild, replace, rent or buy.' }
       ],
       // DELIVERABLE-TBC: Daniel to confirm the package name, scope and report format for fleet owners.
-      deliver: 'A written read of each vendor\u2019s service and parts performance against the HEDS KPI targets, with the maintenance cost and downtime history for each machine you want to judge.',
+      deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
       see: { links: [{ t: 'fleet KPI table', h: 'fleet-owners.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
       price: [ { label: 'Fleet owner package, up to 25 machines', amount: '$3,200' } ],
       extra: true, travel: true,

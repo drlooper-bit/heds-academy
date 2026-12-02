@@ -1,37 +1,143 @@
 /*
-  Fleet owner KPI table. Targets come from assets/kpi-targets.js, so they cannot drift.
-  Fills #fleet-kpis on index.html and fleet-owners.html.
+  Fleet owner KPI tables. These are fleet management measures as contractors with owned fleets use them.
+  Formulas follow the published AEMP and CFMA Heavy Equipment Comparator definitions where they exist, or a HEDS definition already on this site.
+  A benchmark appears only where a named source published one. No row carries an invented target.
+  The one HEDS target (Maintenance Cost as a Percent of OEC) is read from assets/kpi-targets.js so it cannot drift.
+  Fills #fleet-kpis on index.html and fleet-owners.html. Core table holds 8 rows, the rest are secondary.
 */
 (function () {
   'use strict';
   var T = window.HEDS_KPI_TARGETS, root = document.getElementById('fleet-kpis');
-  if (!T || !root) return;
-  // Eight rows at most. Labor Recovery is left out because an owner cannot see a dealer's payroll hours.
-  var ROWS = [
-    ['Service you buy', 'effective_labor_rate', "Compare what you pay per billed hour with the dealer's posted rate to see whether your invoices match the rate you were quoted.", 'dealer-kpi-library.html#service-kpis'],
-    ['Service you buy', 'last_labor_to_invoice', 'A work order still open after the last labor delays your invoice and your records, so this shows how quickly your dealer closes the job.', 'dealer-kpi-library.html#service-kpis'],
-    ['Service you buy', 'first_time_fix_rate', 'Repeat visits for the same fault keep your machine down longer, so this shows how often the dealer fixes it the first time.', 'dealer-kpi-library.html#service-kpis'],
-    ['Parts you buy', 'counter_fill_rate', 'It shows how often the dealer has the part in stock when your people ask for it at the counter.', 'dealer-kpi-library.html#parts-kpis'],
-    ['Parts you buy', 'service_fill_rate', 'It shows how often the dealer has the parts a repair needs on the shelf, so your machine is not waiting on an order.', 'dealer-kpi-library.html#parts-kpis'],
-    ['Your fleet and rental vendors', 'fleet_downtime', 'Down days are days a machine is not working for you, so tracking them for owned and rented units shows where the time is going.', 'rental-kpi-library.html#rental-service-kpis'],
-    ['Your fleet and rental vendors', 'maintenance_cost_oec', 'It compares what a machine costs to keep running with what it cost to buy, which is the core number for repair or replace.', 'rental-kpi-library.html#rental-kpis'],
-    ['Your fleet and rental vendors', 'rent_ready_turnaround', 'For rented units, this shows how long a vendor takes to turn a machine around, which is how long you wait for a replacement.', 'rental-kpi-library.html#rental-service-kpis']
+  if (!root) return;
+
+  var S = {
+    defs: ['AEMP and CFMA Comparator definitions', 'https://industryinsights247.com/aemp/Surveys/815/Metric%20Definitions.pdf'],
+    c26: ['CFMA and AEMP 2026 summary', 'https://cfma.org/files/o-files/download-file/ac9e4d25-c00b-4de7-ac38-d395d986dff8'],
+    c23: ['AEMP 2023 Comparator article', 'https://aemp.org/news/684147/2023-Heavy-Equipment-Comparator-Key-Performance-Insights-Across-32-KPIs.htm'],
+    c23r: ['CFMA 2023 Comparator report', 'https://cfma.org/files/o-files/view-file/46323c74-0b01-4d0c-8d94-6dadcfe9c92c'],
+    ce: ['Construction Equipment, April 16, 2026', 'https://www.constructionequipment.com/executive-institute/fleet-utilization/article/55371130/leveraging-tools-and-technology-to-optimize-fleet-utilization'],
+    sf: ['SimplyFleet maintenance KPI guide', 'https://www.simplyfleet.app/blog/construction-fleet-maintenance-kpis'],
+    fz: ['FleetZap maintenance KPI guide', 'https://fleetzap.com/guides/maintenance-kpis'],
+    iso: ['ISO 15143-3 data fields (John Deere docs)', 'https://developer.deere.com/dev-docs/aemp'],
+    pm: ['HEDS PM compliance article', 'blog/pm-compliance-24-hour-uptime.html'],
+    oec: ['HEDS Rental KPI Library', 'rental-kpi-library.html#rental-kpis'],
+    rsd: ['HEDS Rental Service Manager Dashboard', 'rental-service-manager-dashboard.html']
+  };
+
+  var NONE = 'No published industry benchmark found, and HEDS has set no target.';
+
+  var oec = T && T.maintenance_cost_oec ? T.maintenance_cost_oec.text : '8% to 10% of OEC. Above 10% is a WARN.';
+
+  var CORE = [
+    ['Equipment Utilization',
+      'Working hours divided by planned hours, times 100.',
+      'Comparator survey results for 2026: median 66%, top quarter 80% or more, bottom quarter 44% or less. These are survey results, not HEDS targets.',
+      [S.defs, S.c26],
+      'It shows whether the fleet works the hours you planned for it, and where idle iron or a fleet too big for the work is hiding. Plan the hours for your season.'],
+    ['Equipment Availability and Downtime',
+      'Scheduled hours minus downtime hours, divided by scheduled hours, times 100. Downtime is the same measure seen from the other side.',
+      NONE,
+      [S.sf, S.fz],
+      'An unavailable machine stalls the crew standing around it, and that cost rarely shows up in the repair bill. Time spent waiting on a part or a dealer technician sits inside downtime.'],
+    ['Cost per Operating Hour',
+      'Annual owning costs plus annual operating costs, divided by annual operating hours. Owning costs are the fixed costs, such as purchase price less residual value, interest, insurance and taxes. Operating costs are fuel, wear parts, preventive maintenance and repairs.',
+      'No published benchmark found, and HEDS has set no target. The right number depends on the machine and the hours it works.',
+      [S.ce],
+      'It is the number that belongs in a bid and in a keep, sell or rent decision. A machine that sits spreads its fixed cost over fewer hours, so its cost per hour climbs.'],
+    ['Repair and Maintenance Cost as a Percent of Estimated Replacement Value',
+      'Equipment repair and maintenance costs divided by estimated replacement value, times 100. Estimated replacement value is what it would cost to replace the asset with an equivalent one.',
+      'Comparator survey results for 2026: top quarter spend 8% or less of replacement value, bottom quarter spend 21% or more. These are survey results, not HEDS targets.',
+      [S.defs, S.c26],
+      'It is the core repair or replace screen, and it lets you compare fleets of different ages because replacement value is today\u2019s cost, not the original invoice.'],
+    ['Maintenance Cost as a Percent of OEC',
+      'Annual maintenance cost, with technician labor left out, divided by fleet OEC, times 100. OEC is the original equipment cost.',
+      oec,
+      [S.oec],
+      'HEDS reads maintenance cost against what the fleet cost to buy. This is a different measure from the replacement value row above, with a different denominator and technician labor left out, so do not compare the two targets.'],
+    ['Preventive Maintenance Compliance',
+      'Preventive maintenance services completed by their due interval divided by preventive maintenance services due, times 100. The industry definition allows an agreed window around the due date.',
+      'No published industry benchmark found, and no settled HEDS target. Track it weekly by unit and class.',
+      [S.pm, S.defs],
+      'A missed service shows up later as a breakdown. Set the interval in engine hours for machines that run all day without traveling far.'],
+    ['Mean Time Between Failures',
+      'Total uptime hours divided by the number of genuine breakdowns.',
+      'No published number. The Comparator reports that stronger fleets showed a higher mean time between failures, without printing the hours.',
+      [S.defs, S.c26],
+      'It tells you how long a machine works before it fails on shift. One failure in a paving train, a crusher line or a plant can stop the whole crew.'],
+    ['Engine Idle Percent',
+      'Hours reported at idle by telematics divided by total meter hours, times 100. Without telematics, use total meter hours minus working hours, divided by total meter hours.',
+      'No published industry benchmark found, and HEDS has set no target.',
+      [S.defs, S.iso],
+      'Idle time burns fuel, adds meter hours that cut resale value, and wears the engine without moving material.']
   ];
+
+  var SECONDARY = [
+    ['Fleet Utilization, Dollars Based',
+      'Actual internal job charges divided by the target job charges, times 100. Machines can be grouped by category with an average rate.',
+      NONE,
+      [S.defs],
+      'Hours treat a small unit and a large one alike. Dollars give more weight to the machines that cost more to own.'],
+    ['Down Events per 1,000 Hours',
+      'Down events times 1,000, divided by equipment hours worked.',
+      NONE,
+      [S.defs],
+      'It states reliability as a failure rate, which makes machines with different hour counts easier to compare.'],
+    ['Emergency Work Hours as a Percent of Maintenance Hours',
+      'Hours on emergency work orders divided by total maintenance hours, times 100.',
+      NONE,
+      [S.defs, S.c26],
+      'It is the lagging partner to preventive maintenance compliance. High emergency hours usually mean the planned program is not keeping up.'],
+    ['Preventive and Predictive Maintenance as a Percent of Maintenance Hours',
+      'Maintenance hours spent on preventive and predictive work divided by total maintenance hours, times 100.',
+      'Comparator survey results for 2023: the best in class group spent 21% of maintenance hours on preventive and predictive work, against 14.5% for the typical respondent. These are survey results, not HEDS targets.',
+      [S.defs, S.c23],
+      'A shop that lives on breakdowns has a low planned share. Fleets with a larger planned share also reported fewer down events.'],
+    ['Repair and Maintenance Cost as a Percent of Throughput',
+      'Equipment repair and maintenance costs divided by construction revenue less subcontract costs and material costs, times 100.',
+      'Comparator survey results for 2026: top quarter stayed under 3% of throughput. These are survey results, not HEDS targets.',
+      [S.defs, S.c26],
+      'Taking out subcontracts and materials keeps the ratio steady for a contractor whose revenue includes materials it sells or work it sublets.'],
+    ['Fuel as a Percent of Total Equipment Cost',
+      'Fuel cost, including additives, delivery and diesel exhaust fluid, divided by total equipment cost, times 100. Total equipment cost is ownership cost plus repair and maintenance cost plus fuel.',
+      'Comparator survey results for 2023 split equipment cost into 50.4% ownership, 29.9% repair and maintenance and 19.8% fuel. That is a snapshot, not a target.',
+      [S.defs, S.c23r],
+      'It shows whether the fleet is being eaten by capital, by the shop or by fuel, and each one points to a different fix.'],
+    ['Mean Time to Repair',
+      'Total hands-on mechanical repair hours divided by total completed repair jobs.',
+      NONE,
+      [S.rsd],
+      'It shows how long a repair takes once a machine is in the shop. Add the time spent waiting on parts to see how long the machine is really down.']
+  ];
+
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  var wrap = el('div', 'dd-wrap'), table = el('table', 'dd-table');
-  var head = el('thead'), hr = el('tr');
-  ['Area', 'KPI', 'HEDS target', 'Why it matters to a fleet owner'].forEach(function (h) { hr.appendChild(el('th', '', h)); });
-  head.appendChild(hr); table.appendChild(head);
-  var body = el('tbody'), last = '';
-  ROWS.forEach(function (r) {
-    var t = T[r[1]]; if (!t) return;
-    var tr = el('tr'), c0 = el('td', 'dd-dept', r[0]); c0.setAttribute('data-label', 'Area');
-    if (r[0] === last) c0.className = 'dd-dept dd-repeat'; last = r[0];
-    var c1 = el('td', 'dd-kpi'); c1.setAttribute('data-label', 'KPI');
-    var a = el('a', '', t.name); a.href = r[3]; a.style.color = 'inherit'; c1.appendChild(a);
-    var c2 = el('td', '', t.short || t.text); c2.setAttribute('data-label', 'HEDS target');
-    var c3 = el('td', '', r[2]); c3.setAttribute('data-label', 'Why it matters');
-    [c0, c1, c2, c3].forEach(function (c) { tr.appendChild(c); }); body.appendChild(tr);
-  });
-  table.appendChild(body); wrap.appendChild(table); root.textContent = ''; root.appendChild(wrap);
+  function link(s) {
+    var a = el('a', '', s[0]); a.href = s[1]; a.style.color = 'inherit'; a.style.textDecoration = 'underline';
+    if (/^https?:/.test(s[1])) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s[0] + ' (opens in a new tab)'); }
+    return a;
+  }
+  function build(rows, heading) {
+    var h = el('h3', 'fleet-tier', heading); h.style.cssText = 'margin:18px 0 8px;font-size:1rem;';
+    root.appendChild(h);
+    var wrap = el('div', 'dd-wrap'), table = el('table', 'dd-table');
+    var head = el('thead'), hr = el('tr');
+    ['KPI', 'Formula', 'Benchmark or HEDS target, and source', 'Why it matters to a fleet owner'].forEach(function (t) { hr.appendChild(el('th', '', t)); });
+    head.appendChild(hr); table.appendChild(head);
+    var body = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      var c0 = el('td', 'dd-kpi', r[0]); c0.setAttribute('data-label', 'KPI');
+      var c1 = el('td', '', r[1]); c1.setAttribute('data-label', 'Formula');
+      var c2 = el('td'); c2.setAttribute('data-label', 'Benchmark or HEDS target, and source');
+      c2.appendChild(el('div', '', r[2]));
+      var src = el('div'); src.style.cssText = 'margin-top:6px;font-size:0.78rem;color:var(--muted,#94a3b8);';
+      r[3].forEach(function (x, i) { if (i) src.appendChild(document.createTextNode(' and ')); src.appendChild(link(x)); });
+      c2.appendChild(src);
+      var c3 = el('td', '', r[4]); c3.setAttribute('data-label', 'Why it matters');
+      [c0, c1, c2, c3].forEach(function (c) { tr.appendChild(c); }); body.appendChild(tr);
+    });
+    table.appendChild(body); wrap.appendChild(table); root.appendChild(wrap);
+  }
+  root.textContent = '';
+  build(CORE, 'Core fleet KPIs (8)');
+  build(SECONDARY, 'Secondary fleet measures');
 })();
