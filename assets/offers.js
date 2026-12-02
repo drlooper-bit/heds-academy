@@ -138,7 +138,7 @@
 
     seats: {
       title: 'Fractional Executive',
-      lead: 'HEDS holds one named seat for an agreed term, runs the daily and weekly rhythm with your managers, and reports the numbers to you every week.',
+      lead: 'HEDS holds one named seat for an agreed term. We run the daily and weekly rhythm with your managers and report the numbers to you every week. HEDS brings strong financial management in each area it leads. We build operating plans that fix the problems and produce results.',
       steps: [
         { h: 'Name the seat', t: 'You and HEDS agree which seat we will fill, for how long, which managers we will lead and coach, and the onsite days.' },
         { h: 'Set the baseline', t: 'In the first 30 days we pull your reports, start the daily WIP stand-up and the weekly meetings, and give you a written baseline against the HEDS targets.' },
@@ -149,7 +149,7 @@
       price: [
         { label: 'Fractional Executive seat', amount: '$200 an hour' }
       ],
-      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
+      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim or Fractional General Manager, Fleet Manager, and senior operations and business development roles. It also applies to Interim or Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations. Fixed Operations leadership is included, for equipment dealers and rental companies. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
