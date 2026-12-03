@@ -10,6 +10,8 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/offers.css">
 <script src="assets/offers.js"></script>
+<link rel="stylesheet" href="assets/slides.css">
+<script src="assets/slides.js"></script>
 <link rel="canonical" href="https://hedsconsulting.net/">
 <meta property="og:title" content="HEDS | Heavy Equipment Dealer Solutions">
 <meta property="og:description" content="HEDS is an operating practice for equipment dealers, rental companies, fleets, and buyers of those businesses. Fractional Executive seats, the $1,200 Operational Health Analysis, a 90-day pilot implementation, audits, diligence, and training.">
@@ -875,7 +877,7 @@ input, select, textarea {
 
 <!-- ===== OVERVIEW SECTION ===== -->
 <div class="section active" id="sec-overview" role="tabpanel">
-  <span id="overview"></span>
+  <span data-slide="Welcome" id="overview"></span>
   <img src="heds-hero-banner.jpg" alt="Heavy equipment lineup, excavators and wheel loaders" class="hero-banner" width="1328" height="332" onerror="this.style.display='none'">
   <nav class="areas-bar" aria-label="Areas we cover">
     <button type="button" class="area-btn" onclick="showSection('fractional')">Fractional Executive</button>
@@ -892,7 +894,7 @@ input, select, textarea {
     <p class="hero-cta"><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a></p>
   </div>
 
-  <div class="card" style="border-color:var(--accent);">
+  <div data-slide="Services in Brief" class="card" style="border-color:var(--accent);">
     <h2>Fractional Executive</h2>
     <p>Senior leadership for your whole equipment business, without the full-time hire. HEDS places an experienced operating executive in the seat that runs your dealership, rental company or fleet.</p>
     <p>The seat can be the General Manager, the VP of Operations or the Fleet Manager. It can also be the head of Product Support or the leader of sales and business development. We write the operating plan, run it with your managers, and report the numbers to you every week.</p>
@@ -906,7 +908,7 @@ input, select, textarea {
     <h2>Operational Health Analysis</h2>
     <p>Money leaves the branch in ways the month-end P&amp;L does not show clearly. Aged WIP, unbilled technician hours, parts stock-outs and dead stock, and work orders that linger after last labor all add up.</p>
     <p>HEDS puts a dollar figure on those leaks, using your own numbers, and recommends where to start.</p>
-    <div data-offer="analysis"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
+    <p><a class="cta-secondary" href="#dealership">See the steps and price on the Dealership tab →</a></p>
   </div>
 
   <span id="pilot"></span>
@@ -914,10 +916,10 @@ input, select, textarea {
     <h2>90-Day Pilot Implementation</h2>
     <p>Findings only matter if the floor changes. After the Operational Health Analysis or an audit, HEDS stays with your service and parts managers for 90 days and leads the turnaround.</p>
     <p>We coach the work against the plan, so the leaks get closed and the new rhythm holds.</p>
-    <div data-offer="pilot"><noscript><p>The 90-day pilot is priced based on the work we agree to perform. Each quote lists the scope and the total before work starts. Travel time, mileage, lodging and meals are invoiced at actual cost. Call (352) 724-5603 to talk about it.</p></noscript></div>
+    <p><a class="cta-secondary" href="#dealership/2">See the steps and price on the Dealership tab →</a></p>
   </div>
 
-  <div class="card">
+  <div data-slide="Audits, Diligence and Training" class="card">
     <h2>Onsite Audits</h2>
     <p>When you want an onsite review, the Single Location Audit is $1,600 for 8 hours. A Full Branch Audit is $3,200 for 16 hours. Multi branch audits are $2,800 for one day per site or $4,800 for two days per site. If you book the $1,600 Single Location Audit within 30 days of the Operational Health Analysis, your $1,200 is credited toward it. You pay $400 more. Travel time, mileage, lodging and meals are invoiced at actual cost.</p>
     <p>The Due Diligence tab has the full audit offer, including the findings report and the scorecard.</p>
@@ -939,21 +941,14 @@ input, select, textarea {
 
   <!-- ===== INITIAL SNAPSHOT (free look; shared on Overview, Dealership and Rental) ===== -->
   <span id="snapshot"></span>
-  <div class="card" style="border-color:var(--accent);" data-shared="snapshot-card">
+  <div data-slide="Free Snapshot" class="card" style="border-color:var(--accent);">
     <h2>A Free Initial Snapshot Is Also Available</h2>
-    <p style="color:var(--accent);font-weight:600;font-size:1.05rem;">We show you the biggest dollar leak in your location before you commit to anything else.</p>
-    <p>You send a small set of reports you already run, such as the Departmental P&amp;L Summary, the Open Work Order Report and the Shop Labor Tracking Report. If your system names them differently, the Service Manager and Parts Manager dashboards list what each report is called in IntelliDealer / e-Emphasys, Epicor and Texada.</p>
-    <p>HEDS returns a short snapshot of where your location stands on a handful of KPIs from the HEDS KPI Library, such as location absorption, effective labor rate against 95% of posted rate, labor recovery, parts gross margin and Last Labor to Invoice. The snapshot calls out your biggest dollar leak, so you know exactly where to start.</p>
-    <p>Rental locations can also include fleet measures from the KPI Library, such as time utilization, dollar utilization and maintenance cost as a percent of OEC.</p>
-    <div data-offer="snapshot"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
-    <div style="text-align:center;margin-top:16px;">
-      <a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Request Your Initial Snapshot<span class="sr-only"> (opens in a new tab)</span></a>
-      <p style="font-size:0.85rem;margin:12px 0 0;"><a href="dealer-kpi-library.html" style="color:var(--muted);">Browse the Dealer KPI Library</a></p>
-    </div>
+    <p>The snapshot shows the biggest dollar leak in your location before you commit to anything else.</p>
+    <p><a class="cta-secondary" href="#dealership/3">See how the snapshot works on the Dealership tab →</a></p>
   </div>
 
 
-  <div class="card">
+  <div data-slide="Why HEDS and Next Step" class="card">
     <h2>What Makes HEDS Different</h2>
     <p>HEDS is an operating practice, not a course-first academy and not a generic consulting firm. We work from your real numbers, on your shop floor when the work is onsite, and through a standing report rhythm when we lead the work or hold a seat.</p>
     <p>The practice also includes a clear read of one location, then a 90-day pilot implementation in which HEDS leads the turnaround and coaches the service and parts managers. The Fractional Executive seats are part of the same practice. Those seats run from General Manager and Fleet Manager through senior operations, product support, and sales and business development. Training stays available as a supporting offer after that work is scoped.</p>
@@ -990,7 +985,7 @@ input, select, textarea {
 
 <!-- ===== FRACTIONAL EXECUTIVE SECTION (#fractional, #fractional-executive, #operating-seats, #seats resolve here) ===== -->
 <div class="section" id="sec-fractional" role="tabpanel">
-  <span id="fractional"></span>
+  <span data-slide="Fractional Executive" id="fractional"></span>
   <span id="fractional-executive"></span>
   <span id="operating-seats"></span>
   <span id="seats"></span>
@@ -1020,7 +1015,7 @@ input, select, textarea {
     </table></div>
   </div>
 
-  <div class="card">
+  <div data-slide="Interim, Fractional or Permanent" class="card">
     <h2>Interim, Fractional or a Bridge to a Permanent Hire</h2>
     <div class="table-container"><table class="table">
       <tr><th>Seat</th><th>How it works</th><th>When it fits</th></tr>
@@ -1042,7 +1037,7 @@ input, select, textarea {
     </table></div>
   </div>
 
-  <div class="card">
+  <div data-slide="The Seats We Fill" class="card">
     <h2>The Seats HEDS Fills</h2>
     <p>Each seat is written for the whole business first, then for the function. Where HEDS has set a target, it is in the scorecard below. For every other measure, the seat sets the baseline with you.</p>
     <div class="table-container"><table class="table">
@@ -1060,7 +1055,7 @@ input, select, textarea {
     <p>The Fleet Manager seat follows the AEMP and CFMA definitions shown on the <a href="fleet-owners.html" style="color:var(--accent);">Fleet Owners page</a>.</p>
   </div>
 
-  <div class="card">
+  <div data-slide="Operating Plan and First 90 Days" class="card">
     <h2>How We Build the Operating Plan</h2>
     <p>The operating plan is the main deliverable of every seat. It is a short written plan with a named owner and a date for each priority.</p>
     <div class="table-container"><table class="table">
@@ -1084,7 +1079,7 @@ input, select, textarea {
     </table></div>
   </div>
 
-  <div class="card">
+  <div data-slide="What You Receive" class="card">
     <h2>What You Receive</h2>
     <ul style="margin-left:20px;">
       <li>A written baseline of the business against the HEDS targets.</li>
@@ -1098,7 +1093,7 @@ input, select, textarea {
     </ul>
   </div>
 
-  <div class="card">
+  <div data-slide="The Numbers We Hold the Seat To" class="card">
     <h2>The Numbers We Hold the Seat To</h2>
     <p>The weekly scorecard shows where the operation stands against these HEDS targets. The definitions are in the <a href="dealer-kpi-library.html" style="color:var(--accent);">Dealer KPI Library</a> and the <a href="rental-kpi-library.html" style="color:var(--accent);">Rental KPI Library</a>.</p>
     <div class="table-container"><table class="table">
@@ -1123,7 +1118,7 @@ input, select, textarea {
     <p>The seat answers for more than service and parts. It also answers for the P&amp;L, the absorption of the whole location, and the fleet and sales results. For measures without a set target, the first written deliverable is the baseline.</p>
   </div>
 
-  <div class="card">
+  <div data-slide="Engagement Options" class="card">
     <h2>Engagement Options</h2>
     <p>Each option is quoted based on the work we agree to perform. The quote lists the scope and the total before work starts. Travel time, mileage, lodging and meals are invoiced at actual cost.</p>
     <div class="table-container"><table class="table">
@@ -1137,7 +1132,7 @@ input, select, textarea {
     <p>The Operational Health Analysis is a good starting point, but it is not required.</p>
   </div>
 
-  <div class="card">
+  <div data-slide="Questions We Hear" class="card">
     <h2>Questions We Hear</h2>
     <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">What is the difference between a fractional executive and a consultant?</h3>
     <p>A consultant recommends changes and steps away. An interim or fractional executive holds a named seat, owns results, leads the managers, and attends the leadership meetings. HEDS holds the seat and runs the rhythm with your team.</p>
@@ -1159,7 +1154,7 @@ input, select, textarea {
     <p>Construction, agricultural, truck, forklift and crane rental dealers and rental companies. Municipal and utility fleets and contractors with owned fleets. Private equity and search fund buyers of those businesses. We work across the United States.</p>
   </div>
 
-  <div class="card" style="text-align:center;">
+  <div data-slide="Book a Discovery Call" class="card" style="text-align:center;">
     <h2>Tell Us Which Seat Is Empty or Overstretched</h2>
     <p>A discovery call is the place to talk about the seat, the business, and the numbers you already track. Call (352) 724-5603, or book a time.</p>
     <p><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener" style="margin:6px;">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a> <a class="cta-btn" href="tel:3527245603" style="margin:6px;">Call (352) 724-5603</a></p>
@@ -1172,7 +1167,7 @@ input, select, textarea {
 
 <!-- ===== DUE DILIGENCE SECTION ===== -->
 <div class="section" id="sec-diligence" role="tabpanel">
-  <span id="diligence"></span>
+  <span data-slide="What We Audit" id="diligence"></span>
   <div class="hero">
     <h2>Due Diligence &amp; Operational Inspections</h2>
     <p>We walk your floor, pull your ERP reports, and show you exactly where the cash is leaving. This is not a desktop review. It is a full onsite operational audit of your service, parts, and rental departments.</p>
@@ -1208,9 +1203,9 @@ input, select, textarea {
     </div>
   </div>
 
-  <div data-offer="audit"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
+  <div data-slide="Onsite Audit Steps and Price" data-offer="audit"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
 
-  <div class="card">
+  <div data-slide="What You Get and EBITDA Quality" class="card">
     <h2>What You Get</h2>
     <p>The audit delivers an operational findings report with dollar-quantified revenue leaks, a department-by-department scorecard showing current state against industry benchmarks, and a prioritized fix list ranked by dollar impact and ease of implementation.</p>
     <p>It also delivers a Last Labor to Invoice analysis of work orders open past 48 hours after the last labor, with specific hold reasons and dollar exposure, a labor reconciliation showing unbilled hours and dollar exposure, a parts inventory health snapshot covering fill rate, dead stock and aging, and a rental fleet utilization and downtime analysis. If behavioral gaps are driving the leaks, it includes a recommendation for a training engagement.</p>
@@ -1222,7 +1217,7 @@ input, select, textarea {
     <p>HEDS also provides a post-acquisition integration plan that says what to fix first and in what order, a branch-level consistency audit that shows whether all locations are operating to the same standard, and a management capability assessment of whether the current team can execute the plan.</p>
   </div>
 
-  <span id="dd-scorecard"></span>
+  <span data-slide="Due Diligence Scorecard" id="dd-scorecard"></span>
   <div class="card dd-scope" style="border-color:var(--accent);">
     <h2>Due Diligence Scorecard: Visibility View</h2>
     <p>These are the KPIs a buyer should check in each department, the HEDS target for each, and why each one matters to EBITDA quality.</p>
@@ -1234,9 +1229,12 @@ input, select, textarea {
     </div>
   </div>
 
-  <div data-offer="analysis"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
 
-  <div class="card">
+  <div class="card" style="text-align:center;">
+    <p><a class="cta-secondary" href="#dealership">The Operational Health Analysis, the remote review, is on the Dealership tab →</a></p>
+  </div>
+
+  <div data-slide="Service Menu and Inspections" class="card">
     <h2>Service Menu</h2>
     <p>Each audit's price is shown with it above. Larger or multi-location work is scoped on a discovery call.</p>
     <div class="table-container"><table class="table">
@@ -1261,7 +1259,7 @@ input, select, textarea {
 
 <!-- ===== DEALERSHIP SECTION ===== -->
 <div class="section" id="sec-dealership" role="tabpanel">
-  <span id="dealership"></span>
+  <span data-slide="Operational Health Analysis" id="dealership"></span>
   <div class="hero">
     <h2>Dealership Operating Support</h2>
     <p>HEDS leads operating work in service, parts and aftermarket at equipment dealerships. The Operational Health Analysis is a practical place to start. Training remains available as a supporting offer after the operating work is scoped, using your real data, on your floor, with your numbers.</p>
@@ -1269,254 +1267,63 @@ input, select, textarea {
 
   <div data-offer="analysis"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
 
-  <!-- ===== WHAT THE ACADEMY DOES ===== -->
-  <div class="card">
-    <h2>What the Academy Does</h2>
-    <p>Heavy-equipment dealers, rental platforms, and equipment groups track KPIs but fail on the daily behaviors that drive them. The Academy closes that gap, onsite, with your real data, using exact operating standards developed across multi-location product support leadership on the dealer floor.</p>
+  <div data-slide="90-Day Pilot Implementation" data-offer="pilot"></div>
 
-    <h3 style="color:var(--accent);margin-top:16px;">Why most dealer training fails</h3>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <h3>The Problem</h3>
-        <p style="font-size:0.95rem;">Generic leadership programs miss heavy-equipment operational reality. Classroom learning dies on the floor, with no connection to WIP boards, parts counters or rent-ready lists. Managers hear &quot;labor recovery&quot; or &quot;fill rate&quot; but leave without a single checklist or scorecard they can use Monday morning.</p>
-      </div>
-      <div class="problem-card solution">
-        <h3>What the HEDS Operating Discipline Academy Does Differently</h3>
-        <p style="font-size:0.95rem;">Every module uses your actual operational data, including aged WIP, parts snapshots, fleet status and branch scorecards. Participants build or refine their own scorecards and action plans during the onsite. Human management behaviors are primary, and technology is secondary. Follow-up coaching is available on a performance-triggered basis and is not bundled into a package you may not need.</p>
-      </div>
-    </div>
-  </div>
+  <div data-slide="Free Initial Snapshot" data-clone="snapshot-card" style="display:contents"></div>
 
-  <!-- ===== STATS BAR ===== -->
-  <div class="stats">
-    <div class="stat-box"><span class="stat-num">4</span><span class="stat-label">Training Tracks (2 Live, 2 in Development)</span></div>
-    <div class="stat-box"><span class="stat-num">50</span><span class="stat-label">Assessment Questions</span></div>
-    <div class="stat-box"><span class="stat-num">90</span><span class="stat-label">Day Action Plan</span></div>
-  </div>
-
-  <div class="card" style="text-align:center;">
-    <p style="color:var(--accent);font-weight:600;font-size:1.1rem;margin:0;">You leave with standards installed, not just slides reviewed.</p>
-  </div>
-
-  <div data-clone="snapshot-card" style="display:contents"></div>
-
-  <div class="card" style="text-align:center;">
+  <div data-slide="Dealer KPI Library" class="card" style="text-align:center;">
     <h2>Dealer KPI Library and Calculator</h2>
     <p>The HEDS Service and Parts KPIs plus location absorption, with a link into each dealer dashboard and a slider calculator.</p>
     <a class="cta-btn" href="dealer-kpi-library.html">Open the Dealer KPI Library</a>
     <a class="cta-secondary" href="dealer-kpi-library.html#service-calculator" style="display:block;margin-top:12px;">Go to the KPI Calculators →</a>
   </div>
 
-  <div class="card">
+  <div data-slide="What We Audit" class="card">
     <h2>What We Audit</h2>
     <div class="service-grid" data-clone="audit-service audit-parts"></div>
   </div>
 
-  <!-- ===== DEALER TRAINING TRACKS ===== -->
-  <div class="card">
-    <h2>Training Tracks</h2>
-    <div data-shared="tracks-intro" style="display:contents">
-      <p style="margin-bottom:16px;">Each track is a standalone program with its own interactive dashboard and 50-question assessment. All tracks share a Day 1 financial foundation so every role speaks the same language before breaking into position-specific work. Click any track to preview the curriculum syllabus and sign up.</p>
-    </div>
-
-    <div style="display:grid;gap:14px;">
-
-      <!-- Track 1: Service Manager -->
-      <div data-shared="track-sm" style="display:contents">
-      <div class="card" style="margin-bottom:0;border-color:var(--border);">
-        <h3 style="color:var(--accent);">🔧 Service Manager Training</h3>
-        <div class="track-audience">Service Managers, Service Advisors, Shop Foremen, Service Administrators, Field Service Coordinators, Dispatch</div>
-        <p style="font-size:0.9rem;margin-bottom:12px;">Stop managing by month-end reports and start driving the shop floor daily. This track installs the operating discipline that turns absorption rate, labor recovery, labor utilization, and WIP control from monthly surprises into daily habits. Participants leave with their own scorecard, a 90-day action plan built on their real data, and the daily rhythms that keep service contribution where it belongs, covering 70 to 75% of the location's total operating expenses.</p>
-        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
-        <div class="track-buttons">
-          <a href="curriculum-index.html#sm" class="btn-preview">Preview Curriculum</a>
-          <a href="service-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
-          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Service%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
-        </div>
-      </div>
-      </div>
-
-      <!-- Track 4: Parts Manager -->
-      <div data-shared="track-pm" style="display:contents">
-      <div class="card" style="margin-bottom:0;border-color:var(--border);">
-        <h3 style="color:var(--accent);">📦 Parts Manager Training</h3>
-        <div class="track-audience">Parts Managers, Assistant Parts Managers, Parts Counter Supervisors, Warehouse/Inventory Leads</div>
-        <p style="font-size:0.9rem;margin-bottom:12px;">Run the parts department as the profit center it should be, not the cost center everyone tolerates. This track installs the discipline that turns inventory, margin, and fill rate into managed outcomes: stock order efficiency, obsolescence control, parts-to-labor ratio, and salary as a percentage of gross profit. Participants leave with a profit-leak diagnostic built on their own data and a 90-day plan to move every KPI in the right direction.</p>
-        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
-        <div class="track-buttons">
-          <a href="curriculum-index.html#pm" class="btn-preview">Preview Curriculum</a>
-          <a href="parts-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
-          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Parts%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
-        </div>
-      </div>
-      </div>
-
-      <!-- Track 5: Branch Manager (Coming Soon) -->
-      <div data-shared="track-bm" style="display:contents">
-      <div class="card" style="margin-bottom:0;border-color:var(--border);opacity:0.85;">
-        <h3 style="color:var(--accent);">🏢 Branch Manager Training</h3>
-        <div class="track-audience">Branch Managers, General Managers, Multi-Store Leaders</div>
-        <p style="font-size:0.9rem;margin-bottom:12px;">Cross-departmental leadership across parts, service, rental, and sales. Covers branch P&amp;L, staffing, safety, customer retention, and branch-level KPI orchestration. The curriculum is in development.</p>
-        <div class="track-stats"><span>In development</span></div>
-        <span class="badge-coming-soon">Coming Soon</span>
-      </div>
-      </div>
-
-      <!-- Track 6: Regional & Executive (Coming Soon) -->
-      <div data-shared="track-re" style="display:contents">
-      <div class="card" style="margin-bottom:0;border-color:var(--border);opacity:0.85;">
-        <h3 style="color:var(--accent);">📊 Regional &amp; Executive Leadership</h3>
-        <div class="track-audience">Regional Managers, Product Support Executives, Owners</div>
-        <p style="font-size:0.9rem;margin-bottom:12px;">Multi-branch orchestration, capital allocation, dealer group strategy, and executive KPI oversight. The curriculum is in development.</p>
-        <div class="track-stats"><span>In development</span></div>
-        <span class="badge-coming-soon">Coming Soon</span>
-      </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ===== SHARED ACADEMY BLOCKS (also shown on Rental) ===== -->
-  <div data-shared="academy-common" style="display:contents">
-  <!-- ===== HOW IT WORKS (shared offer illustrations) ===== -->
-  <div data-offer="training"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
-  <div data-offer="followup"></div>
-
-  <!-- ===== CURRICULUM DESIGN ===== -->
-  <div class="card">
-    <h2>Curriculum Design</h2>
-    <p style="margin-bottom:12px;">Every program begins with a <strong>shared financial foundation</strong> so all participants speak the same language: absorption, EBITDA and margin drivers, ROI on operational decisions, variable vs. fixed expense management.</p>
-    <p style="margin-bottom:12px;">After the foundation, participants break into <strong>position-specific tracks</strong> with standards, checklists, scorecards, and role-play exercises tailored to their daily responsibilities.</p>
-    <p style="margin-bottom:12px;">Every module follows: <strong>Diagnose → Standard → Rhythm → KPI → Role-Play → Accountability</strong>. If the participant cannot leave the room and execute the standard tomorrow without HEDS present, the module is filler.</p>
-  </div>
-
-  <!-- ===== WHAT EVERY TRACK INCLUDES ===== -->
-  <div class="card">
-    <h2>What Every Track Includes</h2>
-    <div class="service-grid">
-      <div class="service-card" style="text-align:left;">
-        <h3 style="color:var(--accent);">Position-Specific Curriculum</h3>
-        <p style="font-size:0.9rem;">5-20 modules per track, each following the same pattern: Diagnose → Standard → Rhythm → KPI → Live Fix → Accountability</p>
-      </div>
-      <div class="service-card" style="text-align:left;">
-        <h3 style="color:var(--accent);">Interactive Dashboard</h3>
-        <p style="font-size:0.9rem;">Browser-based calculators where managers enter their own numbers. There is no software to install, it works on any device, and you keep it after training.</p>
-      </div>
-      <div class="service-card" style="text-align:left;">
-        <h3 style="color:var(--accent);">Management Readiness Score</h3>
-        <p style="font-size:0.9rem;">Step one of every training cycle. 50-question timed test (90 min). Tests industry knowledge, not HEDS methodology. Score, module breakdown, and focus area recommendations.</p>
-      </div>
-      <div class="service-card" style="text-align:left;">
-        <h3 style="color:var(--accent);">90-Day Action Plan</h3>
-        <p style="font-size:0.9rem;">Written plan from each participant's own dealership or rental company data. Signed, dated, and committed to review. Days 1-30 install rhythm, 31-60 fix leaks, 61-90 sustain.</p>
-      </div>
-    </div>
-    <p>Every track also includes a Management Readiness Score and implementation templates, which are scorecards, checklists and decision trees. Follow-up coaching is available separately. It is performance-triggered and is not bundled.</p>
-  </div>
-
-  <!-- ===== WHO SHOULD ATTEND ===== -->
-  <div class="card">
-    <h2>Who Should Attend</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-      <span class="badge badge-gold">Service Managers</span>
-      <span class="badge badge-gold">Service Advisors</span>
-      <span class="badge badge-gold">Shop Foremen</span>
-      <span class="badge badge-gold">Service Administrators</span>
-      <span class="badge badge-gold">Field Service Coordinators</span>
-      <span class="badge badge-gold">Dispatch</span>
-      <span class="badge badge-gold">Parts Managers</span>
-      <span class="badge badge-gold">Rental Managers</span>
-      <span class="badge badge-gold">Fleet Managers</span>
-      <span class="badge badge-gold">Branch Managers</span>
-      <span class="badge badge-gold">Regional Managers</span>
-    </div>
-    <p style="font-size:0.9rem;">Individual manager training or location packages: 5 days onsite per manager, one-on-one with a HEDS Qualified Instructor. Location packages include cross-functional integration so your whole team works together.</p>
-  </div>
-
-  <!-- ===== CTA ===== -->
+  <div data-slide="Book a Discovery Call" data-clone="book-call" style="display:contents"></div>
   <div class="card" style="text-align:center;">
-    <h2>Ready to close the gap?</h2>
-    <p>Book a 30-minute discovery call. We'll review your current state, identify the top 3 operational leaks, and recommend the right track for your team.</p>
-    <a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a>
-  </div>
+    <p><a class="cta-secondary" href="#training">Dealer training is on the Training tab →</a></p>
   </div>
 </div>
 
 
 <!-- ===== RENTAL SECTION ===== -->
 <div class="section" id="sec-rental" role="tabpanel">
-  <span id="rental"></span>
+  <span data-slide="Rental Operating Support" id="rental"></span>
   <div class="hero">
     <h2>Rental Operating Support</h2>
     <p>HEDS leads operating work in rental and rental service. The same Operational Health Analysis, 90-day pilot and operating seats apply here. Training for Rental Managers and Rental Service Managers remains available as a supporting offer, using your real fleet data, with an interactive dashboard for each track.</p>
   </div>
 
-  <div class="stats">
-    <div class="stat-box"><span class="stat-num">2</span><span class="stat-label">Training Tracks (Live)</span></div>
-    <div class="stat-box"><span class="stat-num">50</span><span class="stat-label">Assessment Questions</span></div>
-    <div class="stat-box"><span class="stat-num">90</span><span class="stat-label">Day Action Plan</span></div>
-  </div>
-
-  <div data-clone="snapshot-card" style="display:contents"></div>
 
   <div class="card" style="text-align:center;">
+    <p><a class="cta-secondary" href="#dealership/3">The free initial snapshot is on the Dealership tab →</a></p>
+  </div>
+
+  <div data-slide="Rental KPI Library" class="card" style="text-align:center;">
     <h2>Rental KPI Library and Calculator</h2>
     <p>The HEDS Rental and Rental Service KPIs, with a link into each rental dashboard and a slider calculator.</p>
     <a class="cta-btn" href="rental-kpi-library.html">Open the Rental KPI Library</a>
     <a class="cta-secondary" href="rental-kpi-library.html#rental-calculator" style="display:block;margin-top:12px;">Go to the KPI Calculators →</a>
   </div>
 
-  <div class="card">
+  <div data-slide="What We Audit" class="card">
     <h2>What We Audit</h2>
     <div class="service-grid" data-clone="audit-service audit-parts audit-rental-fleet"></div>
   </div>
 
-  <!-- ===== RENTAL TRAINING TRACKS ===== -->
-  <div class="card">
-    <h2>Training Tracks</h2>
-    <div data-clone="tracks-intro" style="display:contents"></div>
-
-    <div style="display:grid;gap:14px;">
-
-      <!-- Track 2: Rental Service Manager -->
-      <div data-shared="track-rsm" style="display:contents">
-      <div class="card" style="margin-bottom:0;border-color:var(--border);">
-        <h3 style="color:var(--accent);">🚜 Rental Service Manager Training</h3>
-        <div class="track-audience">Rental Service Managers, Shop Foremen, Field Service Coordinators, PM Coordinators</div>
-        <p style="font-size:0.9rem;margin-bottom:12px;">Internal production only, no retail labor sales, just fleet uptime. This track builds the discipline that keeps rental equipment rent-ready and the shop priority-driven: PM status by unit, fleet reliability, turnaround standards, and wrench-time efficiency. Participants build scorecards from their own fleet data and leave with a 90-day plan to move MTTR, overdue PMs, and rent-ready turnaround in the right direction.</p>
-        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
-        <div class="track-buttons">
-          <a href="curriculum-index.html#rsm" class="btn-preview">Preview Curriculum</a>
-          <a href="rental-service-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
-          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Rental%20Service%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
-        </div>
-      </div>
-      </div>
-
-      <!-- Track 3: Rental Manager -->
-      <div data-shared="track-rm" style="display:contents">
-      <div class="card" style="margin-bottom:0;border-color:var(--border);">
-        <h3 style="color:var(--accent);">💰 Rental Manager Training</h3>
-        <div class="track-audience">Rental Managers, Rental Coordinators, Fleet Coordinators, Dispatch Leads</div>
-        <p style="font-size:0.9rem;margin-bottom:12px;">Own the rental department P&amp;L from fleet utilization to damage recovery. This track installs the commercial discipline that separates profitable rental operations from equipment parking lots: rate realization, time and dollar utilization, fleet capital allocation, contract and damage recovery, and logistics dispatch. Participants leave with their own department scorecard and a 90-day plan built on their actual fleet data.</p>
-        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
-        <div class="track-buttons">
-          <a href="curriculum-index.html#rm" class="btn-preview">Preview Curriculum</a>
-          <a href="rental-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
-          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Rental%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
-        </div>
-      </div>
-      </div>
-
-    </div>
+  <div data-slide="Book a Discovery Call" data-clone="book-call" style="display:contents"></div>
+  <div class="card" style="text-align:center;">
+    <p><a class="cta-secondary" href="#training">Rental training is on the Training tab →</a></p>
   </div>
-
-  <div data-clone="academy-common" style="display:contents"></div>
 </div>
 
 <!-- ===== FLEET SECTION ===== -->
 <div class="section" id="sec-fleet" role="tabpanel">
-  <span id="fleet"></span>
+  <span data-slide="Who This Is For" id="fleet"></span>
   <span id="fleet-owners"></span>
   <div class="card">
     <h2>Who This Is For</h2>
@@ -1524,14 +1331,14 @@ input, select, textarea {
     <p>If your machines spend time waiting on a shop, a part or a rental replacement, the measures below show where the hours and the money are going.</p>
   </div>
 
-  <div class="card dd-scope">
+  <div data-slide="What We Look At" class="card dd-scope">
     <h2>What HEDS Looks At</h2>
     <p>These are the fleet measures contractors with owned fleets track. The formulas follow the published definitions from the Association of Equipment Management Professionals (AEMP) and the Construction Financial Management Association (CFMA) wherever they exist. A benchmark appears only where the named source published one.</p>
     <p>Telematics that follow the ISO 15143-3 standard, also called AEMP 2.0, report operating hours, idle hours and fuel used from machines of different makes, and that data feeds several of these measures.</p>
     <div id="fleet-kpis"><noscript><p>This table needs JavaScript. Call (352) 724-5603 and we will send you the fleet KPI list.</p></noscript></div>
   </div>
 
-  <div class="card">
+  <div data-slide="Reading Your Fleet From Machine History" class="card">
     <h2>Reading Your Fleet From Machine History</h2>
     <p>Every machine leaves a record in its hour meter, its telematics feed, its work orders and its cost ledger. This is how HEDS reads that record.</p>
     <p>Start with each machine's engine hours, working hours, planned hours, down hours and total repair and maintenance cost for the period you want to judge. Work out utilization, availability and cost per operating hour by machine, then roll them up by equipment class.</p>
@@ -1540,7 +1347,7 @@ input, select, textarea {
     <p>The history is the evidence, and the decision stays with you.</p>
   </div>
 
-  <div class="card" style="border-color:var(--accent);text-align:center;">
+  <div data-slide="Start With a Conversation" class="card" style="border-color:var(--accent);text-align:center;">
     <h2>Start With a Conversation</h2>
     <p>HEDS works from your real data. A discovery call is the place to talk about your fleet and which of these measures you already track.</p>
     <p style="font-size:0.85rem;margin-top:12px;"><a href="fleet-owners.html" style="color:var(--muted);">Open this page on its own</a></p>
@@ -1556,7 +1363,7 @@ input, select, textarea {
 
 <!-- ===== TRAINING SECTION (#training, #academy and #tracks resolve here) ===== -->
 <div class="section" id="sec-training" role="tabpanel">
-  <span id="training"></span>
+  <span data-slide="HEDS Operating Discipline Academy" id="training"></span>
   <div class="hero">
     <h2>HEDS Operating Discipline Academy</h2>
     <p>Position-specific onsite training that installs daily operating discipline, using your real data, on your floor, with your numbers. It is not a webinar, a book or a generic management seminar.</p>
@@ -1590,7 +1397,7 @@ input, select, textarea {
     <p style="color:var(--accent);font-weight:600;font-size:1.1rem;margin:0;">You leave with standards installed, not just slides reviewed.</p>
   </div>
 
-  <span id="assessment"></span>
+  <span data-slide="Management Readiness Score" id="assessment"></span>
   <div class="card" id="step-one-assessment" style="border-color:var(--accent);">
     <h2>Step One: The Management Readiness Score</h2>
     <p>Every HEDS training cycle starts with the proctored 50-question Management Readiness Score. It shows HEDS where each student's knowledge is strong and where it is thin, so the five days focus where that manager needs them most. It is included in the 5-day course and is not sold on its own.</p>
@@ -1607,25 +1414,33 @@ input, select, textarea {
     <p>An unproctored online test measures how well someone uses Google and ChatGPT. A proctored test, with no open books and no AI assistants, measures what the manager actually knows when the DMS is down and the customer is on hold. Proctored means the score is real, so the gaps it shows are real.</p>
   </div>
 
-  <div class="card">
-    <h2>All Six Training Tracks</h2>
+  <div data-slide="Dealership Training Tracks" class="card">
+    <h2>Dealership Training Tracks</h2>
     <p style="margin-bottom:16px;">The six tracks here are the four dealership tracks and the two rental tracks combined, so the counts on the Dealership and Rental tabs cover only their own side. Each live track is a standalone 5-day onsite program with its own interactive dashboard and the 50-question Management Readiness Score, and each ends with a 90-day action plan built on your real data. All tracks share a Day 1 financial foundation so every role speaks the same language before breaking into position-specific work. Open any track to preview the curriculum or its dashboard.</p>
+    <div data-clone="tracks-intro" style="display:contents"></div>
     <div style="display:grid;gap:14px;">
       <div data-clone="track-sm" style="display:contents"></div>
       <div data-clone="track-pm" style="display:contents"></div>
-      <div data-clone="track-rm" style="display:contents"></div>
-      <div data-clone="track-rsm" style="display:contents"></div>
       <div data-clone="track-bm" style="display:contents"></div>
       <div data-clone="track-re" style="display:contents"></div>
     </div>
   </div>
 
+  <div data-slide="Rental Training Tracks" class="card">
+    <h2>Rental Training Tracks</h2>
+    <div style="display:grid;gap:14px;">
+      <div data-clone="track-rm" style="display:contents"></div>
+      <div data-clone="track-rsm" style="display:contents"></div>
+    </div>
+  </div>
+
   <div data-clone="academy-common" style="display:contents"></div>
+  <div data-slide="Book a Discovery Call" data-clone="book-call" style="display:contents"></div>
 </div>
 
 <!-- ===== CONTACT SECTION ===== -->
 <div class="section" id="sec-contact" role="tabpanel">
-  <span id="contact"></span>
+  <span data-slide="Let's Talk" id="contact"></span>
   <div class="hero">
     <h2>Let's Talk</h2>
     <p>Book a 30-minute discovery call. We'll review what's happening in your operation and recommend where to start, whether that's an inspection, training, or both.</p>
@@ -1655,13 +1470,13 @@ input, select, textarea {
     </div>
   </div>
 
-  <div class="card">
+  <div data-slide="What Happens on the Call" class="card">
     <h2>What Happens on the Discovery Call</h2>
     <p>On the discovery call we discuss your operation, including service, parts, rental and branch structure, and we identify the top 2 or 3 areas where margin may be leaking. The usual recommendation starts with the Operational Health Analysis at $1,200. That fee is credited in full toward the 8 hour Single Location Audit at $1,600 if the audit is booked within 30 days.</p>
     <p>When findings are ready, the next step is often a 90-day pilot implementation or a conversation about a Fractional Executive seat. Training is a supporting offer for later, not the first ask. There is no obligation and no pressure, only a clear recommendation.</p>
   </div>
 
-  <div class="card">
+  <div data-slide="Service Lines and Email" class="card">
     <h2>Service Lines</h2>
     <div class="table-container"><table class="table">
       <tr><th>Service</th><th>What It Does</th><th>Price or Next Step</th></tr>
@@ -1731,6 +1546,160 @@ input, select, textarea {
 </div>
 
 <!-- ===== FOOTER ===== -->
+<!-- ===== SHARED SOURCES: hidden, cloned into Dealership, Rental and Training by fillSharedBlocks ===== -->
+<div hidden data-shared-store>
+<div class="card" style="border-color:var(--accent);" data-shared="snapshot-card">
+    <h2>A Free Initial Snapshot Is Also Available</h2>
+    <p style="color:var(--accent);font-weight:600;font-size:1.05rem;">We show you the biggest dollar leak in your location before you commit to anything else.</p>
+    <p>You send a small set of reports you already run, such as the Departmental P&amp;L Summary, the Open Work Order Report and the Shop Labor Tracking Report. If your system names them differently, the Service Manager and Parts Manager dashboards list what each report is called in IntelliDealer / e-Emphasys, Epicor and Texada.</p>
+    <p>HEDS returns a short snapshot of where your location stands on a handful of KPIs from the HEDS KPI Library, such as location absorption, effective labor rate against 95% of posted rate, labor recovery, parts gross margin and Last Labor to Invoice. The snapshot calls out your biggest dollar leak, so you know exactly where to start.</p>
+    <p>Rental locations can also include fleet measures from the KPI Library, such as time utilization, dollar utilization and maintenance cost as a percent of OEC.</p>
+    <div data-offer="snapshot"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
+    <div style="text-align:center;margin-top:16px;">
+      <a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Request Your Initial Snapshot<span class="sr-only"> (opens in a new tab)</span></a>
+      <p style="font-size:0.85rem;margin:12px 0 0;"><a href="dealer-kpi-library.html" style="color:var(--muted);">Browse the Dealer KPI Library</a></p>
+    </div>
+  </div>
+    <div data-shared="tracks-intro" style="display:contents">
+      <p style="margin-bottom:16px;">Each track is a standalone program with its own interactive dashboard and 50-question assessment. All tracks share a Day 1 financial foundation so every role speaks the same language before breaking into position-specific work. Click any track to preview the curriculum syllabus and sign up.</p>
+    </div>
+      <div data-shared="track-sm" style="display:contents">
+      <div class="card" style="margin-bottom:0;border-color:var(--border);">
+        <h3 style="color:var(--accent);">🔧 Service Manager Training</h3>
+        <div class="track-audience">Service Managers, Service Advisors, Shop Foremen, Service Administrators, Field Service Coordinators, Dispatch</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">Stop managing by month-end reports and start driving the shop floor daily. This track installs the operating discipline that turns absorption rate, labor recovery, labor utilization, and WIP control from monthly surprises into daily habits. Participants leave with their own scorecard, a 90-day action plan built on their real data, and the daily rhythms that keep service contribution where it belongs, covering 70 to 75% of the location's total operating expenses.</p>
+        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
+        <div class="track-buttons">
+          <a href="curriculum-index.html#sm" class="btn-preview">Preview Curriculum</a>
+          <a href="service-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
+          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Service%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
+        </div>
+      </div>
+      </div>
+      <div data-shared="track-pm" style="display:contents">
+      <div class="card" style="margin-bottom:0;border-color:var(--border);">
+        <h3 style="color:var(--accent);">📦 Parts Manager Training</h3>
+        <div class="track-audience">Parts Managers, Assistant Parts Managers, Parts Counter Supervisors, Warehouse/Inventory Leads</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">Run the parts department as the profit center it should be, not the cost center everyone tolerates. This track installs the discipline that turns inventory, margin, and fill rate into managed outcomes: stock order efficiency, obsolescence control, parts-to-labor ratio, and salary as a percentage of gross profit. Participants leave with a profit-leak diagnostic built on their own data and a 90-day plan to move every KPI in the right direction.</p>
+        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
+        <div class="track-buttons">
+          <a href="curriculum-index.html#pm" class="btn-preview">Preview Curriculum</a>
+          <a href="parts-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
+          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Parts%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
+        </div>
+      </div>
+      </div>
+      <div data-shared="track-bm" style="display:contents">
+      <div class="card" style="margin-bottom:0;border-color:var(--border);opacity:0.85;">
+        <h3 style="color:var(--accent);">🏢 Branch Manager Training</h3>
+        <div class="track-audience">Branch Managers, General Managers, Multi-Store Leaders</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">Cross-departmental leadership across parts, service, rental, and sales. Covers branch P&amp;L, staffing, safety, customer retention, and branch-level KPI orchestration. The curriculum is in development.</p>
+        <div class="track-stats"><span>In development</span></div>
+        <span class="badge-coming-soon">Coming Soon</span>
+      </div>
+      </div>
+      <div data-shared="track-re" style="display:contents">
+      <div class="card" style="margin-bottom:0;border-color:var(--border);opacity:0.85;">
+        <h3 style="color:var(--accent);">📊 Regional &amp; Executive Leadership</h3>
+        <div class="track-audience">Regional Managers, Product Support Executives, Owners</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">Multi-branch orchestration, capital allocation, dealer group strategy, and executive KPI oversight. The curriculum is in development.</p>
+        <div class="track-stats"><span>In development</span></div>
+        <span class="badge-coming-soon">Coming Soon</span>
+      </div>
+      </div>
+      <div data-shared="track-rsm" style="display:contents">
+      <div class="card" style="margin-bottom:0;border-color:var(--border);">
+        <h3 style="color:var(--accent);">🚜 Rental Service Manager Training</h3>
+        <div class="track-audience">Rental Service Managers, Shop Foremen, Field Service Coordinators, PM Coordinators</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">Internal production only, no retail labor sales, just fleet uptime. This track builds the discipline that keeps rental equipment rent-ready and the shop priority-driven: PM status by unit, fleet reliability, turnaround standards, and wrench-time efficiency. Participants build scorecards from their own fleet data and leave with a 90-day plan to move MTTR, overdue PMs, and rent-ready turnaround in the right direction.</p>
+        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
+        <div class="track-buttons">
+          <a href="curriculum-index.html#rsm" class="btn-preview">Preview Curriculum</a>
+          <a href="rental-service-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
+          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Rental%20Service%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
+        </div>
+      </div>
+      </div>
+      <div data-shared="track-rm" style="display:contents">
+      <div class="card" style="margin-bottom:0;border-color:var(--border);">
+        <h3 style="color:var(--accent);">💰 Rental Manager Training</h3>
+        <div class="track-audience">Rental Managers, Rental Coordinators, Fleet Coordinators, Dispatch Leads</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">Own the rental department P&amp;L from fleet utilization to damage recovery. This track installs the commercial discipline that separates profitable rental operations from equipment parking lots: rate realization, time and dollar utilization, fleet capital allocation, contract and damage recovery, and logistics dispatch. Participants leave with their own department scorecard and a 90-day plan built on their actual fleet data.</p>
+        <div class="track-stats"><span>5-day onsite</span><span>Interactive dashboard</span><span>50-question assessment</span><span>90-day action plan</span></div>
+        <div class="track-buttons">
+          <a href="curriculum-index.html#rm" class="btn-preview">Preview Curriculum</a>
+          <a href="rental-manager-dashboard.html#sec_dashboard" class="btn-preview">Open Dashboard</a>
+          <a href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Academy:%20Rental%20Manager%20Training%20Signup" class="btn-signup">Sign Up</a>
+        </div>
+      </div>
+      </div>
+  <div data-shared="academy-common" style="display:contents">
+  <!-- ===== HOW IT WORKS (shared offer illustrations) ===== -->
+  <div data-slide="How We Run a Training Cycle" data-offer="training"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
+  <div data-offer="followup"></div>
+
+  <!-- ===== CURRICULUM DESIGN ===== -->
+  <div data-slide="Curriculum Design" class="card">
+    <h2>Curriculum Design</h2>
+    <p style="margin-bottom:12px;">Every program begins with a <strong>shared financial foundation</strong> so all participants speak the same language: absorption, EBITDA and margin drivers, ROI on operational decisions, variable vs. fixed expense management.</p>
+    <p style="margin-bottom:12px;">After the foundation, participants break into <strong>position-specific tracks</strong> with standards, checklists, scorecards, and role-play exercises tailored to their daily responsibilities.</p>
+    <p style="margin-bottom:12px;">Every module follows: <strong>Diagnose → Standard → Rhythm → KPI → Role-Play → Accountability</strong>. If the participant cannot leave the room and execute the standard tomorrow without HEDS present, the module is filler.</p>
+  </div>
+
+  <!-- ===== WHAT EVERY TRACK INCLUDES ===== -->
+  <div data-slide="What Every Track Includes and Who Attends" class="card">
+    <h2>What Every Track Includes</h2>
+    <div class="service-grid">
+      <div class="service-card" style="text-align:left;">
+        <h3 style="color:var(--accent);">Position-Specific Curriculum</h3>
+        <p style="font-size:0.9rem;">5-20 modules per track, each following the same pattern: Diagnose → Standard → Rhythm → KPI → Live Fix → Accountability</p>
+      </div>
+      <div class="service-card" style="text-align:left;">
+        <h3 style="color:var(--accent);">Interactive Dashboard</h3>
+        <p style="font-size:0.9rem;">Browser-based calculators where managers enter their own numbers. There is no software to install, it works on any device, and you keep it after training.</p>
+      </div>
+      <div class="service-card" style="text-align:left;">
+        <h3 style="color:var(--accent);">Management Readiness Score</h3>
+        <p style="font-size:0.9rem;">Step one of every training cycle. 50-question timed test (90 min). Tests industry knowledge, not HEDS methodology. Score, module breakdown, and focus area recommendations.</p>
+      </div>
+      <div class="service-card" style="text-align:left;">
+        <h3 style="color:var(--accent);">90-Day Action Plan</h3>
+        <p style="font-size:0.9rem;">Written plan from each participant's own dealership or rental company data. Signed, dated, and committed to review. Days 1-30 install rhythm, 31-60 fix leaks, 61-90 sustain.</p>
+      </div>
+    </div>
+    <p>Every track also includes a Management Readiness Score and implementation templates, which are scorecards, checklists and decision trees. Follow-up coaching is available separately. It is performance-triggered and is not bundled.</p>
+  </div>
+
+  <!-- ===== WHO SHOULD ATTEND ===== -->
+  <div class="card">
+    <h2>Who Should Attend</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <span class="badge badge-gold">Service Managers</span>
+      <span class="badge badge-gold">Service Advisors</span>
+      <span class="badge badge-gold">Shop Foremen</span>
+      <span class="badge badge-gold">Service Administrators</span>
+      <span class="badge badge-gold">Field Service Coordinators</span>
+      <span class="badge badge-gold">Dispatch</span>
+      <span class="badge badge-gold">Parts Managers</span>
+      <span class="badge badge-gold">Rental Managers</span>
+      <span class="badge badge-gold">Fleet Managers</span>
+      <span class="badge badge-gold">Branch Managers</span>
+      <span class="badge badge-gold">Regional Managers</span>
+    </div>
+    <p style="font-size:0.9rem;">Individual manager training or location packages: 5 days onsite per manager, one-on-one with a HEDS Qualified Instructor. Location packages include cross-functional integration so your whole team works together.</p>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  </div>
+<div data-shared="book-call" style="display:contents">
+  <div class="card" style="text-align:center;">
+    <h2>Ready to close the gap?</h2>
+    <p>Book a 30-minute discovery call. We'll review your current state, identify the top 3 operational leaks, and recommend the right track for your team.</p>
+    <a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
+</div>
+</div>
+
 <footer class="footer">
   <img src="LOGO_HEDS_small.png" alt="HEDS" width="72" height="72" loading="lazy" onerror="this.style.display='none'">
   <p><strong style="color:var(--accent);">HEDS</strong> - Heavy Equipment Dealer Solutions LLC</p>
@@ -1756,7 +1725,8 @@ var SEC_ALIASES = {
   'health-analysis': 'overview', 'operational-health-analysis': 'overview', 'health-check': 'overview', 'operational-health-check': 'overview', 'report-review': 'overview', ohc: 'overview',
   pilot: 'overview',
   'dd-scorecard': 'diligence', 'due-diligence-scorecard': 'diligence',
-  'fleet-owners': 'fleet', 'fleet-owner': 'fleet'
+  'fleet-owners': 'fleet', 'fleet-owner': 'fleet',
+  dealers: 'dealership', dealer: 'dealership'
 };
 var SERVICE_SECS = ['fractional', 'diligence', 'dealership', 'rental', 'fleet', 'training'];
 var lastService = 'fractional';
@@ -1767,15 +1737,31 @@ function scrollAnchorFor(hash) {
 }
 
 function resolveSec(hash) {
-  var h = (hash || '').replace(/^#/, '').replace(/^sec-/, '');
+  var h = (hash || '').replace(/^#/, '').replace(/^sec-/, '').split('/')[0];
   return SEC_ALIASES[h] || h;
+}
+
+// Slide number from a deep link such as #dealership/2 (1 based), or 0 when none.
+function slideFromHash(hash) {
+  var m = /\/(\d+)\/?$/.exec(hash || '');
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+function sectionEngine(secId) {
+  var el = document.getElementById('sec-' + secId);
+  return (el && window.hedsSlides) ? window.hedsSlides.forRoot(el) : null;
+}
+
+function slideHash(engine, n) {
+  var secId = engine.root.id.replace(/^sec-/, '');
+  return '#' + secId + (n > 0 ? '/' + (n + 1) : '');
 }
 
 function showServices() {
   showSection(lastService);
 }
 
-function showSection(secId, btn, skipReplace) {
+function showSection(secId, btn, skipReplace, slideNo) {
   secId = resolveSec(secId);
   var targetSection = document.getElementById('sec-' + secId);
   if (!targetSection) return;
@@ -1800,9 +1786,17 @@ function showSection(secId, btn, skipReplace) {
     }
   });
 
+  // Slides: a tab opens on slide 1 unless the link names a slide.
+  var eng = sectionEngine(secId);
+  var n = 0;
+  if (eng) {
+    n = Math.max(0, Math.min(eng.slides.length - 1, (slideNo || 1) - 1));
+    eng.show(n, true);
+  }
+
   // Sync URL hash for deep linking and back/forward
   if (!skipReplace && history.replaceState) {
-    history.replaceState(null, '', '#' + secId);
+    history.replaceState(null, '', eng ? slideHash(eng, n) : '#' + secId);
   }
   window.scrollTo(0, 0);
 }
@@ -1812,7 +1806,15 @@ function applyHash(rawHash) {
   var hash = resolveSec(h) || 'overview';
   if (document.getElementById('sec-' + hash)) {
     var scrollId = scrollAnchorFor(h);
-    showSection(hash, null, Boolean(scrollId));
+    var want = slideFromHash(h);
+    var eng = sectionEngine(hash);
+    if (eng && scrollId) {
+      var anchorEl = document.getElementById(scrollId);
+      var k = anchorEl ? eng.indexOfEl(anchorEl) : -1;
+      if (k >= 0) want = k + 1;
+      scrollId = null;
+    }
+    showSection(hash, null, Boolean(scrollId), want);
     if (scrollId) {
       if (history.replaceState && h && window.location.hash !== h) {
         history.replaceState(null, '', h);
@@ -1849,6 +1851,13 @@ function fillSharedBlocks() {
 // Support direct link to tabs on page load
 window.addEventListener('DOMContentLoaded', function() {
   fillSharedBlocks();
+  if (window.hedsSlides) {
+    document.querySelectorAll('.section').forEach(function(sec) {
+      window.hedsSlides.init(sec, { onChange: function(engine, n) {
+        if (history.replaceState) history.replaceState(null, '', slideHash(engine, n));
+      } });
+    });
+  }
   if (window.location.hash) {
     applyHash(window.location.hash);
   }

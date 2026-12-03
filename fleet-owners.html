@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="assets/kpi-library.css">
 <link rel="stylesheet" href="assets/dd-scorecard.css">
 <link rel="stylesheet" href="assets/offers.css">
+<link rel="stylesheet" href="assets/slides.css">
+<script src="assets/slides.js"></script>
 </head>
 <body>
 <header>
@@ -41,20 +43,21 @@
 </header>
 <div class="top-links"><a href="index.html">Back to Home</a><a href="index.html#fleet">Fleet tab</a></div>
 
-<div class="block">
+<div data-slides-root>
+<div data-slide="Who This Is For" class="block">
   <h2>Who This Is For</h2>
   <p class="lead">This is for construction companies, municipal fleets and utility fleets that own heavy equipment and need to manage it on the numbers the industry uses.</p>
   <p class="lead">If your machines spend time waiting on a shop, a part or a rental replacement, the measures below show where the hours and the money are going.</p>
 </div>
 
-<div class="block dd-scope">
+<div data-slide="What We Look At" class="block dd-scope">
   <h2>What HEDS Looks At</h2>
   <p class="lead">These are the fleet measures contractors with owned fleets track. The formulas follow the published definitions from the Association of Equipment Management Professionals (AEMP) and the Construction Financial Management Association (CFMA) wherever they exist. A benchmark appears only where the named source published one.</p>
   <p class="lead">Telematics that follow the ISO 15143-3 standard, also called AEMP 2.0, report operating hours, idle hours and fuel used from machines of different makes, and that data feeds several of these measures.</p>
   <div id="fleet-kpis"><noscript><p>This table needs JavaScript. Call (352) 724-5603 and we will send you the fleet KPI list.</p></noscript></div>
 </div>
 
-<div class="block">
+<div data-slide="Reading Your Fleet From Machine History" class="block">
   <h2>Reading Your Fleet From Machine History</h2>
   <p class="lead">Every machine leaves a record in its hour meter, its telematics feed, its work orders and its cost ledger. This is how HEDS reads that record.</p>
   <p class="lead">Start with each machine's engine hours, working hours, planned hours, down hours and total repair and maintenance cost for the period you want to judge. Work out utilization, availability and cost per operating hour by machine, then roll them up by equipment class.</p>
@@ -63,7 +66,7 @@
   <p class="lead">The history is the evidence, and the decision stays with you.</p>
 </div>
 
-<div class="block">
+<div data-slide="How HEDS Prices the Work" class="block">
   <h2>How HEDS Prices the Work</h2>
   <p class="lead">Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. Travel time, mileage, lodging and meals are invoiced at actual cost. The Operational Health Analysis findings put a dollar figure on the leaks, so the owner can weigh the cost of the work against what it recovers.</p>
 </div>
@@ -126,7 +129,7 @@
   </div>
 </div>
 
-<div class="block">
+<div data-slide="Start With a Conversation" class="block">
   <h2>Start With a Conversation</h2>
   <p class="lead">HEDS works from your real data. A discovery call is the place to talk about your fleet and which of these measures you already track.</p>
   <p class="lead">Call <a href="tel:3527245603">(352) 724-5603</a>.</p>
@@ -139,7 +142,27 @@
   <p class="lead">You own the heavy equipment, and you answer for what it costs and how many hours it works. HEDS reads your fleet with the same measures equipment managers and contractor finance teams use across the industry.</p>
 </div>
 
+</div>
+
 <script src="assets/kpi-targets.js"></script>
 <script src="assets/fleet-owners.js"></script>
+<script>
+(function () {
+  function start() {
+    var root = document.querySelector('[data-slides-root]');
+    if (!root || !window.hedsSlides) return;
+    var eng = window.hedsSlides.init(root, { onChange: function (e, n) {
+      if (history.replaceState) history.replaceState(null, '', n > 0 ? '#' + (n + 1) : location.pathname + location.search);
+    } });
+    function fromHash() {
+      var m = /^#(\d+)$/.exec(location.hash || '');
+      if (m && eng.built) eng.show(Math.max(0, Math.min(eng.slides.length - 1, parseInt(m[1], 10) - 1)), true);
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 </body>
 </html>

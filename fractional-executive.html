@@ -9,6 +9,8 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/offers.css">
 <script src="assets/offers.js"></script>
+<link rel="stylesheet" href="assets/slides.css">
+<script src="assets/slides.js"></script>
 <link rel="canonical" href="https://hedsconsulting.net/fractional-executive.html">
 <meta property="og:title" content="Fractional Executive | HEDS">
 <meta property="og:description" content="Interim and fractional senior leadership for equipment dealers, rental companies and fleets. Pricing is based on the work we agree to perform.">
@@ -278,8 +280,8 @@ a.in-copy { color: var(--accent); }
 </nav>
 </div>
 
-<div class="page">
-  <img src="heds-hero-banner.jpg" alt="Heavy equipment lineup, excavators and wheel loaders" class="hero-banner" width="1328" height="332" onerror="this.style.display='none'">
+<div class="page" data-slides-root>
+  <img data-slide="Fractional Executive" src="heds-hero-banner.jpg" alt="Heavy equipment lineup, excavators and wheel loaders" class="hero-banner" width="1328" height="332" onerror="this.style.display='none'">
 
   <span id="fractional"></span>
   <span id="fractional-executive"></span>
@@ -311,7 +313,7 @@ a.in-copy { color: var(--accent); }
     </table></div>
   </div>
 
-  <div class="card">
+  <div data-slide="Interim, Fractional or Permanent" class="card">
     <h2>Interim, Fractional or a Bridge to a Permanent Hire</h2>
     <div class="table-container"><table class="table">
       <tr><th>Seat</th><th>How it works</th><th>When it fits</th></tr>
@@ -333,7 +335,7 @@ a.in-copy { color: var(--accent); }
     </table></div>
   </div>
 
-  <div class="card">
+  <div data-slide="The Seats We Fill" class="card">
     <h2>The Seats HEDS Fills</h2>
     <p>Each seat is written for the whole business first, then for the function. Where HEDS has set a target, it is in the scorecard below. For every other measure, the seat sets the baseline with you.</p>
     <div class="table-container"><table class="table">
@@ -351,7 +353,7 @@ a.in-copy { color: var(--accent); }
     <p>The Fleet Manager seat follows the AEMP and CFMA definitions shown on the <a href="fleet-owners.html" style="color:var(--accent);">Fleet Owners page</a>.</p>
   </div>
 
-  <div class="card">
+  <div data-slide="Operating Plan and First 90 Days" class="card">
     <h2>How We Build the Operating Plan</h2>
     <p>The operating plan is the main deliverable of every seat. It is a short written plan with a named owner and a date for each priority.</p>
     <div class="table-container"><table class="table">
@@ -375,7 +377,7 @@ a.in-copy { color: var(--accent); }
     </table></div>
   </div>
 
-  <div class="card">
+  <div data-slide="What You Receive" class="card">
     <h2>What You Receive</h2>
     <ul style="margin-left:20px;">
       <li>A written baseline of the business against the HEDS targets.</li>
@@ -389,7 +391,7 @@ a.in-copy { color: var(--accent); }
     </ul>
   </div>
 
-  <div class="card">
+  <div data-slide="The Numbers We Hold the Seat To" class="card">
     <h2>The Numbers We Hold the Seat To</h2>
     <p>The weekly scorecard shows where the operation stands against these HEDS targets. The definitions are in the <a href="dealer-kpi-library.html" style="color:var(--accent);">Dealer KPI Library</a> and the <a href="rental-kpi-library.html" style="color:var(--accent);">Rental KPI Library</a>.</p>
     <div class="table-container"><table class="table">
@@ -414,7 +416,7 @@ a.in-copy { color: var(--accent); }
     <p>The seat answers for more than service and parts. It also answers for the P&amp;L, the absorption of the whole location, and the fleet and sales results. For measures without a set target, the first written deliverable is the baseline.</p>
   </div>
 
-  <div class="card">
+  <div data-slide="Engagement Options" class="card">
     <h2>Engagement Options</h2>
     <p>Each option is quoted based on the work we agree to perform. The quote lists the scope and the total before work starts. Travel time, mileage, lodging and meals are invoiced at actual cost.</p>
     <div class="table-container"><table class="table">
@@ -428,7 +430,7 @@ a.in-copy { color: var(--accent); }
     <p>The Operational Health Analysis is a good starting point, but it is not required.</p>
   </div>
 
-  <div class="card">
+  <div data-slide="Questions We Hear" class="card">
     <h2>Questions We Hear</h2>
     <h3 style="color:var(--fg);font-size:1rem;margin:16px 0 4px;">What is the difference between a fractional executive and a consultant?</h3>
     <p>A consultant recommends changes and steps away. An interim or fractional executive holds a named seat, owns results, leads the managers, and attends the leadership meetings. HEDS holds the seat and runs the rhythm with your team.</p>
@@ -450,7 +452,7 @@ a.in-copy { color: var(--accent); }
     <p>Construction, agricultural, truck, forklift and crane rental dealers and rental companies. Municipal and utility fleets and contractors with owned fleets. Private equity and search fund buyers of those businesses. We work across the United States.</p>
   </div>
 
-  <div class="card" style="text-align:center;">
+  <div data-slide="Book a Discovery Call" class="card" style="text-align:center;">
     <h2>Tell Us Which Seat Is Empty or Overstretched</h2>
     <p>A discovery call is the place to talk about the seat, the business, and the numbers you already track. Call (352) 724-5603, or book a time.</p>
     <p><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener" style="margin:6px;">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a> <a class="cta-btn" href="tel:3527245603" style="margin:6px;">Call (352) 724-5603</a></p>
@@ -472,5 +474,23 @@ a.in-copy { color: var(--accent); }
   </p>
   <p style="margin-top:8px;opacity:0.5;">© 2026 HEDS. All rights reserved.</p>
 </footer>
+<script>
+(function () {
+  function start() {
+    var root = document.querySelector('[data-slides-root]');
+    if (!root || !window.hedsSlides) return;
+    var eng = window.hedsSlides.init(root, { onChange: function (e, n) {
+      if (history.replaceState) history.replaceState(null, '', n > 0 ? '#' + (n + 1) : location.pathname + location.search);
+    } });
+    function fromHash() {
+      var m = /^#(\d+)$/.exec(location.hash || '');
+      if (m && eng.built) eng.show(Math.max(0, Math.min(eng.slides.length - 1, parseInt(m[1], 10) - 1)), true);
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 </body>
 </html>
