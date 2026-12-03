@@ -7,7 +7,7 @@
   'use strict';
 
   var BOOK = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-  var EXTRA = 'Additional work you ask for beyond the quoted scope is billed at $200 an hour.';
+  var EXTRA = 'Additional work you ask for beyond the quoted scope is priced based on the work we agree to perform.';
   var TRAVEL = 'Travel time, mileage, lodging and meals are invoiced at actual cost and are not built into the price.';
 
   // price rows: { label, amount }. Edit amounts here and every page updates.
@@ -111,8 +111,8 @@
       ],
       deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
       see: { links: [{ t: 'fleet KPI table', h: 'fleet-owners.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
-      price: [ { label: 'Rate, quoted from the realistic hours required', amount: '$200 an hour' } ],
-      note: 'Each service is priced from the realistic hours required to perform it, and the quote lists the hours and the total before work starts. There is no set package or project price. The estimated hours for each fleet service are on the fleet owners page.',
+      price: [ { label: 'HEDS for Fleet Owners', amount: 'Quoted for the agreed work' } ],
+      note: 'Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. The estimated hours for each fleet service are on the fleet owners page.',
       extra: true, travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -129,9 +129,9 @@
       deliver: 'HEDS leads the operational turnaround for a fixed 90-day term and coaches the service and parts managers through that term.',
       see: { links: [{ t: 'Operational Health Analysis', h: 'index.html#health-analysis' }], then: 'then, after findings are presented, you can also talk about a ', next: { t: 'Fractional Executive seat', h: 'index.html#fractional' } },
       price: [
-        { label: '90-day pilot implementation', amount: '$200 an hour' }
+        { label: '90-day pilot implementation', amount: 'Quoted for the agreed work' }
       ],
-      note: 'The work is priced at $200 an hour from the realistic hours required to perform it. Each quote lists the hours and the total before work starts. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
+      note: 'Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. There is no set package or project price.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -147,9 +147,9 @@
       ],
       deliver: 'A named leader in the seat, a written baseline, an action plan with an owner and a target for each leak, a weekly scorecard, a monthly review with you, and written standards your managers keep after the term.',
       price: [
-        { label: 'Fractional Executive seat', amount: '$200 an hour' }
+        { label: 'Fractional Executive seat', amount: 'Quoted for the agreed work' }
       ],
-      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200. Each quote shows the hours and the cost up front.',
+      note: 'Pricing is based on the work we agree to perform. The quote lists the scope and the total before work starts. This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles. There is no set package or project price.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
