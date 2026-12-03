@@ -39,8 +39,8 @@
 }
 .heds-offer .ho-box p { margin: 0; font-size: 0.92rem; color: #e2e8f0; line-height: 1.55; }
 .heds-offer .ho-row {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
-  padding: 6px 0; border-top: 1px solid var(--border, var(--border-color, #203b60));
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex-wrap: nowrap;
+  padding: 8px 0; border-top: 1px solid var(--border, var(--border-color, #203b60));
 }
 .heds-offer .ho-row:first-of-type { border-top: 0; padding-top: 0; }
 .heds-offer .ho-label { font-size: 0.9rem; color: #e2e8f0; }

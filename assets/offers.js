@@ -157,6 +157,28 @@
   };
 
   // Old offer ids still resolve to the merged offer.
+
+  function rentalOffer(base) {
+    var c = JSON.parse(JSON.stringify(base));
+    (function walk(x) {
+      if (!x) return;
+      if (Array.isArray(x)) { x.forEach(walk); return; }
+      if (typeof x === 'object') {
+        Object.keys(x).forEach(function (k) {
+          if (typeof x[k] === 'string') {
+            x[k] = x[k]
+              .replace(/Dealer KPI Library/g, 'Rental KPI Library')
+              .replace(/dealer-kpi-library\.html/g, 'rental-kpi-library.html')
+              .replace(/your dealer system/g, 'your rental system');
+          } else walk(x[k]);
+        });
+      }
+    })(c);
+    return c;
+  }
+  OFFERS['analysis-rental'] = rentalOffer(OFFERS.analysis);
+  OFFERS['snapshot-rental'] = rentalOffer(OFFERS.snapshot);
+
   OFFERS.ohc = OFFERS.analysis;
   OFFERS.review = OFFERS.analysis;
 

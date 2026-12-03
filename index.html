@@ -406,6 +406,7 @@ a.tab-btn:hover { color: var(--fg); }
   border-bottom: 1px solid rgba(255,255,255,0.05);
   color: var(--fg);
 }
+.table td a { display: inline-block; line-height: 1.35; padding: 4px 0; }
 .table tr:hover td { background: rgba(242,169,0,0.05); }
 
 /* ===== BADGES ===== */
@@ -441,14 +442,14 @@ a.tab-btn:hover { color: var(--fg); }
 .cta-secondary {
   display: inline-block;
   margin-top: 12px;
-  color: var(--muted);
+  color: var(--fg);
   font-size: 0.9rem;
   text-decoration: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--accent);
   padding-bottom: 2px;
   cursor: pointer;
 }
-.cta-secondary:hover { color: var(--accent); }
+.cta-secondary:hover { color: var(--accent-hover); border-color: var(--accent-hover); }
 
 /* ===== TABLE CONTAINER (responsive) ===== */
 .table-container {
@@ -656,9 +657,9 @@ html, body {
 }
 .cta-secondary {
   padding: 10px 14px;
-  border: 1px solid rgba(229, 174, 37, 0.35);
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  background: rgba(229, 174, 37, 0.08);
+  background: rgba(242, 169, 0, 0.12);
   margin-top: 8px;
 }
 .contact-item a, .footer a {
@@ -822,9 +823,9 @@ input, select, textarea {
 .sub-nav.open { display: flex; }
 .sub-nav .tab-btn { font-size: 0.84rem; padding: 12px 20px; }
 @media (max-width: 767px) {
-  .sub-nav.open { display: grid !important; grid-template-columns: repeat(6, 1fr) !important; }
-  .sub-nav:not(.open) { display: none !important; }
-  .sub-nav .tab-btn { font-size: 0.72rem !important; padding: 6px 2px !important; }
+  #sub-nav.open, .sub-nav.open { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 6px; padding: 8px; }
+  #sub-nav:not(.open), .sub-nav:not(.open) { display: none !important; }
+  #sub-nav .tab-btn, .sub-nav .tab-btn { font-size: 0.78rem !important; padding: 10px 8px !important; white-space: normal; line-height: 1.2; }
 }
 
 /* ===== OVERVIEW AREAS ROW (same look as the Services sub-tab bar, no active state) ===== */
@@ -833,8 +834,8 @@ input, select, textarea {
 .areas-bar .area-btn:hover, .areas-bar a.area-btn:hover { color: var(--fg); border-bottom-color: var(--border); }
 .areas-bar .area-btn:focus-visible, .areas-bar a.area-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (max-width: 767px) {
-  .areas-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 4px; overflow-x: visible; }
-  .areas-bar .area-btn, .areas-bar a.area-btn { width: 100%; font-size: 0.72rem; padding: 6px 2px; white-space: normal; line-height: 1.15; text-align: center; border: 1px solid rgba(32, 59, 96, 0.7); border-radius: 6px; background: rgba(14, 31, 56, 0.75); }
+  .areas-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; overflow-x: visible; }
+  .areas-bar .area-btn, .areas-bar a.area-btn { width: 100%; font-size: 0.78rem; padding: 10px 8px; white-space: normal; line-height: 1.2; text-align: center; border: 1px solid rgba(32, 59, 96, 0.7); border-radius: 6px; background: rgba(14, 31, 56, 0.75); }
 }
 </style>
 <noscript>
@@ -903,7 +904,6 @@ input, select, textarea {
   </div>
 
   <!-- ===== ENTRY: OPERATIONAL HEALTH ANALYSIS ===== -->
-  <span id="health-analysis"></span>
   <div class="card" style="border-color:var(--accent);">
     <h2>Operational Health Analysis</h2>
     <p>Money leaves the branch in ways the month-end P&amp;L does not show clearly. Aged WIP, unbilled technician hours, parts stock-outs and dead stock, and work orders that linger after last labor all add up.</p>
@@ -911,7 +911,6 @@ input, select, textarea {
     <p><a class="cta-secondary" href="#dealership">See the steps and price on the Dealership tab →</a></p>
   </div>
 
-  <span id="pilot"></span>
   <div class="card">
     <h2>90-Day Pilot Implementation</h2>
     <p>Findings only matter if the floor changes. After the Operational Health Analysis or an audit, HEDS stays with your service and parts managers for 90 days and leads the turnaround.</p>
@@ -939,11 +938,11 @@ input, select, textarea {
     <p><a class="cta-secondary" href="#training" onclick="showSection('training'); return false;">Open the Training tab</a></p>
   </div>
 
-  <!-- ===== INITIAL SNAPSHOT (free look; shared on Overview, Dealership and Rental) ===== -->
-  <span id="snapshot"></span>
+  <!-- ===== INITIAL SNAPSHOT (short Overview card; full offer is on Dealership and Rental) ===== -->
   <div data-slide="Free Snapshot" class="card" style="border-color:var(--accent);">
     <h2>A Free Initial Snapshot Is Also Available</h2>
     <p>The snapshot shows the biggest dollar leak in your location before you commit to anything else.</p>
+    <p>See the <a class="cta-secondary" href="dealer-kpi-library.html">Dealer KPI Library</a> and the <a class="cta-secondary" href="rental-kpi-library.html">Rental KPI Library</a>.</p>
     <p><a class="cta-secondary" href="#dealership/3">See how the snapshot works on the Dealership tab →</a></p>
   </div>
 
@@ -1224,7 +1223,7 @@ input, select, textarea {
     <div id="dd-visibility"><noscript><p>This view needs JavaScript. The full scorecard page lists the same KPIs.</p></noscript></div>
     <div class="dd-actions">
       <a class="dd-primary" href="due-diligence-scorecard.html#inspection">Open the inspection scorecard</a>
-      <a class="dd-secondary" href="#snapshot" onclick="showSection('overview'); return false;">Ask for an Initial Snapshot</a>
+      <a class="dd-secondary" href="#snapshot" onclick="applyHash('#snapshot'); return false;">Ask for an Initial Snapshot</a>
       <a class="dd-secondary" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a discovery call<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
@@ -1260,6 +1259,7 @@ input, select, textarea {
 <!-- ===== DEALERSHIP SECTION ===== -->
 <div class="section" id="sec-dealership" role="tabpanel">
   <span data-slide="Operational Health Analysis" id="dealership"></span>
+  <span id="health-analysis"></span>
   <div class="hero">
     <h2>Dealership Operating Support</h2>
     <p>HEDS leads operating work in service, parts and aftermarket at equipment dealerships. The Operational Health Analysis is a practical place to start. Training remains available as a supporting offer after the operating work is scoped, using your real data, on your floor, with your numbers.</p>
@@ -1267,9 +1267,9 @@ input, select, textarea {
 
   <div data-offer="analysis"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
 
-  <div data-slide="90-Day Pilot Implementation" data-offer="pilot"></div>
+  <div data-slide="90-Day Pilot Implementation" id="pilot" data-offer="pilot"></div>
 
-  <div data-slide="Free Initial Snapshot" data-clone="snapshot-card" style="display:contents"></div>
+  <div data-slide="Free Initial Snapshot" id="snapshot" data-clone="snapshot-card" style="display:contents"></div>
 
   <div data-slide="Dealer KPI Library" class="card" style="text-align:center;">
     <h2>Dealer KPI Library and Calculator</h2>
@@ -1298,10 +1298,9 @@ input, select, textarea {
     <p>HEDS leads operating work in rental and rental service. The same Operational Health Analysis, 90-day pilot and operating seats apply here. Training for Rental Managers and Rental Service Managers remains available as a supporting offer, using your real fleet data, with an interactive dashboard for each track.</p>
   </div>
 
+  <div data-offer="analysis-rental"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
 
-  <div class="card" style="text-align:center;">
-    <p><a class="cta-secondary" href="#dealership/3">The free initial snapshot is on the Dealership tab →</a></p>
-  </div>
+  <div data-slide="Free Initial Snapshot" data-offer="snapshot-rental"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
 
   <div data-slide="Rental KPI Library" class="card" style="text-align:center;">
     <h2>Rental KPI Library and Calculator</h2>
@@ -1419,12 +1418,12 @@ input, select, textarea {
     <p style="margin-bottom:16px;">The six tracks here are the four dealership tracks and the two rental tracks combined, so the counts on the Dealership and Rental tabs cover only their own side. Each live track is a standalone 5-day onsite program with its own interactive dashboard and the 50-question Management Readiness Score, and each ends with a 90-day action plan built on your real data. All tracks share a Day 1 financial foundation so every role speaks the same language before breaking into position-specific work. Open any track to preview the curriculum or its dashboard.</p>
     <div data-clone="tracks-intro" style="display:contents"></div>
     <div style="display:grid;gap:14px;">
-      <div data-clone="track-sm" style="display:contents"></div>
-      <div data-clone="track-pm" style="display:contents"></div>
-      <div data-clone="track-rm" style="display:contents"></div>
-      <div data-clone="track-rsm" style="display:contents"></div>
-      <div data-clone="track-bm" style="display:contents"></div>
-      <div data-clone="track-re" style="display:contents"></div>
+      <div id="sm" data-clone="track-sm" style="display:contents"></div>
+      <div id="pm" data-clone="track-pm" style="display:contents"></div>
+      <div id="rm" data-clone="track-rm" style="display:contents"></div>
+      <div id="rsm" data-clone="track-rsm" style="display:contents"></div>
+      <div id="bm" data-clone="track-bm" style="display:contents"></div>
+      <div id="re" data-clone="track-re" style="display:contents"></div>
     </div>
   </div>
 
@@ -1437,7 +1436,7 @@ input, select, textarea {
   <span data-slide="Let's Talk" id="contact"></span>
   <div class="hero">
     <h2>Let's Talk</h2>
-    <p>Book a 30-minute discovery call. We'll review what's happening in your operation and recommend where to start, whether that's an inspection, training, or both.</p>
+    <p>Book a 30-minute discovery call. We'll review what's happening in your operation and recommend where to start. The usual recommendation starts with the Operational Health Analysis at $1,200.</p>
   </div>
 
   <div class="card" style="text-align:center;">
@@ -1478,6 +1477,7 @@ input, select, textarea {
       <tr><td><strong><a href="#health-analysis" onclick="applyHash('#health-analysis'); return false;" style="color:var(--accent);text-decoration:none;">Operational Health Analysis</a></strong></td><td>Remote entry analysis of one branch, credited toward the Single Location Audit within 30 days</td><td>$1,200</td></tr>
       <tr><td><strong><a href="#pilot" onclick="applyHash('#pilot'); return false;" style="color:var(--accent);text-decoration:none;">90-Day Pilot Implementation</a></strong></td><td>HEDS leads the turnaround and coaches service and parts managers after the analysis or audit findings, for a 90-day term</td><td>Priced based on the work we agree to perform</td></tr>
       <tr><td><strong><a href="#diligence" onclick="showSection('diligence'); return false;" style="color:var(--accent);text-decoration:none;">Onsite Audit and Due Diligence</a></strong></td><td>Buy-side operational diligence is $8,000 for 3 days or $12,000 for 5 days, plus travel at actual cost</td><td>Book a discovery call</td></tr>
+      <tr><td><strong><a href="#fleet" onclick="showSection('fleet'); return false;" style="color:var(--accent);text-decoration:none;">Fleet Owners</a></strong></td><td>For construction companies, municipal fleets and utility fleets that own heavy equipment and need to manage it on the numbers the industry uses.</td><td>Priced based on the work we agree to perform</td></tr>
       <tr><td><strong><a href="#training" onclick="showSection('training'); return false;" style="color:var(--accent);text-decoration:none;">Dealership and Rental Training</a></strong></td><td>Supporting 5-day onsite courses for managers, after the operating work is scoped</td><td>Book a discovery call</td></tr>
       <tr><td><strong><a href="#training" onclick="showSection('training'); return false;" style="color:var(--accent);text-decoration:none;">Follow-Up Coaching</a></strong></td><td>Virtual sessions targeting specific stalled metrics</td><td>Book a discovery call</td></tr>
     </table></div>
@@ -1712,19 +1712,20 @@ input, select, textarea {
 var SEC_ALIASES = {
   'fractional-executive': 'fractional', 'operating-seats': 'fractional', seats: 'fractional',
   services: 'fractional',
-  tracks: 'training', academy: 'training', sm: 'dealership', pm: 'dealership',
-  rsm: 'rental', rm: 'rental',
-  snapshot: 'overview', 'initial-snapshot': 'overview',
+  tracks: 'training', academy: 'training',
+  sm: 'training', pm: 'training', rm: 'training', rsm: 'training', bm: 'training', re: 'training',
+  'track-sm': 'training', 'track-pm': 'training', 'track-rm': 'training', 'track-rsm': 'training', 'track-bm': 'training', 'track-re': 'training',
+  snapshot: 'dealership', 'initial-snapshot': 'dealership',
   assessment: 'training', 'industry-knowledge-assessment': 'training',
-  'health-analysis': 'overview', 'operational-health-analysis': 'overview', 'health-check': 'overview', 'operational-health-check': 'overview', 'report-review': 'overview', ohc: 'overview',
-  pilot: 'overview',
+  'health-analysis': 'dealership', 'operational-health-analysis': 'dealership', 'health-check': 'dealership', 'operational-health-check': 'dealership', 'report-review': 'dealership', ohc: 'dealership',
+  pilot: 'dealership',
   'dd-scorecard': 'diligence', 'due-diligence-scorecard': 'diligence',
   'fleet-owners': 'fleet', 'fleet-owner': 'fleet',
   dealers: 'dealership', dealer: 'dealership'
 };
 var SERVICE_SECS = ['fractional', 'diligence', 'dealership', 'rental', 'fleet', 'training'];
 var lastService = 'fractional';
-var SCROLL_ANCHORS = { assessment: 'assessment', 'industry-knowledge-assessment': 'assessment', snapshot: 'snapshot', 'initial-snapshot': 'snapshot', 'health-analysis': 'health-analysis', 'operational-health-analysis': 'health-analysis', 'health-check': 'health-analysis', 'operational-health-check': 'health-analysis', 'report-review': 'health-analysis', ohc: 'health-analysis', pilot: 'pilot', 'dd-scorecard': 'dd-scorecard', 'due-diligence-scorecard': 'dd-scorecard' };
+var SCROLL_ANCHORS = { assessment: 'assessment', 'industry-knowledge-assessment': 'assessment', snapshot: 'snapshot', 'initial-snapshot': 'snapshot', 'health-analysis': 'health-analysis', 'operational-health-analysis': 'health-analysis', 'health-check': 'health-analysis', 'operational-health-check': 'health-analysis', 'report-review': 'health-analysis', ohc: 'health-analysis', pilot: 'pilot', 'dd-scorecard': 'dd-scorecard', 'due-diligence-scorecard': 'dd-scorecard', sm: 'sm', pm: 'pm', rm: 'rm', rsm: 'rsm', bm: 'bm', re: 're', 'track-sm': 'sm', 'track-pm': 'pm', 'track-rm': 'rm', 'track-rsm': 'rsm', 'track-bm': 'bm', 'track-re': 're' };
 function scrollAnchorFor(hash) {
   var h = (hash || '').replace(/^#/, '').replace(/^sec-/, '');
   return SCROLL_ANCHORS[h] || null;
