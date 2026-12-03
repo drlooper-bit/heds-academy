@@ -938,13 +938,6 @@ input, select, textarea {
     <p><a class="cta-secondary" href="#training" onclick="showSection('training'); return false;">Open the Training tab</a></p>
   </div>
 
-  <!-- ===== INITIAL SNAPSHOT (short Overview card; full offer is on Dealership and Rental) ===== -->
-  <div data-slide="Free Snapshot" class="card" style="border-color:var(--accent);">
-    <h2>A Free Initial Snapshot Is Also Available</h2>
-    <p>The snapshot shows the biggest dollar leak in your location before you commit to anything else.</p>
-    <p>See the <a class="cta-secondary" href="dealer-kpi-library.html">Dealer KPI Library</a> and the <a class="cta-secondary" href="rental-kpi-library.html">Rental KPI Library</a>.</p>
-    <p><a class="cta-secondary" href="#dealership/3">See how the snapshot works on the Dealership tab →</a></p>
-  </div>
 
 
   <div data-slide="Why HEDS and Next Step" class="card">
@@ -1223,7 +1216,7 @@ input, select, textarea {
     <div id="dd-visibility"><noscript><p>This view needs JavaScript. The full scorecard page lists the same KPIs.</p></noscript></div>
     <div class="dd-actions">
       <a class="dd-primary" href="due-diligence-scorecard.html#inspection">Open the inspection scorecard</a>
-      <a class="dd-secondary" href="#snapshot" onclick="applyHash('#snapshot'); return false;">Ask for an Initial Snapshot</a>
+      <a class="dd-secondary" href="#health-analysis" onclick="applyHash('#health-analysis'); return false;">Operational Health Analysis</a>
       <a class="dd-secondary" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a discovery call<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
@@ -1269,7 +1262,6 @@ input, select, textarea {
 
   <div data-slide="90-Day Pilot Implementation" id="pilot" data-offer="pilot"></div>
 
-  <div data-slide="Free Initial Snapshot" id="snapshot" data-clone="snapshot-card" style="display:contents"></div>
 
   <div data-slide="Dealer KPI Library" class="card" style="text-align:center;">
     <h2>Dealer KPI Library and Calculator</h2>
@@ -1300,7 +1292,6 @@ input, select, textarea {
 
   <div data-offer="analysis-rental"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
 
-  <div data-slide="Free Initial Snapshot" data-offer="snapshot-rental"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
 
   <div data-slide="Rental KPI Library" class="card" style="text-align:center;">
     <h2>Rental KPI Library and Calculator</h2>
@@ -1542,18 +1533,6 @@ input, select, textarea {
 <!-- ===== FOOTER ===== -->
 <!-- ===== SHARED SOURCES: hidden, cloned into Dealership, Rental and Training by fillSharedBlocks ===== -->
 <div hidden data-shared-store>
-<div class="card" style="border-color:var(--accent);" data-shared="snapshot-card">
-    <h2>A Free Initial Snapshot Is Also Available</h2>
-    <p style="color:var(--accent);font-weight:600;font-size:1.05rem;">We show you the biggest dollar leak in your location before you commit to anything else.</p>
-    <p>You send a small set of reports you already run, such as the Departmental P&amp;L Summary, the Open Work Order Report and the Shop Labor Tracking Report. If your system names them differently, the Service Manager and Parts Manager dashboards list what each report is called in IntelliDealer / e-Emphasys, Epicor and Texada.</p>
-    <p>HEDS returns a short snapshot of where your location stands on a handful of KPIs from the HEDS KPI Library, such as location absorption, effective labor rate against 95% of posted rate, labor recovery, parts gross margin and Last Labor to Invoice. The snapshot calls out your biggest dollar leak, so you know exactly where to start.</p>
-    <p>Rental locations can also include fleet measures from the KPI Library, such as time utilization, dollar utilization and maintenance cost as a percent of OEC.</p>
-    <div data-offer="snapshot"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
-    <div style="text-align:center;margin-top:16px;">
-      <a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Request Your Initial Snapshot<span class="sr-only"> (opens in a new tab)</span></a>
-      <p style="font-size:0.85rem;margin:12px 0 0;"><a href="dealer-kpi-library.html" style="color:var(--muted);">Browse the Dealer KPI Library</a></p>
-    </div>
-  </div>
     <div data-shared="tracks-intro" style="display:contents">
       <p style="margin-bottom:16px;">Each track is a standalone program with its own interactive dashboard and 50-question assessment. All tracks share a Day 1 financial foundation so every role speaks the same language before breaking into position-specific work. Click any track to preview the curriculum syllabus and sign up.</p>
     </div>
@@ -1725,7 +1704,7 @@ var SEC_ALIASES = {
 };
 var SERVICE_SECS = ['fractional', 'diligence', 'dealership', 'rental', 'fleet', 'training'];
 var lastService = 'fractional';
-var SCROLL_ANCHORS = { assessment: 'assessment', 'industry-knowledge-assessment': 'assessment', snapshot: 'snapshot', 'initial-snapshot': 'snapshot', 'health-analysis': 'health-analysis', 'operational-health-analysis': 'health-analysis', 'health-check': 'health-analysis', 'operational-health-check': 'health-analysis', 'report-review': 'health-analysis', ohc: 'health-analysis', pilot: 'pilot', 'dd-scorecard': 'dd-scorecard', 'due-diligence-scorecard': 'dd-scorecard', sm: 'sm', pm: 'pm', rm: 'rm', rsm: 'rsm', bm: 'bm', re: 're', 'track-sm': 'sm', 'track-pm': 'pm', 'track-rm': 'rm', 'track-rsm': 'rsm', 'track-bm': 'bm', 'track-re': 're' };
+var SCROLL_ANCHORS = { assessment: 'assessment', 'industry-knowledge-assessment': 'assessment', snapshot: 'health-analysis', 'initial-snapshot': 'health-analysis', 'health-analysis': 'health-analysis', 'operational-health-analysis': 'health-analysis', 'health-check': 'health-analysis', 'operational-health-check': 'health-analysis', 'report-review': 'health-analysis', ohc: 'health-analysis', pilot: 'pilot', 'dd-scorecard': 'dd-scorecard', 'due-diligence-scorecard': 'dd-scorecard', sm: 'sm', pm: 'pm', rm: 'rm', rsm: 'rsm', bm: 'bm', re: 're', 'track-sm': 'sm', 'track-pm': 'pm', 'track-rm': 'rm', 'track-rsm': 'rsm', 'track-bm': 'bm', 'track-re': 're' };
 function scrollAnchorFor(hash) {
   var h = (hash || '').replace(/^#/, '').replace(/^sec-/, '');
   return SCROLL_ANCHORS[h] || null;

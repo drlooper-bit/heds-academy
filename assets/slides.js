@@ -74,23 +74,57 @@
     var h = this.slides[this.i].offsetHeight;
     if (h) this.vp.style.height = h + 'px';
   };
+  Engine.prototype.prefersReduce = function () {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
   Engine.prototype.show = function (n, instant) {
     var self = this;
-    this.i = n;
+    var prev = this.i;
+    if (this.prefersReduce()) instant = true;
+    this.slides[n].classList.remove('slide-off');
+    if (!instant && prev !== n) this.slides[prev].classList.remove('slide-off');
     this.slides.forEach(function (s, k) {
       var on = k === n;
-      if (on) { s.classList.remove('slide-off'); s.removeAttribute('inert'); s.setAttribute('aria-hidden', 'false'); }
+      if (on) { s.removeAttribute('inert'); s.setAttribute('aria-hidden', 'false'); }
       else { s.setAttribute('inert', ''); s.setAttribute('aria-hidden', 'true'); }
     });
-    if (instant) this.tr.style.transition = 'none';
-    this.tr.style.transform = 'translateX(-' + (n * 100) + '%)';
-    if (instant) { void this.tr.offsetWidth; this.tr.style.transition = ''; }
-    this.fit();
     clearTimeout(this.t);
-    this.t = setTimeout(function () {
-      self.slides.forEach(function (s, k) { if (k !== self.i) s.classList.add('slide-off'); });
-      self.fit();
-    }, instant ? 0 : 450);
+    if (instant) {
+      this.tr.style.transition = 'none';
+      this.slides.forEach(function (s) { s.style.transition = 'none'; s.style.opacity = ''; });
+      this.tr.style.transform = 'translateX(-' + (n * 100) + '%)';
+      void this.tr.offsetWidth;
+      this.tr.style.transition = '';
+      this.slides.forEach(function (s) { s.style.transition = ''; });
+      this.i = n;
+      this.slides.forEach(function (s, k) { if (k !== n) s.classList.add('slide-off'); });
+      this.fit();
+    } else {
+      var incoming = this.slides[n], outgoing = this.slides[prev];
+      incoming.style.transition = 'none';
+      incoming.style.opacity = '0';
+      if (outgoing && outgoing !== incoming) {
+        outgoing.style.transition = 'none';
+        outgoing.style.opacity = '1';
+      }
+      void this.tr.offsetWidth;
+      incoming.style.transition = 'opacity .35s ease';
+      if (outgoing && outgoing !== incoming) outgoing.style.transition = 'opacity .35s ease';
+      this.tr.style.transition = 'transform .35s ease';
+      this.tr.style.transform = 'translateX(-' + (n * 100) + '%)';
+      incoming.style.opacity = '1';
+      if (outgoing && outgoing !== incoming) outgoing.style.opacity = '0';
+      this.i = n;
+      this.fit();
+      this.t = setTimeout(function () {
+        self.slides.forEach(function (s, k) {
+          s.style.opacity = '';
+          s.style.transition = '';
+          if (k !== self.i) s.classList.add('slide-off');
+        });
+        self.fit();
+      }, 350);
+    }
     var self2 = this;
     this.bars.forEach(function (bar) {
       bar.querySelector('.slides-status b').textContent = self2.titles[n];

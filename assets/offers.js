@@ -1,7 +1,7 @@
 /* HEDS offers: one shared "How it works" illustration for every paid offer.
    Each offer has numbered steps, the deliverable, and the price.
    To change a price or step, edit it here once and every page updates.
-   Pages place an offer with <div data-offer="snapshot"></div>.
+   Pages place an offer with <div data-offer="analysis"></div>.
    No dashes or bullet lists in any text below. Full sentences only. */
 (function (w) {
   'use strict';
@@ -12,19 +12,6 @@
 
   // price rows: { label, amount }. Edit amounts here and every page updates.
   var OFFERS = {
-
-    snapshot: {
-      title: 'Initial Snapshot',
-      steps: [
-        { h: 'Book a short call', t: 'You book a discovery call with HEDS to confirm which location the snapshot covers and which reports you can send.' },
-        { h: 'Send a few reports', t: 'You send a small set of reports you already run, such as the Departmental P&L Summary, the Open Work Order Report and the Shop Labor Tracking Report.' },
-        { h: 'HEDS reads them', t: 'HEDS reads those reports against a handful of KPIs from the HEDS KPI Library, such as location absorption, effective labor rate, labor recovery, parts gross margin and Last Labor to Invoice.' },
-        { h: 'You get the snapshot', t: 'HEDS returns a short snapshot of where your location stands and calls out your biggest dollar leak.' }
-      ],
-      deliver: 'A short written snapshot that shows where your location stands on a handful of KPIs, with your biggest dollar leak called out so you know where to start.',
-      see: { links: [{ t: 'Dealer KPI Library', h: 'dealer-kpi-library.html' }], then: 'then book the ', next: { t: 'Operational Health Analysis', h: 'index.html#health-analysis' } },
-      price: [ { label: 'Initial Snapshot, one page on three KPIs', amount: 'Free' } ]
-    },
 
     analysis: {
       title: 'Operational Health Analysis',
@@ -177,7 +164,6 @@
     return c;
   }
   OFFERS['analysis-rental'] = rentalOffer(OFFERS.analysis);
-  OFFERS['snapshot-rental'] = rentalOffer(OFFERS.snapshot);
 
   OFFERS.ohc = OFFERS.analysis;
   OFFERS.review = OFFERS.analysis;
