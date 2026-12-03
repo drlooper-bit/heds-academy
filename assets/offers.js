@@ -97,9 +97,9 @@
         { h: 'You decide', t: 'You use the findings to decide whether to repair, rebuild, replace, rent or buy.' }
       ],
       deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
-      see: { links: [{ t: 'fleet KPI table', h: 'fleet-owners.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
+      see: { links: [{ t: 'fleet KPI table', h: 'index.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
       price: [ { label: 'HEDS for Fleet Owners', amount: 'Quoted for the agreed work' } ],
-      note: 'Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. The estimated hours for each fleet service are on the fleet owners page.',
+      note: 'Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. The estimated hours for each fleet service are on the Fleet tab.',
       extra: true, travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },

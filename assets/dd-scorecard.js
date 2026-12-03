@@ -72,7 +72,7 @@
   function nf(v) { return v.toLocaleString('en-US', { maximumFractionDigits: 1 }); }
   var UNIT = { '%': '%', turns: ' turns', hrs: ' hours', orders: ' orders', months: ' months' };
 
-  function renderVisibility(root) {
+  function renderVisibility(root, names) {
     root.textContent = '';
     var wrap = el('div', 'dd-wrap');
     var table = el('table', 'dd-table');
@@ -80,7 +80,11 @@
     ['Department', 'KPI a buyer checks', 'HEDS target', 'Why it matters to EBITDA quality'].forEach(function (h) { hr.appendChild(el('th', '', h)); });
     head.appendChild(hr); table.appendChild(head);
     var body = el('tbody');
-    DEPTS.forEach(function (d) {
+    var depts = DEPTS;
+    if (names && names.length) {
+      depts = DEPTS.filter(function (d) { return names.indexOf(d.name) !== -1; });
+    }
+    depts.forEach(function (d) {
       var first = true;
       d.rows.forEach(function (r) {
         r.outputs.forEach(function (o) {
@@ -98,10 +102,14 @@
     table.appendChild(body); wrap.appendChild(table); root.appendChild(wrap);
   }
 
-  function renderScorecard(root, summary) {
+  function renderScorecard(root, summary, names) {
     root.textContent = '';
     var results = []; // {dept, id, why, node, pill, val, row}
-    DEPTS.forEach(function (d) {
+    var depts = DEPTS;
+    if (names && names.length) {
+      depts = DEPTS.filter(function (d) { return names.indexOf(d.name) !== -1; });
+    }
+    depts.forEach(function (d) {
       var box = el('div', 'dd-dept-box');
       box.appendChild(el('h3', '', d.name));
       d.rows.forEach(function (r) {
@@ -185,8 +193,16 @@
 
   window.HEDS_DD = { renderVisibility: renderVisibility, renderScorecard: renderScorecard, depts: DEPTS };
 
+  document.querySelectorAll('[data-dd-visibility]').forEach(function (node) {
+    var names = node.getAttribute('data-dd-visibility').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    renderVisibility(node, names);
+  });
   var v = document.getElementById('dd-visibility');
   if (v) renderVisibility(v);
+  document.querySelectorAll('[data-dd-inspection]').forEach(function (node) {
+    var names = node.getAttribute('data-dd-inspection').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    renderScorecard(node, document.getElementById('dd-summary'), names);
+  });
   var s = document.getElementById('dd-scorecard-app'), sum = document.getElementById('dd-summary');
   if (s && sum) renderScorecard(s, sum);
 })();

@@ -27,6 +27,8 @@
 <link rel="canonical" href="https://hedsconsulting.net/dealer-kpi-library.html">
 <link rel="stylesheet" href="assets/kpi-library.css">
 <link rel="stylesheet" href="assets/offers.css">
+<link rel="stylesheet" href="assets/slides.css">
+<script src="assets/slides.js"></script>
 </head>
 <body>
 <header>
@@ -40,7 +42,8 @@
 </header>
 <div class="top-links"><a href="index.html">Back to Home</a><a href="index.html#dealership">Dealership</a><a href="#service-calculator">KPI Calculators</a><a href="rental-kpi-library.html">Rental KPI Library</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div>
 
-<div class="block" id="kpi-tables">
+<div data-slides-root>
+<div class="block" id="kpi-tables" data-slide="KPI Standards by Department">
   <h2>KPI Standards by Department</h2>
   <p class="lead">Each department below has a short description, the measures that belong on that scorecard, and a link into its dashboard. Dealer service and parts targets in these tables come from the settled HEDS dealer standards. A target is shown only where that standard is set.</p>
   <div class="jump">
@@ -51,7 +54,9 @@
     <a href="#parts-calculator">Parts Calculator</a>
     <a href="#absorption-calculator">Absorption Calculator</a>
   </div>
+</div>
 
+<div data-slide="Service Manager">
 <section class="dept" id="service-kpis">
   <h3>Service Manager</h3>
   <p class="note">The Service scorecard has eight core KPIs: Labor Recovery, Labor Utilization, Technician Efficiency, Effective Labor Rate, Last Labor to Invoice, Service Absorption, First-Time Fix Rate, and Service Labor Gross Margin. Labor figures come from the time clock and the work orders for the same period. Last Labor to Invoice is the 48-hour close rule: a work order is open past 48 hours after its last labor.</p>
@@ -80,6 +85,10 @@
     </tbody>
   </table></div>
   <a class="open" href="service-manager-dashboard.html#sec_dashboard">Open the Service Dashboard</a>
+</section>
+</div>
+
+<div data-slide="Service KPI Calculator">
   <div class="calc-block" id="service-calculator">
     <h4>Service KPI Calculator</h4>
     <p class="note">Move the sliders to see how each result and grade changes against the HEDS targets. The sample numbers are made up. Nothing you enter leaves your device.</p>
@@ -87,8 +96,9 @@
     <noscript><p class="note">The calculator needs JavaScript. The KPI table above and the dashboard work without it.</p></noscript>
     <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
   </div>
-</section>
+</div>
 
+<div data-slide="Parts Manager">
 <section class="dept" id="parts-kpis">
   <h3>Parts Manager</h3>
   <p class="note">The Parts scorecard has eight core KPIs. Turns are reported overall and by ABC class, since a single part can run from about one turn to thousands. Parts Aging (slow moving at 6 to 8 months, obsolete at 12 months with no movement) sits inside Obsolete and Excess Stock, and Days of Supply, a secondary measure, is read alongside it.</p>
@@ -118,6 +128,10 @@
     </tbody>
   </table></div>
   <a class="open" href="parts-manager-dashboard.html#sec_dashboard">Open the Parts Dashboard</a>
+</section>
+</div>
+
+<div data-slide="Parts KPI Calculator">
   <div class="calc-block" id="parts-calculator">
     <h4>Parts KPI Calculator</h4>
     <p class="note">Move the sliders to see how each result and grade changes against the HEDS targets. The sample numbers are made up. Nothing you enter leaves your device.</p>
@@ -125,8 +139,9 @@
     <noscript><p class="note">The calculator needs JavaScript. The KPI table above and the dashboard work without it.</p></noscript>
     <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
   </div>
-</section>
+</div>
 
+<div data-slide="Location Absorption">
 <section class="dept" id="absorption-kpis">
   <h3>Location Absorption</h3>
   <p class="note">Absorption uses the total operating expenses of the whole location. Service and parts each show their share of the same result. These measures are worked on the Service and Parts dashboards. Service Absorption is counted in the Service eight and Parts Absorption in the Parts eight, so the three are shown here once as a set.</p>
@@ -139,6 +154,10 @@
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-absorption">Parts Absorption</a></td><td>Parts department gross profit divided by the location's total operating expenses, times 100. This is parts' contribution to the location's absorption.</td><td>Parts carries 30% to 40% of the location's absorption. Below 30% is a red flag.</td></tr>
     </tbody>
   </table></div>
+</section>
+</div>
+
+<div data-slide="Location Absorption Calculator">
   <div class="calc-block" id="absorption-calculator">
     <h4>Location Absorption Calculator</h4>
     <p class="note">Move the sliders to see how each result and grade changes against the HEDS targets. The sample numbers are made up. Nothing you enter leaves your device.</p>
@@ -146,11 +165,22 @@
     <noscript><p class="note">The calculator needs JavaScript. The KPI table above and the dashboard work without it.</p></noscript>
     <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
   </div>
-</section>
 </div>
-
+</div>
 <script src="assets/kpi-targets.js"></script>
 <script src="assets/kpi-calculator.js"></script>
 <script src="assets/offers.js"></script>
+
+<script>
+(function () {
+  function start() {
+    var root = document.querySelector('[data-slides-root]');
+    if (root && window.hedsSlides) window.hedsSlides.bootStandalone(root);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+</script>
+
 </body>
 </html>

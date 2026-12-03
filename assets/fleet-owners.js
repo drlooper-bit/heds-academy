@@ -3,12 +3,17 @@
   Formulas follow the published AEMP and CFMA Heavy Equipment Comparator definitions where they exist, or a HEDS definition already on this site.
   A benchmark appears only where a named source published one. No row carries an invented target.
   The one HEDS target (Maintenance Cost as a Percent of OEC) is read from assets/kpi-targets.js so it cannot drift.
-  Fills #fleet-kpis on index.html and fleet-owners.html. Core table holds 8 rows, the rest are secondary.
+  Fills #fleet-kpis-core and related mounts on the Fleet tab. Core table holds 8 rows, the rest are secondary.
 */
 (function () {
   'use strict';
-  var T = window.HEDS_KPI_TARGETS, root = document.getElementById('fleet-kpis');
-  if (!root) return;
+  var T = window.HEDS_KPI_TARGETS;
+  var root = document.getElementById('fleet-kpis');
+  var coreRoot = document.getElementById('fleet-kpis-core') || root;
+  var coreRoot2 = document.getElementById('fleet-kpis-core-2');
+  var secRoot = document.getElementById('fleet-kpis-secondary') || root;
+  var secRoot2 = document.getElementById('fleet-kpis-secondary-2');
+  if (!coreRoot && !secRoot) return;
 
   var S = {
     defs: ['AEMP and CFMA Comparator definitions', 'https://industryinsights247.com/aemp/Surveys/815/Metric%20Definitions.pdf'],
@@ -113,9 +118,10 @@
     if (/^https?:/.test(s[1])) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s[0] + ' (opens in a new tab)'); }
     return a;
   }
-  function build(rows, heading) {
+  function build(target, rows, heading) {
+    if (!target) return;
     var h = el('h3', 'fleet-tier', heading); h.style.cssText = 'margin:18px 0 8px;font-size:1rem;';
-    root.appendChild(h);
+    target.appendChild(h);
     var wrap = el('div', 'dd-wrap'), table = el('table', 'dd-table');
     var head = el('thead'), hr = el('tr');
     ['KPI', 'Formula', 'Benchmark or HEDS target, and source', 'Why it matters to a fleet owner'].forEach(function (t) { hr.appendChild(el('th', '', t)); });
@@ -133,9 +139,22 @@
       var c3 = el('td', '', r[4]); c3.setAttribute('data-label', 'Why it matters');
       [c0, c1, c2, c3].forEach(function (c) { tr.appendChild(c); }); body.appendChild(tr);
     });
-    table.appendChild(body); wrap.appendChild(table); root.appendChild(wrap);
+    table.appendChild(body); wrap.appendChild(table); target.appendChild(wrap);
   }
-  root.textContent = '';
-  build(CORE, 'Core fleet KPIs (8)');
-  build(SECONDARY, 'Secondary fleet measures');
+  if (coreRoot) coreRoot.textContent = '';
+  if (coreRoot2) coreRoot2.textContent = '';
+  if (secRoot && secRoot !== coreRoot) secRoot.textContent = '';
+  if (secRoot2) secRoot2.textContent = '';
+  if (coreRoot2) {
+    build(coreRoot, CORE.slice(0, 4), 'Core fleet KPIs (8)');
+    build(coreRoot2, CORE.slice(4), 'Core fleet KPIs (8), continued');
+  } else {
+    build(coreRoot, CORE, 'Core fleet KPIs (8)');
+  }
+  if (secRoot2) {
+    build(secRoot, SECONDARY.slice(0, 4), 'Secondary fleet measures');
+    build(secRoot2, SECONDARY.slice(4), 'Secondary fleet measures, continued');
+  } else {
+    build(secRoot, SECONDARY, 'Secondary fleet measures');
+  }
 })();

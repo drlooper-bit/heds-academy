@@ -77,53 +77,70 @@
   Engine.prototype.prefersReduce = function () {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
+  Engine.prototype.clearAnim = function () {
+    clearTimeout(this.t);
+    clearTimeout(this.t2);
+  };
+  Engine.prototype.restSlide = function (s) {
+    s.style.opacity = '';
+    s.style.transform = '';
+    s.style.transition = '';
+    s.style.zIndex = '';
+    s.style.pointerEvents = '';
+  };
   Engine.prototype.show = function (n, instant) {
     var self = this;
     var prev = this.i;
     if (this.prefersReduce()) instant = true;
-    this.slides[n].classList.remove('slide-off');
-    if (!instant && prev !== n) this.slides[prev].classList.remove('slide-off');
     this.slides.forEach(function (s, k) {
       var on = k === n;
       if (on) { s.removeAttribute('inert'); s.setAttribute('aria-hidden', 'false'); }
       else { s.setAttribute('inert', ''); s.setAttribute('aria-hidden', 'true'); }
     });
-    clearTimeout(this.t);
-    if (instant) {
-      this.tr.style.transition = 'none';
-      this.slides.forEach(function (s) { s.style.transition = 'none'; s.style.opacity = ''; });
-      this.tr.style.transform = 'translateX(-' + (n * 100) + '%)';
-      void this.tr.offsetWidth;
-      this.tr.style.transition = '';
+    this.clearAnim();
+    this.tr.style.transform = '';
+    this.tr.style.transition = '';
+    if (instant || prev === n) {
+      this.slides.forEach(function (s) { s.style.transition = 'none'; self.restSlide(s); s.style.transition = 'none'; });
+      this.slides[n].classList.remove('slide-off');
+      void this.vp.offsetWidth;
       this.slides.forEach(function (s) { s.style.transition = ''; });
       this.i = n;
       this.slides.forEach(function (s, k) { if (k !== n) s.classList.add('slide-off'); });
       this.fit();
     } else {
       var incoming = this.slides[n], outgoing = this.slides[prev];
+      var dir = n > prev ? 1 : -1;
+      var shift = 40;
+      outgoing.style.transition = 'none';
       incoming.style.transition = 'none';
+      outgoing.style.opacity = '1';
+      outgoing.style.transform = 'translateX(0px)';
+      outgoing.style.zIndex = '1';
       incoming.style.opacity = '0';
-      if (outgoing && outgoing !== incoming) {
-        outgoing.style.transition = 'none';
-        outgoing.style.opacity = '1';
-      }
-      void this.tr.offsetWidth;
-      incoming.style.transition = 'opacity .35s ease';
-      if (outgoing && outgoing !== incoming) outgoing.style.transition = 'opacity .35s ease';
-      this.tr.style.transition = 'transform .35s ease';
-      this.tr.style.transform = 'translateX(-' + (n * 100) + '%)';
-      incoming.style.opacity = '1';
-      if (outgoing && outgoing !== incoming) outgoing.style.opacity = '0';
+      incoming.style.transform = 'translateX(' + (dir * shift) + 'px)';
+      incoming.style.zIndex = '2';
+      incoming.style.pointerEvents = 'none';
+      incoming.classList.remove('slide-off');
+      outgoing.classList.remove('slide-off');
+      void this.vp.offsetWidth;
+      outgoing.style.transition = 'opacity .2s ease, transform .2s ease';
+      outgoing.style.opacity = '0';
+      outgoing.style.transform = 'translateX(' + (dir * -shift) + 'px)';
       this.i = n;
       this.fit();
       this.t = setTimeout(function () {
-        self.slides.forEach(function (s, k) {
-          s.style.opacity = '';
-          s.style.transition = '';
-          if (k !== self.i) s.classList.add('slide-off');
-        });
-        self.fit();
-      }, 350);
+        incoming.style.transition = 'opacity .3s ease, transform .3s ease';
+        incoming.style.opacity = '1';
+        incoming.style.transform = 'translateX(0px)';
+        self.t2 = setTimeout(function () {
+          self.slides.forEach(function (s, k) {
+            self.restSlide(s);
+            if (k !== self.i) s.classList.add('slide-off');
+          });
+          self.fit();
+        }, 300);
+      }, 200);
     }
     var self2 = this;
     this.bars.forEach(function (bar) {
@@ -137,7 +154,6 @@
   Engine.prototype.go = function (n, user) {
     if (!this.built || n < 0 || n >= this.slides.length) return;
     var prev = this.i;
-    this.slides[n].classList.remove('slide-off');
     this.show(n, false);
     if (user) {
       var top = this.root.getBoundingClientRect().top + window.pageYOffset;
@@ -147,7 +163,8 @@
     if (this.opts.onChange && n !== prev) this.opts.onChange(this, n);
   };
   Engine.prototype.indexOfEl = function (el) {
-    for (var k = 0; k < this.slides.length; k++) if (this.slides[k].contains(el)) return k;
+    if (!el) return -1;
+    for (var k = 0; k < this.slides.length; k++) if (this.slides[k] === el || this.slides[k].contains(el)) return k;
     return -1;
   };
   function active() {
@@ -170,6 +187,35 @@
       var e = new Engine(root, opts); engines.push(e); e.build(); return e;
     },
     forRoot: function (root) { for (var k = 0; k < engines.length; k++) if (engines[k].root === root) return engines[k]; return null; },
-    engines: engines
+    engines: engines,
+    bootStandalone: function (root, opts) {
+      opts = opts || {};
+      var eng = this.init(root, {
+        onChange: function (e, n) {
+          var slide = e.slides[n];
+          var id = slide.id || (slide.querySelector('[id]') && slide.querySelector('[id]').id);
+          if (history.replaceState) {
+            var hash = id ? '#' + id : (n > 0 ? '#' + (n + 1) : (location.pathname + location.search));
+            history.replaceState(null, '', hash);
+          }
+          if (opts.onChange) opts.onChange(e, n);
+        }
+      });
+      function fromHash() {
+        if (!eng || !eng.built) return;
+        var h = (location.hash || '').replace(/^#/, '');
+        if (!h) return;
+        if (/^\d+$/.test(h)) {
+          eng.show(Math.max(0, Math.min(eng.slides.length - 1, parseInt(h, 10) - 1)), true);
+          return;
+        }
+        var el = document.getElementById(h);
+        var i = eng.indexOfEl(el);
+        if (i >= 0) eng.show(i, true);
+      }
+      fromHash();
+      window.addEventListener('hashchange', fromHash);
+      return eng;
+    }
   };
 })();

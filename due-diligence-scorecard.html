@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="assets/kpi-library.css">
 <link rel="stylesheet" href="assets/dd-scorecard.css">
 <link rel="stylesheet" href="assets/offers.css">
+<link rel="stylesheet" href="assets/slides.css">
+<script src="assets/slides.js"></script>
 </head>
 <body>
 <header>
@@ -41,13 +43,19 @@
 </header>
 <div class="top-links"><a href="index.html">Back to Home</a><a href="index.html#dd-scorecard">Due Diligence tab</a><a href="#visibility">Visibility View</a><a href="#inspection">Inspection Scorecard</a><a href="index.html#health-analysis">Operational Health Analysis</a></div>
 
-<div class="block dd-scope" id="visibility">
+<div data-slides-root>
+<div class="block dd-scope" id="visibility" data-slide="Visibility View">
   <h2>Visibility View</h2>
   <p class="lead">These are the KPIs a buyer should check in each department, the HEDS target for each, and why each one matters to EBITDA quality.</p>
-  <div id="dd-visibility"></div>
+  <div data-dd-visibility="Service,Parts"></div>
 </div>
 
-<div class="block dd-scope" id="inspection">
+<div class="block dd-scope" data-slide="Rental Fleet and Location">
+  <h2>Visibility View</h2>
+  <div data-dd-visibility="Rental Fleet,Location"></div>
+</div>
+
+<div class="block dd-scope" id="inspection" data-slide="Inspection Scorecard">
   <h2>Inspection Scorecard</h2>
   <p class="lead">Enter the target business's numbers. Each KPI is graded PASS, WARN, or FAIL against the HEDS target. Nothing is saved or sent, and the numbers stay in this browser window.</p>
   <div id="dd-scorecard-app"></div>
@@ -58,9 +66,9 @@
   <p class="calc-note">The grades are a screening view against HEDS targets and are not a valuation. Absorption uses the total operating expenses of the whole location.</p>
 </div>
 
-<div data-offer="audit"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
+<div data-slide="Onsite Audit Steps and Price" data-offer="audit"><noscript><p>This section needs JavaScript to show the steps and prices. Call (352) 724-5603 for details.</p></noscript></div>
 
-<div class="block dd-scope dd-noprint" id="dd-cta">
+<div class="block dd-scope dd-noprint" id="dd-cta" data-slide="Want HEDS to Run This">
   <h2>Want HEDS to run this on a real business?</h2>
   <p class="lead">The Operational Health Analysis is a remote review of one branch. A discovery call is the first step.</p>
   <div class="dd-actions">
@@ -70,8 +78,21 @@
   </div>
 </div>
 
+</div>
 <script src="assets/offers.js"></script>
 <script src="assets/kpi-targets.js"></script>
 <script src="assets/dd-scorecard.js"></script>
+
+<script>
+(function () {
+  function start() {
+    var root = document.querySelector('[data-slides-root]');
+    if (root && window.hedsSlides) window.hedsSlides.bootStandalone(root);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+</script>
+
 </body>
 </html>

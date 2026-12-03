@@ -1,8 +1,8 @@
 /* HEDS slide navigation. Applies only after slides.js adds .slides-on, so the page stacks normally without JavaScript. */
-.slides-on > .slides-viewport { overflow: hidden; position: relative; transition: height .35s ease; }
-.slides-on .slides-track { display: flex; align-items: flex-start; transition: transform .35s ease; will-change: transform; }
-.slides-on .slide { flex: 0 0 100%; min-width: 0; max-width: 100%; transition: opacity .35s ease; }
-.slides-on .slide.slide-off { visibility: hidden; height: 0; overflow: hidden; opacity: 0; transition: none; }
+.slides-on > .slides-viewport { overflow: hidden; position: relative; transition: height .5s ease; }
+.slides-on .slides-track { display: block; position: relative; }
+.slides-on .slide { position: absolute; left: 0; top: 0; width: 100%; box-sizing: border-box; }
+.slides-on .slide.slide-off { visibility: hidden; height: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: none; }
 .slides-bar.slides-bar-top { margin: 0 0 16px; position: static; }
 .slides-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 8px; padding: 10px 12px;
   background: var(--card-bg, #152847); border: 1px solid var(--border, var(--border-color, #203b60)); border-radius: 8px; }

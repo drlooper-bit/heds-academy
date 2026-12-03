@@ -69,6 +69,8 @@
     .cta { display:block; text-align:center; }
   }
 </style>
+<link rel="stylesheet" href="assets/slides.css">
+<script src="assets/slides.js"></script>
 </head>
 <body>
 <header>
@@ -81,8 +83,9 @@
   </div>
 </header>
 <div class="top-links"><a href="index.html">Back to Home</a><a href="index.html#training">Training Tracks</a><a href="dealer-kpi-library.html">Dealer KPI Library</a><a href="rental-kpi-library.html">Rental KPI Library</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div>
+<div data-slides-root>
 
-<div class="block">
+<div class="block" data-slide="Get in Touch">
   <h2>Get in touch</h2>
   <p class="lead">Book a 30-minute discovery call. We will review what is happening in your operation and recommend where to start, beginning with the Operational Health Analysis at $1,200, not with a course.</p>
   <div class="cta-row">
@@ -96,22 +99,22 @@
   </ul>
 </div>
 
-<div class="block">
+<div class="block" data-slide="Book a Discovery Call">
   <h2>Book a 30-minute discovery call</h2>
   <p class="lead">Use the Book a Discovery Call button above to pick a time. You can also email us or phone the number above, and we will confirm a time.</p>
   <a class="cta" href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Discovery%20Call%20Request">Request a discovery call</a>
   <p class="lead" style="margin-top:14px;">Here is what happens on the discovery call.</p>
   <p class="lead">We discuss your operation, including service, parts, rental, and branch structure, and we identify the top 2 or 3 areas where margin may be leaking. The usual recommendation starts with the Operational Health Analysis at $1,200. That fee is credited in full toward the 8 hour Single Location Audit at $1,600 if the audit is booked within 30 days.</p>
-  <p class="lead">When findings are ready, the next step is often a 90-day pilot implementation or a conversation about a Fractional Executive seat. Pricing is based on the work we agree to perform. The quote lists the scope and the total before work starts. There is no set package or project price. Travel time, mileage, lodging and meals are invoiced at actual cost. The Fractional Executive service is described on the <a href="fractional-executive.html">Fractional Executive page</a>. Training is a supporting offer for later, not the first ask. There is no obligation and no pressure. You leave with a clear recommendation.</p>
+  <p class="lead">When findings are ready, the next step is often a 90-day pilot implementation or a conversation about a Fractional Executive seat. Pricing is based on the work we agree to perform. The quote lists the scope and the total before work starts. There is no set package or project price. Travel time, mileage, lodging and meals are invoiced at actual cost. The Fractional Executive service is described on the <a href="index.html#fractional">Fractional Executive tab</a>. Training is a supporting offer for later, not the first ask. There is no obligation and no pressure. You leave with a clear recommendation.</p>
 </div>
 
-<div class="block">
+<div class="block" data-slide="Send an Inquiry">
   <h2>Send an inquiry by email</h2>
   <p class="lead">Send a message with a short description of your operation and what you want to improve. The button opens a new message in your own email program.</p>
   <a class="cta" href="mailto:daniel@hedsconsulting.net?subject=HEDS%20Inquiry">Email daniel@hedsconsulting.net</a>
 </div>
 
-<div class="block" id="faq">
+<div class="block" id="faq" data-slide="Questions to HEDS">
   <h2>Questions to HEDS, Answered by HEDS</h2>
   <p class="lead">The answers below are taken from the current HEDS website.</p>
   <div class="faq">
@@ -142,8 +145,21 @@
   </div>
 </div>
 
+</div>
 <footer>
   <p>Heavy Equipment Dealer Solutions LLC, Leesburg, Florida. <a href="mailto:daniel@hedsconsulting.net">daniel@hedsconsulting.net</a> | <a href="tel:3527245603">(352) 724-5603</a></p>
 </footer>
+
+<script>
+(function () {
+  function start() {
+    var root = document.querySelector('[data-slides-root]');
+    if (root && window.hedsSlides) window.hedsSlides.bootStandalone(root);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+</script>
+
 </body>
 </html>
