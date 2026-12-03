@@ -7,7 +7,7 @@
   'use strict';
 
   var BOOK = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-  var EXTRA = 'Additional work you ask for beyond the package is billed at $200 an hour.';
+  var EXTRA = 'Additional work you ask for beyond the package is priced based on the work we agree to perform.';
   var TRAVEL = 'Travel time, mileage, lodging and meals are invoiced at actual cost and are not built into the price.';
 
   // price rows: { label, amount }. Edit amounts here and every page updates.
@@ -130,9 +130,9 @@
       deliver: 'HEDS leads the operational turnaround for a fixed 90-day term and coaches the service and parts managers through that term.',
       see: { links: [{ t: 'Operational Health Analysis', h: 'index.html#health-analysis' }], then: 'then, after findings are presented, you can also talk about a ', next: { t: 'Fractional Executive seat', h: 'fractional-executive.html' } },
       price: [
-        { label: '90-day pilot implementation', amount: '$200 an hour' }
+        { label: '90-day pilot implementation', amount: 'Quoted for the agreed work' }
       ],
-      note: 'The work is priced at $200 an hour from the realistic hours required to perform it. Each quote lists the hours and the total before work starts. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200.',
+      note: 'Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. There is no set package or project price.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -148,9 +148,9 @@
       ],
       deliver: 'HEDS fills one named operating seat for a fixed term, leads the function, and coaches the managers who report in it.',
       price: [
-        { label: 'Fractional Executive seat', amount: '$200 an hour' }
+        { label: 'Fractional Executive seat', amount: 'Quoted for the agreed work' }
       ],
-      note: 'Each service is priced from the realistic hours required to perform it at $200 an hour, and the quote lists the hours and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. There is no set package or project price. This is an example of the math, not a package: 16 hours at $200 an hour is $3,200.',
+      note: 'Pricing is based on the work we agree to perform. The quote lists the scope and the total before work starts. This applies to Interim and Fractional VP of Product Support, and Director of Service, Parts and Aftermarket Operations, for equipment dealers and rental companies, plus Fixed Operations leadership. There is no set package or project price.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
