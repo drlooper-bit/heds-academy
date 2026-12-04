@@ -887,12 +887,12 @@ input, select, textarea {
 .tab-btn, a.tab-btn { min-height: 44px; }
 a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
 .card p a:not([class]), .card li a:not([class]), .card td a:not([class]), .hero p a:not([class]) { color: var(--accent); text-decoration: underline; }
-.hero-top { padding: 28px 20px; margin-bottom: 16px; }
+.hero-top { padding: 28px 20px; margin-top: 16px; margin-bottom: 8px; }
 .hero-top .home-h1 { margin-bottom: 12px; }
 .hero-top .hero-value { color: var(--fg); max-width: 760px; margin: 0 auto 16px; font-size: 1.05rem; }
 .hero-top .hero-cta { margin: 0 auto; max-width: none; text-align: center; }
 .hero-top .cta-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: auto; }
-.hero-banner-low { margin-top: 4px; }
+.hero-banner-low { margin-top: 0; margin-bottom: 16px; }
 .hero-more { max-width: 900px; margin: 16px auto 24px; text-align: center; color: var(--fg-muted, #b8c4d6); line-height: 1.6; }
 .flow-on .flow-sec { padding-top: 4px; }
 @media (max-width: 767px) {
@@ -957,11 +957,7 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
 <!-- ===== OVERVIEW SECTION ===== -->
 <div class="section active" id="sec-overview" role="tabpanel">
   <span data-slide="Welcome" id="overview"></span>
-  <div class="hero hero-top">
-    <h1 class="home-h1">Service, parts and rental operations consulting for heavy equipment dealers, rental companies, fleets and construction equipment contractors</h1>
-    <p class="hero-value">HEDS finds the money your operation is losing or overlooking, and installs the discipline to keep the bottlenecks from coming back. The work starts with Fractional Executive leadership, a Financial and Operational Health Analysis, a 90-day pilot implementation, or an onsite audit.</p>
-    <p class="hero-cta"><a class="cta-btn" href="quote.html?topic=oha">Request a quote</a></p>
-  </div>
+  <img src="heds-hero-banner.jpg" alt="Heavy equipment lineup, excavators and wheel loaders" class="hero-banner hero-banner-low" width="1328" height="332" onerror="this.style.display='none'">
   <nav class="areas-bar" aria-label="Areas we cover">
     <button type="button" class="area-btn" onclick="showSection('health-analysis')">Financial and Operational Health Analysis</button>
     <button type="button" class="area-btn" onclick="showSection('fractional')">Fractional Executive</button>
@@ -971,7 +967,6 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
     <button type="button" class="area-btn" onclick="showSection('fleet')">Fleet</button>
     <button type="button" class="area-btn" onclick="showSection('training')">Training</button>
   </nav>
-  <img src="heds-hero-banner.jpg" alt="Heavy equipment lineup, excavators and wheel loaders" class="hero-banner hero-banner-low" width="1328" height="332" onerror="this.style.display='none'">
   <div class="hero-more">
     <p>Heavy Equipment Dealer Solutions LLC serves construction, agricultural, truck, forklift and crane rental dealers, municipal and utility fleets, and private equity and search fund buyers of those businesses, across the United States. The seats run from General Manager and Fleet Manager through senior operations, product support, and sales and business development. Training remains available as a supporting offer, and it is not the first thing a new visitor is asked to buy.</p>
   </div>
@@ -1051,6 +1046,11 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
   <div data-slide="Ready to Start" class="card" style="text-align:center;">
     <h2>Ready to find the money your operation is losing or overlooking?</h2>
     <p>Most owners start with the Financial and Operational Health Analysis. Call <a href="tel:3527245603">(352) 724-5603</a> to talk it through.</p>
+  </div>
+  <div class="hero hero-top">
+    <h1 class="home-h1">Service, parts and rental operations consulting for heavy equipment dealers, rental companies, fleets and construction equipment contractors</h1>
+    <p class="hero-value">HEDS finds the money your operation is losing or overlooking, and installs the discipline to keep the bottlenecks from coming back. The work starts with Fractional Executive leadership, a Financial and Operational Health Analysis, a 90-day pilot implementation, or an onsite audit.</p>
+    <p class="hero-cta"><a class="cta-btn" href="quote.html?topic=oha">Request a quote</a></p>
   </div>
 </div>
 
