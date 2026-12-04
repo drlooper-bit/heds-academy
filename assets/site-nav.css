@@ -24,7 +24,8 @@
   text-decoration: none;
 }
 .heds-site-nav .hsn-brand img { width: 28px; height: 28px; object-fit: contain; }
-.heds-site-nav .hsn-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.heds-site-nav .hsn-links { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+.heds-site-nav .hsn-links a { flex: 1 1 auto; justify-content: center; }
 .heds-site-nav .hsn-links a {
   display: inline-flex;
   align-items: center;
@@ -78,3 +79,18 @@
 .quote-reach { margin-top: 14px; color: var(--muted, #94a3b8); font-size: 0.95rem; }
 .quote-reach a { color: var(--accent-color, var(--accent, #e5ae25)); font-weight: 700; }
 @media (max-width: 639px) { .quote-form .q-submit { display: block; width: 100%; } }
+.quote-thanks a { color: var(--accent-color, var(--accent, #e5ae25)); font-weight: 700; }
+
+/* Phone: one compact header on every page, matching the home page, so content starts on the first screen. */
+@media (max-width: 639px) {
+  body > header:not(.header) { gap: 10px !important; padding-bottom: 8px !important; margin-bottom: 8px !important; align-items: center; }
+  body > header:not(.header) .header-logo { max-height: 40px !important; width: auto; }
+  body > header:not(.header) h1 { font-size: 1.1rem !important; margin: 0 !important; line-height: 1.1; }
+  body > header:not(.header) .brand { font-size: 0.62rem !important; letter-spacing: 1px !important; margin: 0 0 2px !important; }
+  body > header:not(.header) h2 { font-size: 0.95rem !important; margin: 0 !important; }
+  body > header:not(.header) .subtitle { display: none; }
+}
+footer a { color: var(--accent-color, var(--accent, #e5ae25)); }
+@media (max-width: 639px) {
+  .header .header-text p { letter-spacing: 1px !important; font-size: 0.62rem !important; }
+}

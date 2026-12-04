@@ -61,9 +61,10 @@
   footer { color:var(--muted); font-size:0.85rem; margin-top:8px; padding:16px 0 8px; border-top:1px solid var(--border-color); }
   footer a { color:var(--accent-color); }
   @media (max-width:639px) {
-    header { gap:12px; }
-    .header-logo { max-height:70px; }
-    h1 { font-size:1.3rem; }
+    header { gap:10px; padding-bottom:8px; margin-bottom:8px; }
+    .header-logo { max-height:40px; }
+    h1 { font-size:1.1rem; }
+    .brand { font-size:0.62rem; letter-spacing:1px; margin-bottom:0; }
     .block { padding:14px; }
     .cta { display:block; width:100%; text-align:center; }
   }
@@ -84,11 +85,9 @@
   <div>
     <h1>HEDS</h1>
     <div class="brand">Heavy Equipment Dealer Solutions LLC</div>
-    <h2 style="color:var(--fg); text-transform:none; letter-spacing:0; font-weight:700;">Request a quote</h2>
-    <p class="subtitle">Tell us about the work, and we will send a quote.</p>
   </div>
 </header>
-<nav class="heds-site-nav" aria-label="Site"><a class="hsn-brand" href="index.html" aria-label="HEDS home page"><img src="LOGO_HEDS_small.png" alt="" width="28" height="28">HEDS</a><div class="hsn-links"><a href="index.html#overview">Overview</a><a href="index.html#health-analysis">Services We Offer</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div></nav>
+<nav class="heds-site-nav" aria-label="Site"><div class="hsn-links"><a href="index.html#overview">Overview</a><a href="index.html#health-analysis">Services We Offer</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div></nav>
 
 <div class="block">
   <h2>Request a quote</h2>

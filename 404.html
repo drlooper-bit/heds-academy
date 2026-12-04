@@ -24,10 +24,107 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "znx52pkgip");
 </script>
-<link rel="stylesheet" href="https://hedsconsulting.net/assets/site-nav.css">
+<style>
+/* Shared HEDS site nav for every page other than the home page. Same four items as the home nav. */
+.heds-site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+  margin: 0 0 18px;
+  padding: 6px 8px;
+  background: var(--card-bg, #152847);
+  border: 1px solid var(--border-color, var(--border, #203b60));
+  border-radius: var(--radius, 8px);
+  font-family: inherit;
+}
+.heds-site-nav .hsn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  padding: 4px 6px;
+  color: var(--accent-color, var(--accent, #e5ae25));
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+.heds-site-nav .hsn-brand img { width: 28px; height: 28px; object-fit: contain; }
+.heds-site-nav .hsn-links { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+.heds-site-nav .hsn-links a { flex: 1 1 auto; justify-content: center; }
+.heds-site-nav .hsn-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--fg, #f8fafc);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.heds-site-nav .hsn-links a:hover,
+.heds-site-nav .hsn-links a:focus-visible { border-color: var(--accent-color, var(--accent, #e5ae25)); color: var(--accent-color, var(--accent, #e5ae25)); }
+.heds-site-nav .hsn-links a[aria-current="page"] { color: var(--accent-color, var(--accent, #e5ae25)); border-bottom: 2px solid var(--accent-color, var(--accent, #e5ae25)); }
+@media (max-width: 639px) {
+  .heds-site-nav { padding: 4px 6px; margin-bottom: 12px; }
+  .heds-site-nav .hsn-brand { font-size: 0.95rem; }
+  .heds-site-nav .hsn-links { width: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  .heds-site-nav .hsn-links a { flex: 1 0 auto; justify-content: center; padding: 6px 8px; font-size: 0.8rem; min-height: 40px; }
+}
+
+/* Example label for worked dollar figures. */
+.heds-example-note {
+  font-size: 0.85rem;
+  color: var(--muted, #94a3b8);
+  font-style: italic;
+  margin: 0 0 10px;
+}
+
+/* Shared quote form (quote.html and contact.html). */
+.quote-form .field { margin: 0 0 14px; }
+.quote-form .field label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; color: var(--fg, #f8fafc); }
+.quote-form .field input, .quote-form .field select, .quote-form .field textarea {
+  width: 100%; box-sizing: border-box; background: #0e1f38; color: var(--fg, #f8fafc);
+  border: 1px solid var(--border-color, var(--border, #203b60)); border-radius: var(--radius, 8px);
+  padding: 10px 12px; font: inherit; font-size: 1rem;
+}
+.quote-form .field textarea { min-height: 110px; resize: vertical; }
+.quote-form .field input:focus, .quote-form .field select:focus, .quote-form .field textarea:focus { outline: 2px solid var(--accent-color, var(--accent, #e5ae25)); outline-offset: 1px; }
+.quote-form .topic-help { color: var(--muted, #94a3b8); font-size: 0.88rem; margin-top: 6px; min-height: 1.2em; }
+.quote-form .req { color: var(--accent-color, var(--accent, #e5ae25)); }
+.quote-form .q-submit {
+  display: inline-block; background: var(--accent-color, var(--accent, #e5ae25)); color: #0e1f38; font-weight: 800;
+  padding: 12px 22px; border: none; border-radius: var(--radius, 8px); cursor: pointer; font: inherit; font-weight: 800; font-size: 1rem;
+}
+.quote-form .q-submit[disabled] { opacity: 0.6; cursor: wait; }
+.quote-form .q-error { color: #f87171; font-weight: 700; margin-top: 10px; }
+.quote-thanks { border: 2px solid var(--accent-color, var(--accent, #e5ae25)); border-radius: var(--radius, 8px); padding: 18px; }
+.quote-thanks h3 { color: var(--accent-color, var(--accent, #e5ae25)); margin: 0 0 6px; font-size: 1.2rem; }
+.quote-reach { margin-top: 14px; color: var(--muted, #94a3b8); font-size: 0.95rem; }
+.quote-reach a { color: var(--accent-color, var(--accent, #e5ae25)); font-weight: 700; }
+@media (max-width: 639px) { .quote-form .q-submit { display: block; width: 100%; } }
+.quote-thanks a { color: var(--accent-color, var(--accent, #e5ae25)); font-weight: 700; }
+
+/* Phone: one compact header on every page, matching the home page, so content starts on the first screen. */
+@media (max-width: 639px) {
+  body > header:not(.header) { gap: 10px !important; padding-bottom: 8px !important; margin-bottom: 8px !important; align-items: center; }
+  body > header:not(.header) .header-logo { max-height: 40px !important; width: auto; }
+  body > header:not(.header) h1 { font-size: 1.1rem !important; margin: 0 !important; line-height: 1.1; }
+  body > header:not(.header) .brand { font-size: 0.62rem !important; letter-spacing: 1px !important; margin: 0 0 2px !important; }
+  body > header:not(.header) h2 { font-size: 0.95rem !important; margin: 0 !important; }
+  body > header:not(.header) .subtitle { display: none; }
+}
+footer a { color: var(--accent-color, var(--accent, #e5ae25)); }
+@media (max-width: 639px) {
+  .header .header-text p { letter-spacing: 1px !important; font-size: 0.62rem !important; }
+}
+</style>
 </head>
 <body>
-<nav class="heds-site-nav" aria-label="Site"><a class="hsn-brand" href="https://hedsconsulting.net/index.html" aria-label="HEDS home page"><img src="https://hedsconsulting.net/LOGO_HEDS_small.png" alt="" width="28" height="28">HEDS</a><div class="hsn-links"><a href="https://hedsconsulting.net/index.html#overview">Overview</a><a href="https://hedsconsulting.net/index.html#health-analysis">Services We Offer</a><a href="https://hedsconsulting.net/blog/index.html">Blog</a><a href="https://hedsconsulting.net/contact.html">Contact</a></div></nav>
+<nav class="heds-site-nav" aria-label="Site"><div class="hsn-links"><a href="https://hedsconsulting.net/index.html#overview">Overview</a><a href="https://hedsconsulting.net/index.html#health-analysis">Services We Offer</a><a href="https://hedsconsulting.net/blog/index.html">Blog</a><a href="https://hedsconsulting.net/contact.html">Contact</a></div></nav>
 <div class="block">
   <img src="LOGO_HEDS_small.png" alt="HEDS logo" width="96" height="96" style="margin-bottom:12px;">
   <h1>That page was not found</h1>

@@ -62,17 +62,16 @@
   footer { color:var(--muted); font-size:0.85rem; margin-top:8px; padding:16px 0 8px; border-top:1px solid var(--border-color); }
   footer a { color:var(--accent-color); }
   @media (max-width:639px) {
-    header { gap:12px; }
-    .header-logo { max-height:70px; }
-    h1 { font-size:1.3rem; }
+    header { gap:10px; padding-bottom:8px; margin-bottom:8px; }
+    .header-logo { max-height:40px; }
+    h1 { font-size:1.1rem; }
+    .brand { font-size:0.62rem; letter-spacing:1px; margin-bottom:0; }
     .block { padding:14px; }
     .cta { display:block; text-align:center; }
   }
 </style>
-<link rel="stylesheet" href="assets/slides.css">
 <link rel="stylesheet" href="assets/book-call.css">
 <link rel="stylesheet" href="assets/site-nav.css">
-<script src="assets/slides.js"></script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -87,14 +86,10 @@
   <div>
     <h1>HEDS</h1>
     <div class="brand">Heavy Equipment Dealer Solutions LLC</div>
-    <h2 style="color:var(--fg); text-transform:none; letter-spacing:0; font-weight:700;">Contact</h2>
-    <p class="subtitle">Send a quote request from this page, or call (352) 724-5603.</p>
   </div>
 </header>
-<nav class="heds-site-nav" aria-label="Site"><a class="hsn-brand" href="index.html" aria-label="HEDS home page"><img src="LOGO_HEDS_small.png" alt="" width="28" height="28">HEDS</a><div class="hsn-links"><a href="index.html#overview">Overview</a><a href="index.html#health-analysis">Services We Offer</a><a href="blog/index.html">Blog</a><a href="contact.html" aria-current="page">Contact</a></div></nav>
-<div data-slides-root>
-
-<div class="block" id="quote" data-slide="Request a Quote">
+<nav class="heds-site-nav" aria-label="Site"><div class="hsn-links"><a href="index.html#overview">Overview</a><a href="index.html#health-analysis">Services We Offer</a><a href="blog/index.html">Blog</a><a href="contact.html" aria-current="page">Contact</a></div></nav>
+<div class="block" id="quote">
   <h2>Request a quote</h2>
   <p class="lead">Tell us what you want quoted. The request goes straight to HEDS from this page, and we reply to agree the scope.</p>
   <form id="quote-form" class="quote-form">
@@ -148,44 +143,6 @@
   </ul>
 </div>
 
-<div class="block" data-slide="What Happens Next">
-  <h2>What happens next</h2>
-  <p class="lead">HEDS replies to your request and sets up a 30-minute discovery call.</p>
-  <p class="lead">On the call we discuss your operation, including service, parts, rental, and branch structure. We identify the top 2 or 3 areas where margin may be leaking. The usual recommendation starts with the Financial and Operational Health Analysis.</p>
-  <p class="lead">When findings are ready, the next step is often a 90-day pilot implementation or a Fractional Executive seat. Training is a supporting offer for later, not the first ask. There is no obligation and no pressure.</p>
-</div>
-
-<div class="block" id="faq" data-slide="Questions to HEDS">
-  <h2>Questions to HEDS, Answered by HEDS</h2>
-  <div class="faq">
-    <div class="faq-item">
-      <h3>What is HEDS?</h3>
-      <p>HEDS is an operating practice for heavy equipment dealers, rental companies, fleet managers, and construction equipment contractors. Heavy Equipment Dealer Solutions LLC serves construction, agricultural, truck, forklift and crane rental dealers, municipal and utility fleets, and private equity and search fund buyers of those businesses, across the United States. A practical place to start is the Financial and Operational Health Analysis. Training remains available as a supporting offer.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is the training onsite?</h3>
-      <p>Yes. Training is delivered onsite by a HEDS Qualified Instructor. HEDS comes to your dealership or rental company, walks the shop, and uses your actual reports. It is not a webinar, and it is not self-paced videos. Training uses your real data, on your floor, with your numbers.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What is the HEDS Management Readiness Score?</h3>
-      <p>It is a 50-question proctored assessment that measures operating discipline for heavy equipment dealer and rental company managers. It lasts 90 minutes and is administered in person or through a monitored remote session. There are no open books and no AI assistants. It is step one of every HEDS training cycle, so HEDS knows where to focus with each student. It is included in the 5-day course and is not sold on its own.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Why is the assessment proctored?</h3>
-      <p>An unproctored online assessment measures how well someone uses search engines and AI tools. A proctored assessment measures what they actually know when the system is down and the customer is on hold. Proctored means the score is real, so the gaps it reveals are real.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Who should get in touch?</h3>
-      <p>The site is written for Service Managers, Service Advisors, Shop Foremen, Service Administrators, Field Service Coordinators, Dispatch, Parts Managers, Rental Managers, Fleet Managers, Branch Managers, and Regional Managers at heavy equipment dealerships and rental companies, and for anyone responsible for the operating numbers on the floor. Construction equipment contractors who own and maintain their own fleets should also get in touch.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How do I reach HEDS today?</h3>
-      <p>Send the quote form on this page, or call (352) 724-5603. HEDS is based in Leesburg, Florida.</p>
-    </div>
-  </div>
-</div>
-
-</div>
 <div class="heds-book-bar" data-heds-book-bar>
   <a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a 30-minute call<span class="sr-only"> (opens in a new tab)</span></a>
 </div>
@@ -194,16 +151,6 @@
 </footer>
 
 <script src="assets/quote-form.js"></script>
-<script>
-(function () {
-  function start() {
-    var root = document.querySelector('[data-slides-root]');
-    if (root && window.hedsSlides) window.hedsSlides.bootStandalone(root);
-  }
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start);
-})();
-</script>
 
 <script src="assets/book-call.js"></script>
 </body>

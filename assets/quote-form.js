@@ -68,8 +68,8 @@
     p2.innerHTML = 'If it is urgent, call <a href="tel:3527245603">(352) 724-5603</a>.';
     box.appendChild(h); box.appendChild(p); box.appendChild(p2);
     form.parentNode.replaceChild(box, form);
-    box.focus();
-    if (box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+    box.focus({ preventScroll: true });
+    if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest' });
   }
 
   function fail(form, btn) {
