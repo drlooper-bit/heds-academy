@@ -1,6 +1,5 @@
 (function () {
   var URL = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-  var LABEL = 'Book a 30-minute call';
 
   function standardLink() {
     var a = document.createElement('a');
@@ -8,7 +7,15 @@
     a.setAttribute('href', URL);
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener');
-    a.appendChild(document.createTextNode(LABEL));
+    // Keep "30-minute" on one line so the label wraps as "Book a / 30-minute call" on a phone.
+    var lab = document.createElement('span');
+    lab.appendChild(document.createTextNode('Book a '));
+    var nb = document.createElement('span');
+    nb.style.whiteSpace = 'nowrap';
+    nb.textContent = '30-minute';
+    lab.appendChild(nb);
+    lab.appendChild(document.createTextNode(' call'));
+    a.appendChild(lab);
     var sr = document.createElement('span');
     sr.className = 'sr-only';
     sr.textContent = ' (opens in a new tab)';
@@ -28,7 +35,10 @@
     bar.setAttribute('data-heds-book-bar', '');
     while (bar.firstChild) bar.removeChild(bar.firstChild);
     bar.appendChild(standardLink());
-    if (bar.parentNode !== document.body) document.body.appendChild(bar);
+    // Beside the header: inside the sticky header group on the home page, otherwise at the top of the page.
+    var grp = document.querySelector('.site-header-group');
+    if (grp) { if (bar.parentNode !== grp) grp.appendChild(bar); }
+    else if (bar.parentNode !== document.body) document.body.appendChild(bar);
   }
 
   function stripOthers() {
