@@ -22,7 +22,12 @@
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.2;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
 }
+.heds-book-bar .cta-btn { display: inline-flex; }
 .heds-book-bar .cta-btn:hover { filter: brightness(1.05); }
 .heds-book-bar .sr-only {
   position: absolute;
@@ -32,16 +37,17 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-body { padding-bottom: 72px; }
-/* Phone: a slim bar, about 50px tall, so it never covers headings or the Back and Next buttons. */
+body { padding-bottom: 96px !important; }
+html { scroll-padding-bottom: 90px; }
+/* Phone: a slim bar, about 58px tall. The page keeps enough bottom room that the bar never covers content. */
 @media (max-width: 767px) {
   .heds-book-bar { padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); }
-  .heds-book-bar .cta-btn { padding: 9px 16px !important; font-size: 0.95rem !important; width: auto !important; min-width: 70%; min-height: 0 !important; }
-  body { padding-bottom: 66px !important; }
+  .heds-book-bar .cta-btn { padding: 9px 16px !important; font-size: 0.95rem !important; width: auto !important; min-width: 70%; min-height: 44px !important; }
+  body { padding-bottom: 92px !important; }
 }
 @media print {
   .heds-book-bar { display: none !important; }
-  body { padding-bottom: 0; }
+  body { padding-bottom: 0 !important; }
 }
 
 /* Small text link for Request a quote. Not a second booking button. */

@@ -29,7 +29,7 @@
 .heds-site-nav .hsn-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: 6px;
   color: var(--fg, #f8fafc);
@@ -44,8 +44,8 @@
 @media (max-width: 639px) {
   .heds-site-nav { padding: 4px 6px; margin-bottom: 12px; }
   .heds-site-nav .hsn-brand { font-size: 0.95rem; }
-  .heds-site-nav .hsn-links { width: 100%; flex-wrap: nowrap; overflow-x: auto; }
-  .heds-site-nav .hsn-links a { flex: 1 0 auto; justify-content: center; padding: 6px 8px; font-size: 0.8rem; min-height: 40px; }
+  .heds-site-nav .hsn-links { width: 100%; flex-wrap: wrap; overflow-x: visible; }
+  .heds-site-nav .hsn-links a { flex: 1 1 40%; justify-content: center; text-align: center; padding: 6px 8px; font-size: 0.85rem; min-height: 44px; }
 }
 
 /* Example label for worked dollar figures. */
@@ -93,4 +93,35 @@
 footer a { color: var(--accent-color, var(--accent, #e5ae25)); }
 @media (max-width: 639px) {
   .header .header-text p { letter-spacing: 1px !important; font-size: 0.62rem !important; }
+}
+
+/* Round logo, the same style as the home page. No white box behind it. */
+img.heds-logo-round {
+  border-radius: 50% !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  object-fit: cover;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+img.header-logo.heds-logo-round { width: 56px !important; height: 56px !important; }
+@media (max-width: 767px) { img.header-logo.heds-logo-round { width: 40px !important; height: 40px !important; } }
+
+/* KPI pills and jump links: 44px tap targets. */
+.top-links a, .jump a { min-height: 44px; display: inline-flex !important; align-items: center; box-sizing: border-box; }
+
+/* Phone: wide tables scroll inside their own box, with a soft edge shadow as the scroll cue. */
+@media (max-width: 767px) {
+  .tbl-wrap, div[style*="overflow"]:has(> table) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      linear-gradient(to right, var(--card-bg, #152847) 30%, rgba(21,40,71,0)) left center / 24px 100% no-repeat local,
+      linear-gradient(to left, var(--card-bg, #152847) 30%, rgba(21,40,71,0)) right center / 24px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.45), rgba(0,0,0,0)) left center / 10px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.45), rgba(0,0,0,0)) right center / 10px 100% no-repeat scroll;
+  }
 }

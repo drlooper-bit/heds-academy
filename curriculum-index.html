@@ -59,7 +59,7 @@ img { max-width: 100%; height: auto; }
 .track-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 28px 0 20px; }
 .track-tab { background: transparent; color: var(--muted); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 8px 18px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: var(--font-main); }
 .track-tab:hover { border-color: var(--accent-color); color: var(--fg); }
-.track-tab.active { background: var(--accent-color); color: var(--bg); border-color: var(--accent-color); }
+.track-tab.active, .track-tab.active:hover { background: var(--accent-color); color: #0e1f38; border-color: var(--accent-color); }
 
 /* Track panel */
 .track-panel { display: none; }
@@ -214,7 +214,7 @@ html, body {
 
 <div class="hero">
   <div class="logo-wrap">
-    <img src="LOGO_HEDS.png" alt="HEDS Logo" class="logo" width="90" height="90">
+    <img src="LOGO_HEDS_small.png" alt="HEDS Logo" class="logo heds-logo-round" width="90" height="90">
   </div>
   <h1>Course Curriculum Index</h1>
   <div class="subtitle">HEDS Operating Discipline Academy: Module outlines by track</div>
@@ -415,7 +415,7 @@ switchTrack = function (id, btn) {
   if (curriculumSlides && curriculumSlides.built) {
     var el = document.getElementById('track-' + id);
     var i = curriculumSlides.indexOfEl(el);
-    if (i >= 0) curriculumSlides.show(i, true);
+    if (i >= 0) curriculumSlides.scrollToSlide(i, !!btn);
   }
 };
 window.addEventListener('load', function () {

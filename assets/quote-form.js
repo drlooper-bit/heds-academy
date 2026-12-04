@@ -1,5 +1,6 @@
 /* HEDS quote form. Sends the request on the page to the HEDS Google Form, then shows a thank-you.
-   No mail program is needed. Used on quote.html and contact.html (form#quote-form). */
+   No mail program is needed. Quote form on quote.html (form.quote-form).
+   Short contact form on contact.html (form.contact-form), sent through the same Google Form. */
 (function () {
   'use strict';
   var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLScPCb8GgApY22VvkqBPgJkSG4VDWZYXaAfI-SuHNkSpPyMV6A/formResponse';
@@ -53,6 +54,48 @@
     var msg = param('msg');
     if (msg && form.elements.message && !form.elements.message.value) form.elements.message.value = msg;
     showHelp(form);
+  }
+
+  function contactThanks(form) {
+    var box = document.createElement('div');
+    box.className = 'quote-thanks';
+    box.setAttribute('role', 'status');
+    box.setAttribute('tabindex', '-1');
+    var h = document.createElement('h3');
+    h.textContent = 'Thank you. Your message was sent to HEDS.';
+    var p = document.createElement('p');
+    p.innerHTML = 'HEDS will reply by email. If it is urgent, call <a href="tel:3527245603">(352) 724-5603</a>.';
+    box.appendChild(h); box.appendChild(p);
+    form.parentNode.replaceChild(box, form);
+    box.focus({ preventScroll: true });
+    if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest' });
+  }
+
+  function onContactSubmit(ev) {
+    ev.preventDefault();
+    var form = ev.currentTarget;
+    var err = $(form, '.q-error'); if (err) err.textContent = '';
+    if (!form.reportValidity()) return;
+    var name = val(form, 'name'), email = val(form, 'email'), msg = val(form, 'message');
+    if (!name || !email || !msg) return;
+    var body = new URLSearchParams();
+    body.append(F.name, name);
+    body.append(F.company, 'Not given');
+    body.append(F.email, email);
+    body.append(F.phone, '');
+    body.append(F.need, NEED_DEFAULT);
+    body.append(F.message, 'Contact message\nSent from: ' + window.location.pathname + '\n\n' + msg);
+    var btn = $(form, '.q-submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending';
+    var done = false;
+    function ok() { if (!done) { done = true; contactThanks(form); } }
+    function bad() {
+      if (done) return; done = true;
+      btn.disabled = false; btn.textContent = 'Send message';
+      if (err) err.textContent = 'The message did not send. Check your connection and try again, or call (352) 724-5603.';
+    }
+    try { fetch(GFORM, { method: 'POST', mode: 'no-cors', body: body }).then(ok, bad); } catch (e) { bad(); }
   }
 
   function thanks(form, label) {
@@ -110,6 +153,7 @@
     var forms = document.querySelectorAll('form.quote-form');
     for (var i = 0; i < forms.length; i++) {
       var form = forms[i];
+      if (form.classList.contains('contact-form')) { form.addEventListener('submit', onContactSubmit); continue; }
       preselect(form);
       form.elements.topic.addEventListener('change', function (e) { showHelp(e.target.form); });
       form.addEventListener('submit', onSubmit);

@@ -1,21 +1,4 @@
-/* HEDS slide navigation. Applies only after slides.js adds .slides-on, so the page stacks normally without JavaScript. */
-.slides-on > .slides-viewport { overflow: hidden; position: relative; transition: height .5s ease; }
-.slides-on .slides-track { display: block; position: relative; }
-.slides-on .slide { position: absolute; left: 0; top: 0; width: 100%; box-sizing: border-box; }
-.slides-on .slide.slide-off { visibility: hidden; height: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: none; }
-.slides-bar.slides-bar-top { margin: 0 0 16px; position: static; }
-.slides-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 8px; padding: 10px 12px;
-  background: var(--card-bg, #152847); border: 1px solid var(--border, var(--border-color, #203b60)); border-radius: 8px; }
-.slides-bar-bottom { position: static; margin-top: 16px; } /* in the page flow, so it never floats over content */
-.slides-bar button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 8px; padding: 10px 18px; min-width: 88px; min-height: 44px;
-  border: 1px solid var(--accent, var(--accent-color, #f2a900)); background: transparent; color: var(--accent, var(--accent-color, #f2a900)); }
-.slides-bar button.slides-next { background: var(--accent, var(--accent-color, #f2a900)); color: var(--bg-dark, #061529); }
-.slides-bar button:disabled { opacity: .35; cursor: default; }
-.slides-bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.slides-status { text-align: center; flex: 1; min-width: 0; font-size: .9rem; color: var(--muted, #94a3b8); line-height: 1.3; }
-.slides-status b { display: block; color: var(--fg, #f8fafc); font-size: 1rem; }
-.slides-dots { display: flex; flex-wrap: wrap; max-width: 100%; gap: 6px; justify-content: center; margin-top: 4px; }
-.slides-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border, var(--border-color, #203b60)); display: block; }
-.slides-dots i.on { background: var(--accent, var(--accent-color, #f2a900)); }
-@media (max-width: 639px) { .slides-bar button { padding: 10px 12px; min-width: 72px; } }
-@media (prefers-reduced-motion: reduce) { .slides-on > .slides-viewport, .slides-on .slides-track, .slides-on .slide { transition: none !important; } }
+/* HEDS page sections: one vertical scroll of short sections. No Back and Next bars. */
+.flow-on .flow-sec { display: block; }
+.flow-on .flow-sec + .flow-sec { margin-top: 8px; }
+[id] { scroll-margin-top: 90px; }

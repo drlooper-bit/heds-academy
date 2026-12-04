@@ -43,7 +43,8 @@
   .top-links a:hover { background:var(--accent-color); color:#0e1f38; }
   .block { background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius); padding:20px; margin-bottom:20px; }
   .lead { color:#cbd5e1; font-size:0.95rem; margin-bottom:10px; }
-  .contact-list { list-style:none; }
+  .contact-list { list-style:none; margin-bottom:8px; }
+  .block h3 { color:var(--accent-color); margin:18px 0 6px; font-size:1.1rem; }
   .contact-list li { margin:8px 0; }
   .contact-list a { color:var(--accent-color); }
   .cta { display:inline-block; margin-top:8px; background:var(--accent-color); color:#0e1f38; font-weight:800; padding:10px 18px; border-radius:var(--radius); text-decoration:none; }
@@ -82,65 +83,40 @@
 </head>
 <body>
 <header>
-  <a href="index.html" class="header-logo-link" title="Back to HEDS home page" aria-label="HEDS home page"><img src="LOGO_HEDS.png" alt="HEDS Logo" class="header-logo"></a>
+  <a href="index.html" class="header-logo-link" title="Back to HEDS home page" aria-label="HEDS home page"><img src="LOGO_HEDS_small.png" alt="HEDS Logo" class="header-logo heds-logo-round" width="56" height="56"></a>
   <div>
     <h1>HEDS</h1>
     <div class="brand">Heavy Equipment Dealer Solutions LLC</div>
   </div>
 </header>
 <nav class="heds-site-nav" aria-label="Site"><div class="hsn-links"><a href="index.html#overview">Overview</a><a href="index.html#health-analysis">Services We Offer</a><a href="blog/index.html">Blog</a><a href="contact.html" aria-current="page">Contact</a></div></nav>
-<div class="block" id="quote">
-  <h2>Request a quote</h2>
-  <p class="lead">Tell us what you want quoted. The request goes straight to HEDS from this page, and we reply to agree the scope.</p>
-  <form id="quote-form" class="quote-form">
-    <div class="field">
-      <label for="q-topic">What do you want quoted? <span class="req">(required)</span></label>
-      <select id="q-topic" name="topic" required>
-        <option value="">Choose a topic</option>
-        <option value="oha" data-label="Financial and Operational Health Analysis" data-help="A remote review of one branch from your own reports. There is no onsite visit.">Financial and Operational Health Analysis (remote, one branch)</option>
-        <option value="pilot" data-label="90-Day Pilot Implementation" data-help="HEDS leads a 90-day turnaround after the findings are presented.">90-Day Pilot Implementation</option>
-        <option value="onsite-audit" data-label="Onsite Audit" data-help="An onsite audit at your location. We agree the locations and departments with you.">Onsite Audit (size agreed with you)</option>
-        <option value="single-location-audit" data-label="Single Location Audit" data-help="One location, one or two departments, about 8 hours onsite.">Single Location Audit (one location, one or two departments)</option>
-        <option value="full-branch-audit" data-label="Full Branch Audit" data-help="Service, parts and rental at one branch, about 16 hours onsite.">Full Branch Audit (service, parts and rental at one branch)</option>
-        <option value="multi-branch-audit" data-label="Multi Branch Audit" data-help="Three or more locations, 1 to 2 days per site, checked against one standard.">Multi Branch Audit (three or more locations)</option>
-        <option value="acquisition-due-diligence" data-label="Acquisition Due Diligence" data-help="Buy-side operational diligence over 3 or 5 days, with an EBITDA quality review.">Acquisition Due Diligence (3 or 5 day buy-side review)</option>
-        <option value="fractional-executive" data-label="Fractional Executive" data-help="One named leadership seat held for an agreed term.">Fractional Executive seat</option>
-        <option value="fleet" data-label="Fleet Owner Services" data-help="A read of your owned fleet on the industry fleet KPIs.">Fleet Owner Services</option>
-        <option value="training" data-label="Training" data-help="A five-day onsite course for one manager, built on your real data.">Training (five-day onsite course)</option>
-        <option value="follow-up-coaching" data-label="Follow-Up Coaching" data-help="Virtual sessions on one stalled metric after a course or a pilot.">Follow-Up Coaching (virtual sessions)</option>
-        <option value="other" data-label="Other" data-help="Tell us what you need in the message.">Other</option>
-      </select>
-      <p class="topic-help" aria-live="polite"></p>
-    </div>
-    <div class="field">
-      <label for="q-name">Name <span class="req">(required)</span></label>
-      <input id="q-name" name="name" type="text" autocomplete="name" required>
-    </div>
-    <div class="field">
-      <label for="q-company">Company</label>
-      <input id="q-company" name="company" type="text" autocomplete="organization">
-    </div>
-    <div class="field">
-      <label for="q-email">Email <span class="req">(required)</span></label>
-      <input id="q-email" name="email" type="email" autocomplete="email" required>
-    </div>
-    <div class="field">
-      <label for="q-phone">Phone</label>
-      <input id="q-phone" name="phone" type="tel" autocomplete="tel">
-    </div>
-    <div class="field">
-      <label for="q-message">Message</label>
-      <textarea id="q-message" name="message" rows="4" placeholder="Locations, departments, timing, or anything else that helps us scope the work."></textarea>
-    </div>
-    <button class="q-submit" type="submit">Send quote request</button>
-    <p class="q-error" role="alert"></p>
-  </form>
-  <noscript><p>This form needs JavaScript. Call (352) 724-5603 to request a quote.</p></noscript>
+<div class="block" id="contact">
+  <h2>Contact HEDS</h2>
   <ul class="contact-list">
     <li>Phone: <a href="tel:3527245603">(352) 724-5603</a></li>
-    <li>Email: daniel@hedsconsulting.net</li>
+    <li>Email: <a href="mailto:daniel@hedsconsulting.net">daniel@hedsconsulting.net</a></li>
     <li>Location: Leesburg, Florida</li>
   </ul>
+  <h3>Send a message</h3>
+  <p class="lead">Ask a question or leave a note. The message goes straight to HEDS from this page.</p>
+  <form id="contact-form" class="quote-form contact-form">
+    <div class="field">
+      <label for="c-name">Name <span class="req">(required)</span></label>
+      <input id="c-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="c-email">Email <span class="req">(required)</span></label>
+      <input id="c-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="c-message">Message <span class="req">(required)</span></label>
+      <textarea id="c-message" name="message" rows="5" required></textarea>
+    </div>
+    <button class="q-submit" type="submit">Send message</button>
+    <p class="q-error" role="alert"></p>
+  </form>
+  <noscript><p>This form needs JavaScript. Call (352) 724-5603 or email daniel@hedsconsulting.net.</p></noscript>
+  <p class="quote-reach">Want a quote? Use the <a href="quote.html">quote request form</a>.</p>
 </div>
 
 <div class="heds-book-bar" data-heds-book-bar>
