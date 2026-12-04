@@ -49,8 +49,8 @@ body > .heds-site-nav:first-child { margin-top: 62px; }
 @media (max-width: 767px) {
   .heds-book-bar { top: 6px; right: 8px; }
   .site-header-group > .heds-book-bar { top: 5px; right: 8px; }
-  .heds-book-bar .cta-btn { padding: 4px 10px; font-size: 0.78rem; white-space: normal; text-align: center; width: 96px; }
-  header.header, .site-header-group .header, body > header { padding-right: 112px !important; }
+  .heds-book-bar .cta-btn { padding: 4px 8px; font-size: 0.78rem; white-space: normal; text-align: center; width: 112px; }
+  header.header, .site-header-group .header, body > header { padding-right: 128px !important; }
 }
 @media print {
   .heds-book-bar { display: none !important; }

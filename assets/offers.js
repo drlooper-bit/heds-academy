@@ -276,7 +276,7 @@
       return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span></div>';
     }).join('');
 
-    var hideCta = true; // one shared Book a 30-minute call button at the bottom of the page
+    var hideCta = true; // one shared Book a Discovery Call button at the top right of the page
     var cta = (o.cta && !hideCta) ? '<p class="ho-cta"><a class="cta-btn" href="' + o.cta.href + '" target="_blank" rel="noopener">' +
       esc(o.cta.label) + '<span class="sr-only"> (opens in a new tab)</span></a></p>' : '';
 

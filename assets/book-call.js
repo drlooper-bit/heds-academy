@@ -7,14 +7,13 @@
     a.setAttribute('href', URL);
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener');
-    // Keep "30-minute" on one line so the label wraps as "Book a / 30-minute call" on a phone.
+    // Keep "Discovery Call" on one line so the label wraps as "Book a / Discovery Call" on a phone.
     var lab = document.createElement('span');
     lab.appendChild(document.createTextNode('Book a '));
     var nb = document.createElement('span');
     nb.style.whiteSpace = 'nowrap';
-    nb.textContent = '30-minute';
+    nb.textContent = 'Discovery Call';
     lab.appendChild(nb);
-    lab.appendChild(document.createTextNode(' call'));
     a.appendChild(lab);
     var sr = document.createElement('span');
     sr.className = 'sr-only';
