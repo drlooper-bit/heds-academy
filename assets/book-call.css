@@ -1,0 +1,40 @@
+/* Shared HEDS booking bar. One button, fixed at the bottom of every real page. */
+.heds-book-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  text-align: center;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg, var(--bg-dark, #0e1f38));
+  border-top: 1px solid var(--border, var(--border-color, #203b60));
+  box-sizing: border-box;
+}
+.heds-book-bar .cta-btn {
+  display: inline-block;
+  background: var(--accent, var(--accent-color, #e5ae25));
+  color: #061529;
+  font-weight: 800;
+  padding: 10px 20px;
+  border-radius: var(--radius, 8px);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.heds-book-bar .cta-btn:hover { filter: brightness(1.05); }
+.heds-book-bar .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+body { padding-bottom: 72px; }
+.slides-on .slides-bar-bottom { bottom: 72px; }
+@media print {
+  .heds-book-bar { display: none !important; }
+  body { padding-bottom: 0; }
+}

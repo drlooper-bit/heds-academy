@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="assets/kpi-library.css">
 <link rel="stylesheet" href="assets/offers.css">
 <link rel="stylesheet" href="assets/slides.css">
+<link rel="stylesheet" href="assets/book-call.css">
 <script src="assets/slides.js"></script>
 </head>
 <body>
@@ -94,7 +95,7 @@
     <p class="note">Move the sliders to see how each result and grade changes against the HEDS targets. The sample numbers are made up. Nothing you enter leaves your device.</p>
     <div data-calc="service"></div>
     <noscript><p class="note">The calculator needs JavaScript. The KPI table above and the dashboard work without it.</p></noscript>
-    <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p><p class="ho-cta"><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a 30-minute call</a></p></noscript></div>
+    <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
   </div>
 </div>
 
@@ -137,7 +138,7 @@
     <p class="note">Move the sliders to see how each result and grade changes against the HEDS targets. The sample numbers are made up. Nothing you enter leaves your device.</p>
     <div data-calc="parts"></div>
     <noscript><p class="note">The calculator needs JavaScript. The KPI table above and the dashboard work without it.</p></noscript>
-    <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p><p class="ho-cta"><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a 30-minute call</a></p></noscript></div>
+    <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
   </div>
 </div>
 
@@ -163,7 +164,7 @@
     <p class="note">Move the sliders to see how each result and grade changes against the HEDS targets. The sample numbers are made up. Nothing you enter leaves your device.</p>
     <div data-calc="absorption"></div>
     <noscript><p class="note">The calculator needs JavaScript. The KPI table above and the dashboard work without it.</p></noscript>
-    <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p><p class="ho-cta"><a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a 30-minute call</a></p></noscript></div>
+    <div data-offer="analysis-cta"><noscript><p>The Operational Health Analysis is a remote review of one branch, with no onsite visit. The fee is $1,200. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, the $1,200 is credited in full. Call (352) 724-5603 to book it.</p></noscript></div>
   </div>
 </div>
 </div>
@@ -183,60 +184,9 @@
 </script>
 
 
-<script>
-(function () {
-  function enhanceOhaBookButton() {
-    var mounts = document.querySelectorAll('[data-offer="analysis-cta"]');
-    var url = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-    var sentence = 'Call (352) 724-5603 to book it.';
-    for (var i = 0; i < mounts.length; i++) {
-      var mount = mounts[i];
-      if (mount.getAttribute('data-oha-booked') === '1') continue;
-      var offer = mount.querySelector('.heds-offer') || mount;
-      var phone = null;
-      var paras = offer.querySelectorAll('p');
-      for (var j = 0; j < paras.length; j++) {
-        if (paras[j].textContent.indexOf(sentence) !== -1) {
-          phone = paras[j];
-          break;
-        }
-      }
-      if (!phone) {
-        phone = document.createElement('p');
-        phone.className = 'ho-note';
-        phone.textContent = sentence;
-      }
-      var cta = offer.querySelector('.ho-cta');
-      if (!cta) {
-        cta = document.createElement('p');
-        cta.className = 'ho-cta';
-      }
-      var link = cta.querySelector('a.cta-btn');
-      if (!link) {
-        link = document.createElement('a');
-        link.className = 'cta-btn';
-        cta.appendChild(link);
-      }
-      link.className = 'cta-btn';
-      link.setAttribute('href', url);
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener');
-      link.textContent = 'Book a 30-minute call';
-      var sr = document.createElement('span');
-      sr.className = 'sr-only';
-      sr.textContent = ' (opens in a new tab)';
-      link.appendChild(sr);
-      offer.appendChild(phone);
-      offer.appendChild(cta);
-      mount.setAttribute('data-oha-booked', '1');
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', enhanceOhaBookButton);
-  } else {
-    enhanceOhaBookButton();
-  }
-})();
-</script>
+<div class="heds-book-bar" data-heds-book-bar>
+  <a class="cta-btn" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a 30-minute call<span class="sr-only"> (opens in a new tab)</span></a>
+</div>
+<script src="assets/book-call.js"></script>
 </body>
 </html>

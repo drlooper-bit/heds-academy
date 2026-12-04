@@ -210,8 +210,7 @@
         (o.see.next ? '<a href="' + o.see.next.h + '">' + esc(o.see.next.t) + '</a>.' : '') + '</p>';
     }
 
-    var cta = (o.cta && !noCta) ? '<p class="ho-cta"><a class="cta-btn" href="' + o.cta.href + '" target="_blank" rel="noopener">' +
-      esc(o.cta.label) + '<span class="sr-only"> (opens in a new tab)</span></a></p>' : '';
+    var cta = ''; // booking CTA is the shared bottom bar in book-call.js
 
     var html =
       '<section class="heds-offer" data-offer-id="' + id + '" aria-label="' + esc(o.title) + ': how it works">' +
@@ -246,7 +245,7 @@
       return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span><span class="ho-amount">' + esc(r.amount) + '</span></div>';
     }).join('');
 
-    var hideCta = noCta || nearbyBooking(mount);
+    var hideCta = true; // one shared Book a 30-minute call button at the bottom of the page
     var cta = (o.cta && !hideCta) ? '<p class="ho-cta"><a class="cta-btn" href="' + o.cta.href + '" target="_blank" rel="noopener">' +
       esc(o.cta.label) + '<span class="sr-only"> (opens in a new tab)</span></a></p>' : '';
 
