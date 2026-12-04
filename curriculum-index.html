@@ -65,6 +65,9 @@ img { max-width: 100%; height: auto; }
 .track-panel { display: none; }
 .track-panel.active { display: block; }
 .slides-on .track-panel { display: block; }
+/* Without JavaScript, a link such as #track-pm still shows that track. */
+.track-panel:target { display: block; }
+[data-slides-root]:not(.slides-on):has(.track-panel:target) .track-panel.active:not(:target) { display: none; }
 
 /* Track header card */
 .track-header-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
@@ -433,8 +436,12 @@ window.addEventListener('load', function () {
       }
     });
   }
-  var hash = window.location.hash.replace('#', '');
+  var hash = window.location.hash.replace('#', '').replace(/^track-/, '');
   if (hash && document.getElementById('track-' + hash)) { switchTrack(hash); }
+});
+window.addEventListener('hashchange', function () {
+  var h = window.location.hash.replace('#', '').replace(/^track-/, '');
+  if (h && document.getElementById('track-' + h)) { switchTrack(h); }
 });
 </script>
 <script src="assets/book-call.js"></script>
