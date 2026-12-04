@@ -386,6 +386,11 @@ a.tab-btn:hover { color: var(--fg); }
   margin-bottom: 16px;
 }
 
+/* Six-card What We Audit grid: 3x2 at desktop, 2-col on tablet, 1-col on phones. */
+@media (min-width: 1025px) {
+  .service-grid.audit-depts { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* ===== TABLES ===== */
 .table {
   width: 100%;
@@ -1190,7 +1195,11 @@ input, select, textarea {
 
   <div data-slide="What We Audit" class="card">
     <h2>What We Audit</h2>
-    <div class="service-grid">
+    <div class="service-grid audit-depts">
+      <div class="service-card" style="text-align:left;" data-shared="audit-financial">
+        <h3 style="color:var(--accent);">Financial Health</h3>
+        <p style="font-size:0.9rem;">HEDS reviews department gross profit and margins, fixed and variable expenses, return on investment, and EBITDA quality.</p>
+      </div>
       <div class="service-card" style="text-align:left;" data-shared="audit-service">
         <h3 style="color:var(--accent);">Service Department</h3>
         <p style="font-size:0.9rem;">HEDS reviews Last Labor to Invoice (work orders still open more than 48 hours after the last labor), labor recovery and unbilled hours, effective labor rate against posted rate, quote follow-up and close rate, warranty recovery rate, first-time fix rate, and absorption contribution.</p>
@@ -1199,9 +1208,17 @@ input, select, textarea {
         <h3 style="color:var(--accent);">Parts Department</h3>
         <p style="font-size:0.9rem;">HEDS reviews fill rate and backorder exposure, dead stock and aging inventory, the stock order to emergency order ratio, gross profit margin on parts, bin accuracy and receiving discipline, physical inventory procedures, and master data cleanliness in ERP.</p>
       </div>
+      <div class="service-card" style="text-align:left;" data-shared="audit-rental-dept">
+        <h3 style="color:var(--accent);">Rental Department</h3>
+        <p style="font-size:0.9rem;">HEDS reviews rate realization, the equipment to orders ratio, quote to conversion, customer churn, and freight recovery.</p>
+      </div>
       <div class="service-card" style="text-align:left;" data-shared="audit-rental-fleet">
         <h3 style="color:var(--accent);">Rental Fleet</h3>
         <p style="font-size:0.9rem;">HEDS reviews time utilization rate, dollar utilization rate, off-rent turnaround time, downtime percentage, maintenance cost as % of OEC, PM status by unit, and rent-ready status accuracy.</p>
+      </div>
+      <div class="service-card" style="text-align:left;" data-shared="audit-branch">
+        <h3 style="color:var(--accent);">Branch Operations</h3>
+        <p style="font-size:0.9rem;">HEDS reviews location absorption, service absorption, and parts absorption.</p>
       </div>
     </div>
   </div>
@@ -1305,7 +1322,7 @@ input, select, textarea {
 
   <div data-slide="What We Audit" class="card">
     <h2>What We Audit</h2>
-    <div class="service-grid" data-clone="audit-service audit-parts"></div>
+    <div class="service-grid audit-depts" data-clone="audit-financial audit-service audit-parts audit-branch"></div>
   </div>
 
   <div data-slide="Book a Discovery Call" data-clone="book-call" style="display:contents"></div>
@@ -1335,7 +1352,7 @@ input, select, textarea {
 
   <div data-slide="What We Audit" class="card">
     <h2>What We Audit</h2>
-    <div class="service-grid" data-clone="audit-service audit-parts audit-rental-fleet"></div>
+    <div class="service-grid audit-depts" data-clone="audit-financial audit-service audit-parts audit-rental-dept audit-rental-fleet audit-branch"></div>
   </div>
 
   <div data-slide="Book a Discovery Call" data-clone="book-call" style="display:contents"></div>
