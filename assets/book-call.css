@@ -34,6 +34,13 @@
 }
 body { padding-bottom: 72px; }
 .slides-on .slides-bar-bottom { bottom: 72px; }
+/* Phone: a slim bar, about 50px tall, so it never covers headings or the Back and Next buttons. */
+@media (max-width: 767px) {
+  .heds-book-bar { padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .heds-book-bar .cta-btn { padding: 9px 16px !important; font-size: 0.95rem !important; width: auto !important; min-width: 70%; min-height: 0 !important; }
+  body { padding-bottom: 66px !important; }
+  .slides-on .slides-bar-bottom { bottom: 58px; }
+}
 @media print {
   .heds-book-bar { display: none !important; }
   body { padding-bottom: 0; }

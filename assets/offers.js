@@ -8,17 +8,18 @@
 
   var BOOK = 'https://calendar.app.google/8R2rX7THVQffsytT8';
   var FINE = 'Your quote covers the agreed scope, plus any travel, lodging or meals.';
+  var FINE_REMOTE = 'Your quote covers the agreed scope.';
   var QUOTE_TOPICS = {
     analysis: 'oha',
     'analysis-rental': 'oha',
     'analysis-cta': 'oha',
     ohc: 'oha',
     review: 'oha',
-    audit: '',
+    audit: 'onsite-audit',
     training: 'training',
     followup: 'follow-up-coaching',
-    fleet: 'other',
-    pilot: 'other',
+    fleet: 'fleet',
+    pilot: 'pilot',
     seats: 'fractional-executive'
   };
 
@@ -226,7 +227,8 @@
 
     var list = o.priceList ? '<ul class="ho-list">' + o.priceList.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '';
 
-    var fine = (o.extra || o.travel) ? [FINE] : [];
+    // Remote work (travel: false) never mentions travel, lodging or meals.
+    var fine = o.travel ? [FINE] : (o.extra ? [FINE_REMOTE] : []);
 
     var see = '';
     if (o.see) {
@@ -391,6 +393,12 @@
       var b = build(id, o, m.hasAttribute('data-offer-nocta'), m);
       m.innerHTML = b.html;
       m.setAttribute('data-offer-done', '1');
+    }
+    // One quote row per page for the short analysis boxes: keep it only on the last one.
+    var compact = document.querySelectorAll('.heds-offer-cta');
+    for (var k = 0; k < compact.length - 1; k++) {
+      var r = compact[k].querySelector('.quote-or-call');
+      if (r) r.parentNode.removeChild(r);
     }
     updateOhaHooks();
   }

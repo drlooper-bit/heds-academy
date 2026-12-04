@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Request a Quote | Heavy Equipment Dealer Solutions</title>
-<meta name="description" content="Request a quote for HEDS work. Choose a topic, add your details, and send the request to HEDS by email.">
+<meta name="description" content="Request a quote for HEDS work. Choose a topic, add your details, and send the request to HEDS from this page.">
 <link rel="canonical" href="https://hedsconsulting.net/quote.html">
 <link rel="icon" type="image/png" href="LOGO_HEDS_small.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <meta property="og:title" content="Request a Quote | Heavy Equipment Dealer Solutions">
-<meta property="og:description" content="Request a quote for HEDS work. Choose a topic, add your details, and send the request to HEDS by email.">
+<meta property="og:description" content="Request a quote for HEDS work. Choose a topic, add your details, and send the request to HEDS from this page.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heavy Equipment Dealer Solutions LLC">
 <meta property="og:url" content="https://hedsconsulting.net/quote.html">
 <meta property="og:image" content="https://hedsconsulting.net/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Request a Quote | Heavy Equipment Dealer Solutions">
-<meta name="twitter:description" content="Request a quote for HEDS work. Choose a topic, add your details, and send the request to HEDS by email.">
+<meta name="twitter:description" content="Request a quote for HEDS work. Choose a topic, add your details, and send the request to HEDS from this page.">
 <meta name="twitter:image" content="https://hedsconsulting.net/og-image.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6BHY2N14ZY"></script>
 <script>
@@ -69,6 +69,7 @@
   }
 </style>
 <link rel="stylesheet" href="assets/book-call.css">
+<link rel="stylesheet" href="assets/site-nav.css">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -81,21 +82,39 @@
 <header>
   <a href="index.html" class="header-logo-link" title="Back to HEDS home page" aria-label="HEDS home page"><img src="LOGO_HEDS.png" alt="HEDS Logo" class="header-logo"></a>
   <div>
-    <h1>Heavy Equipment Dealer Solutions LLC</h1>
-    <div class="brand">An operating practice for equipment dealers and rental companies</div>
+    <h1>HEDS</h1>
+    <div class="brand">Heavy Equipment Dealer Solutions LLC</div>
     <h2 style="color:var(--fg); text-transform:none; letter-spacing:0; font-weight:700;">Request a quote</h2>
     <p class="subtitle">Tell us about the work, and we will send a quote.</p>
   </div>
 </header>
-<div class="top-links"><a href="index.html">Back to Home</a><a href="index.html#training">Training Tracks</a><a href="dealer-kpi-library.html">Dealer KPI Library</a><a href="rental-kpi-library.html">Rental KPI Library</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div>
+<nav class="heds-site-nav" aria-label="Site"><a class="hsn-brand" href="index.html" aria-label="HEDS home page"><img src="LOGO_HEDS_small.png" alt="" width="28" height="28">HEDS</a><div class="hsn-links"><a href="index.html#overview">Overview</a><a href="index.html#health-analysis">Services We Offer</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div></nav>
 
 <div class="block">
   <h2>Request a quote</h2>
-  <p class="lead">Use this form to request a quote for HEDS work. Your email program opens with the details filled in.</p>
-  <p class="lead">Choose a topic, add a short message if you want, and send.</p>
-  <form id="quote-form" novalidate>
+  <p class="lead">Choose what you want quoted, add your details, and send. The request goes straight to HEDS from this page. There is no password and no payment step.</p>
+  <form id="quote-form" class="quote-form">
     <div class="field">
-      <label for="q-name">Name</label>
+      <label for="q-topic">What do you want quoted? <span class="req">(required)</span></label>
+      <select id="q-topic" name="topic" required>
+        <option value="">Choose a topic</option>
+        <option value="oha" data-label="Financial and Operational Health Analysis" data-help="A remote review of one branch from your own reports. There is no onsite visit.">Financial and Operational Health Analysis (remote, one branch)</option>
+        <option value="pilot" data-label="90-Day Pilot Implementation" data-help="HEDS leads a 90-day turnaround after the findings are presented.">90-Day Pilot Implementation</option>
+        <option value="onsite-audit" data-label="Onsite Audit" data-help="An onsite audit at your location. We agree the locations and departments with you.">Onsite Audit (size agreed with you)</option>
+        <option value="single-location-audit" data-label="Single Location Audit" data-help="One location, one or two departments, about 8 hours onsite.">Single Location Audit (one location, one or two departments)</option>
+        <option value="full-branch-audit" data-label="Full Branch Audit" data-help="Service, parts and rental at one branch, about 16 hours onsite.">Full Branch Audit (service, parts and rental at one branch)</option>
+        <option value="multi-branch-audit" data-label="Multi Branch Audit" data-help="Three or more locations, 1 to 2 days per site, checked against one standard.">Multi Branch Audit (three or more locations)</option>
+        <option value="acquisition-due-diligence" data-label="Acquisition Due Diligence" data-help="Buy-side operational diligence over 3 or 5 days, with an EBITDA quality review.">Acquisition Due Diligence (3 or 5 day buy-side review)</option>
+        <option value="fractional-executive" data-label="Fractional Executive" data-help="One named leadership seat held for an agreed term.">Fractional Executive seat</option>
+        <option value="fleet" data-label="Fleet Owner Services" data-help="A read of your owned fleet on the industry fleet KPIs.">Fleet Owner Services</option>
+        <option value="training" data-label="Training" data-help="A five-day onsite course for one manager, built on your real data.">Training (five-day onsite course)</option>
+        <option value="follow-up-coaching" data-label="Follow-Up Coaching" data-help="Virtual sessions on one stalled metric after a course or a pilot.">Follow-Up Coaching (virtual sessions)</option>
+        <option value="other" data-label="Other" data-help="Tell us what you need in the message.">Other</option>
+      </select>
+      <p class="topic-help" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="q-name">Name <span class="req">(required)</span></label>
       <input id="q-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
@@ -103,7 +122,7 @@
       <input id="q-company" name="company" type="text" autocomplete="organization">
     </div>
     <div class="field">
-      <label for="q-email">Email</label>
+      <label for="q-email">Email <span class="req">(required)</span></label>
       <input id="q-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
@@ -111,30 +130,14 @@
       <input id="q-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
-      <label for="q-topic">Topic</label>
-      <select id="q-topic" name="topic" required>
-        <option value="">Choose a topic</option>
-        <option value="oha">Financial and Operational Health Analysis</option>
-        <option value="single-location-audit">Single Location Audit</option>
-        <option value="full-branch-audit">Full Branch Audit</option>
-        <option value="multi-branch-audit">Multi Branch Audit</option>
-        <option value="acquisition-due-diligence">Acquisition Due Diligence</option>
-        <option value="training">Training</option>
-        <option value="follow-up-coaching">Follow-Up Coaching</option>
-        <option value="fractional-executive">Fractional Executive</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
-    <div class="field">
       <label for="q-message">Message</label>
-      <textarea id="q-message" name="message" rows="5"></textarea>
+      <textarea id="q-message" name="message" rows="4" placeholder="Locations, departments, timing, or anything else that helps us scope the work."></textarea>
     </div>
-    <button class="cta" type="submit">Send quote request</button>
-    <p class="hint">The form opens an email to daniel@hedsconsulting.net. There is no password and no payment step.</p>
+    <button class="q-submit" type="submit">Send quote request</button>
+    <p class="q-error" role="alert"></p>
   </form>
-  <noscript>
-    <p class="lead">JavaScript is off, so email daniel@hedsconsulting.net and name the topic in the subject line.</p>
-  </noscript>
+  <noscript><p>This form needs JavaScript. Call (352) 724-5603 to request a quote.</p></noscript>
+  <p class="quote-reach">Prefer to talk? Call <a href="tel:3527245603">(352) 724-5603</a>.</p>
 </div>
 
 <div class="heds-book-bar" data-heds-book-bar>
@@ -143,100 +146,7 @@
 <footer>
   <p>Heavy Equipment Dealer Solutions LLC, Leesburg, Florida. <a href="mailto:daniel@hedsconsulting.net">daniel@hedsconsulting.net</a> | <a href="tel:3527245603">(352) 724-5603</a></p>
 </footer>
-<script>
-(function () {
-  var TO = 'daniel@hedsconsulting.net';
-  var ALIAS = {
-    oha: 'oha',
-    analysis: 'oha',
-    'analysis-rental': 'oha',
-    'analysis-cta': 'oha',
-    ohc: 'oha',
-    review: 'oha',
-    'operational-health-analysis': 'oha',
-    'health-analysis': 'oha',
-    'single-location-audit': 'single-location-audit',
-    'full-branch-audit': 'full-branch-audit',
-    'multi-branch-audit': 'multi-branch-audit',
-    audit: '',
-    'acquisition-due-diligence': 'acquisition-due-diligence',
-    diligence: 'acquisition-due-diligence',
-    training: 'training',
-    'follow-up-coaching': 'follow-up-coaching',
-    followup: 'follow-up-coaching',
-    'fractional-executive': 'fractional-executive',
-    seats: 'fractional-executive',
-    fractional: 'fractional-executive',
-    other: 'other',
-    fleet: 'other',
-    pilot: 'other'
-  };
-  var LABELS = {
-    oha: 'Financial and Operational Health Analysis',
-    'single-location-audit': 'Single Location Audit',
-    'full-branch-audit': 'Full Branch Audit',
-    'multi-branch-audit': 'Multi Branch Audit',
-    'acquisition-due-diligence': 'Acquisition Due Diligence',
-    training: 'Training',
-    'follow-up-coaching': 'Follow-Up Coaching',
-    'fractional-executive': 'Fractional Executive',
-    other: 'Other'
-  };
-
-  function param(name) {
-    var q = new URLSearchParams(window.location.search);
-    return (q.get(name) || '').trim();
-  }
-
-  function preselect() {
-    var raw = param('topic').toLowerCase().replace(/\s+/g, '-');
-    var id = Object.prototype.hasOwnProperty.call(ALIAS, raw) ? ALIAS[raw] : raw;
-    var sel = document.getElementById('q-topic');
-    if (!sel || !id) return;
-    for (var i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value === id) { sel.value = id; return; }
-    }
-  }
-
-  function val(id) {
-    var el = document.getElementById(id);
-    return el ? String(el.value || '').trim() : '';
-  }
-
-  function onSubmit(ev) {
-    ev.preventDefault();
-    var name = val('q-name');
-    var company = val('q-company');
-    var email = val('q-email');
-    var phone = val('q-phone');
-    var topic = val('q-topic');
-    var message = val('q-message');
-    var form = document.getElementById('quote-form');
-    if (form && !form.reportValidity()) return;
-    if (!name || !email || !topic) return;
-    var label = LABELS[topic] || topic;
-    var subject = 'Quote request: ' + label;
-    var lines = [
-      'Name: ' + name,
-      'Company: ' + (company || 'Not given'),
-      'Email: ' + email,
-      'Phone: ' + (phone || 'Not given'),
-      'Topic: ' + label,
-      '',
-      'Message:',
-      message || 'None'
-    ];
-    var href = 'mailto:' + TO +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(lines.join('\n'));
-    window.location.href = href;
-  }
-
-  preselect();
-  var form = document.getElementById('quote-form');
-  if (form) form.addEventListener('submit', onSubmit);
-})();
-</script>
+<script src="assets/quote-form.js"></script>
 <script src="assets/book-call.js"></script>
 </body>
 </html>
