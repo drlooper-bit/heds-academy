@@ -7,8 +7,8 @@
   'use strict';
 
   var BOOK = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-  var EXTRA = 'Additional work you ask for beyond the quoted scope is priced based on the work we agree to perform.';
-  var TRAVEL = 'Travel time, mileage, lodging and meals are invoiced at actual cost and are not built into the price.';
+  var EXTRA = 'Request a quote if you need work beyond the agreed scope.';
+  var TRAVEL = 'Request a quote if the work includes travel, lodging or meals.';
 
   // price rows: { label, amount }. Edit amounts here and every page updates.
   var OFFERS = {
@@ -23,8 +23,8 @@
       ],
       deliver: 'Your branch performance against HEDS benchmarks, a projection of what closing each gap is worth in dollars calculated from your own numbers, and a written report with recommendations for the branch.',
       see: { links: [{ t: 'Dealer KPI Library', h: 'dealer-kpi-library.html' }], then: 'then, when findings are presented, talk about the ', next: { t: '90-day pilot implementation', h: 'index.html#pilot' } },
-      price: [ { label: 'Operational Health Analysis, one branch, remote', amount: '$1,200' } ],
-      note: 'If you want an onsite review, the Single Location Audit is the onsite option. If you book the Single Location Audit at $1,600 for 8 hours within 30 days, your $1,200 is credited toward it. You pay $400 more. The credit applies once.',
+      price: [ { label: 'Operational Health Analysis, one branch, remote', amount: 'Request a quote' } ],
+      note: 'If you want an onsite review, the Single Location Audit is the onsite option. Request a quote to start.',
       extra: true, travel: false,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -41,12 +41,12 @@
       deliver: 'A findings report with dollar quantified leaks, a department by department scorecard against industry benchmarks, and a prioritized fix list ranked by dollar impact and ease of implementation.',
       see: { links: [{ t: 'Due Diligence Scorecard', h: 'due-diligence-scorecard.html' }], then: 'then book the ', next: { t: 'Operational Health Analysis', h: 'index.html#health-analysis' } },
       price: [
-        { label: 'Single Location Audit, 8 hours', amount: '$1,600' },
-        { label: 'Full Branch Audit, 16 hours', amount: '$3,200' },
-        { label: 'Multi Branch Audit, 1 day per site', amount: '$2,800 per site' },
-        { label: 'Multi Branch Audit, 2 days per site', amount: '$4,800 per site' },
-        { label: 'Acquisition Due Diligence, 3 days', amount: '$8,000' },
-        { label: 'Acquisition Due Diligence, 5 days', amount: '$12,000' }
+        { label: 'Single Location Audit, 8 hours', amount: 'Request a quote' },
+        { label: 'Full Branch Audit, 16 hours', amount: 'Request a quote' },
+        { label: 'Multi Branch Audit, 1 day per site', amount: 'Request a quote' },
+        { label: 'Multi Branch Audit, 2 days per site', amount: 'Request a quote' },
+        { label: 'Acquisition Due Diligence, 3 days', amount: 'Request a quote' },
+        { label: 'Acquisition Due Diligence, 5 days', amount: 'Request a quote' }
       ],
       extra: true, travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
@@ -64,7 +64,7 @@
       ],
       deliver: 'A personal scorecard, a signed and dated 90 day action plan, an interactive dashboard you keep, the 50 question Management Readiness Score assessment with a score report and implementation templates.',
       see: { links: [{ t: 'Service Manager', h: 'service-manager-dashboard.html' }, { t: 'Parts Manager', h: 'parts-manager-dashboard.html' }, { t: 'Rental Manager', h: 'rental-manager-dashboard.html' }, { t: 'Rental Service Manager', h: 'rental-service-manager-dashboard.html' }], then: 'then book a discovery call to choose your course.' },
-      price: [ { label: 'Any one of the four courses', amount: '$8,000 per manager' } ],
+      price: [ { label: 'Any one of the four courses', amount: 'Request a quote' } ],
       priceList: ['Service Manager', 'Parts Manager', 'Rental Manager', 'Rental Service Manager'],
       note: 'Location packages for several managers are scoped on a discovery call. Branch Manager and Regional and Executive Leadership courses are in development.',
       extra: true, travel: true,
@@ -81,8 +81,8 @@
       ],
       deliver: 'Virtual coaching sessions focused on the specific metric that is not progressing as planned.',
       price: [
-        { label: 'Follow-Up Coaching, one session', amount: '$300' },
-        { label: 'Follow-Up Coaching, 5 sessions', amount: '$1,350' }
+        { label: 'Follow-Up Coaching, one session', amount: 'Request a quote' },
+        { label: 'Follow-Up Coaching, 5 sessions', amount: 'Request a quote' }
       ],
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -98,8 +98,8 @@
       ],
       deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
       see: { links: [{ t: 'fleet KPI table', h: 'index.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
-      price: [ { label: 'HEDS for Fleet Owners', amount: 'Quoted for the agreed work' } ],
-      note: 'Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. The estimated hours for each fleet service are on the Fleet tab.',
+      price: [ { label: 'HEDS for Fleet Owners', amount: 'Request a quote' } ],
+      note: 'The estimated hours for each fleet service are on the Fleet tab. Request a quote.',
       extra: true, travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -116,9 +116,9 @@
       deliver: 'HEDS leads the operational turnaround for a fixed 90-day term and coaches the service and parts managers through that term.',
       see: { links: [{ t: 'Operational Health Analysis', h: 'index.html#health-analysis' }], then: 'then, after findings are presented, you can also talk about a ', next: { t: 'Fractional Executive seat', h: 'index.html#fractional' } },
       price: [
-        { label: '90-day pilot implementation', amount: 'Quoted for the agreed work' }
+        { label: '90-day pilot implementation', amount: 'Request a quote' }
       ],
-      note: 'Pricing is based on the work we agree to perform. Each quote lists the scope and the total before work starts. There is no set package or project price.',
+      note: 'Request a quote for a 90-day pilot implementation.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -134,9 +134,9 @@
       ],
       deliver: 'A named leader in the seat, a written baseline, an action plan with an owner and a target for each leak, a weekly scorecard, a monthly review with you, and written standards your managers keep after the term.',
       price: [
-        { label: 'Fractional Executive seat', amount: 'Quoted for the agreed work' }
+        { label: 'Fractional Executive seat', amount: 'Request a quote' }
       ],
-      note: 'Pricing is based on the work we agree to perform. The quote lists the scope and the total before work starts. This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles. There is no set package or project price.',
+      note: 'This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles. Request a quote.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
@@ -182,6 +182,11 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+  function quoteLink(label) {
+    var text = label || 'Request a quote';
+    return '<span class="ho-quote">' + esc(text) + '</span>';
+  }
+
   function build(id, o, noCta, mount) {
     if (o.compact) return buildCompact(id, o, noCta, mount);
 
@@ -191,7 +196,7 @@
     }).join('');
 
     var rows = o.price.map(function (r) {
-      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span><span class="ho-amount">' + esc(r.amount) + '</span></div>';
+      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span><span class="ho-amount">' + quoteLink(r.amount) + '</span></div>';
     }).join('');
 
     var list = o.priceList ? '<ul class="ho-list">' + o.priceList.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '';
@@ -242,7 +247,7 @@
 
   function buildCompact(id, o, noCta, mount) {
     var rows = o.price.map(function (r) {
-      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span><span class="ho-amount">' + esc(r.amount) + '</span></div>';
+      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span><span class="ho-amount">' + quoteLink(r.amount) + '</span></div>';
     }).join('');
 
     var hideCta = true; // one shared Book a 30-minute call button at the bottom of the page

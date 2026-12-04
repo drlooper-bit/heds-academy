@@ -38,3 +38,18 @@ body { padding-bottom: 72px; }
   .heds-book-bar { display: none !important; }
   body { padding-bottom: 0; }
 }
+
+/* Small text link for Request a quote. Not a second booking button. */
+span.ho-quote, a.ho-quote {
+  color: var(--accent, var(--accent-color, #e5ae25));
+  font-weight: 700;
+  text-decoration: underline;
+  background: none;
+  padding: 0;
+  border: none;
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+a.ho-quote:hover { filter: brightness(1.05); }
