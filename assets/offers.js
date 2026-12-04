@@ -1,16 +1,28 @@
 /* HEDS offers: one shared "How it works" illustration for every paid offer.
-   Each offer has numbered steps, the deliverable, and the price.
-   To change a price or step, edit it here once and every page updates.
+   Each offer has numbered steps, the deliverable, and the options.
+   To change an option or step, edit it here once and every page updates.
    Pages place an offer with <div data-offer="analysis"></div>.
    No dashes or bullet lists in any text below. Full sentences only. */
 (function (w) {
   'use strict';
 
   var BOOK = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-  var EXTRA = 'Request a quote if you need work beyond the agreed scope.';
-  var TRAVEL = 'Request a quote if the work includes travel, lodging or meals.';
+  var FINE = 'Your quote covers the agreed scope, plus any travel, lodging or meals.';
+  var QUOTE_TOPICS = {
+    analysis: 'oha',
+    'analysis-rental': 'oha',
+    'analysis-cta': 'oha',
+    ohc: 'oha',
+    review: 'oha',
+    audit: '',
+    training: 'training',
+    followup: 'follow-up-coaching',
+    fleet: 'other',
+    pilot: 'other',
+    seats: 'fractional-executive'
+  };
 
-  // price rows: { label, amount }. Edit amounts here and every page updates.
+  // option rows: { label }. Edit labels here and every page updates.
   var OFFERS = {
 
     analysis: {
@@ -23,8 +35,8 @@
       ],
       deliver: 'Your branch performance against HEDS benchmarks, a projection of what closing each gap is worth in dollars calculated from your own numbers, and a written report with recommendations for the branch.',
       see: { links: [{ t: 'Dealer KPI Library', h: 'dealer-kpi-library.html' }], then: 'then, when findings are presented, talk about the ', next: { t: '90-day pilot implementation', h: 'index.html#pilot' } },
-      price: [ { label: 'Operational Health Analysis, one branch, remote', amount: 'Request a quote' } ],
-      note: 'If you want an onsite review, the Single Location Audit is the onsite option. Request a quote to start.',
+      price: [ { label: 'Operational Health Analysis, one branch, remote' } ],
+      note: 'If you want an onsite review, the Single Location Audit is the onsite option.',
       extra: true, travel: false,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -41,12 +53,12 @@
       deliver: 'A findings report with dollar quantified leaks, a department by department scorecard against industry benchmarks, and a prioritized fix list ranked by dollar impact and ease of implementation.',
       see: { links: [{ t: 'Due Diligence Scorecard', h: 'due-diligence-scorecard.html' }], then: 'then book the ', next: { t: 'Operational Health Analysis', h: 'index.html#health-analysis' } },
       price: [
-        { label: 'Single Location Audit, 8 hours', amount: 'Request a quote' },
-        { label: 'Full Branch Audit, 16 hours', amount: 'Request a quote' },
-        { label: 'Multi Branch Audit, 1 day per site', amount: 'Request a quote' },
-        { label: 'Multi Branch Audit, 2 days per site', amount: 'Request a quote' },
-        { label: 'Acquisition Due Diligence, 3 days', amount: 'Request a quote' },
-        { label: 'Acquisition Due Diligence, 5 days', amount: 'Request a quote' }
+        { label: 'Single Location Audit, 8 hours' },
+        { label: 'Full Branch Audit, 16 hours' },
+        { label: 'Multi Branch Audit, 1 day per site' },
+        { label: 'Multi Branch Audit, 2 days per site' },
+        { label: 'Acquisition Due Diligence, 3 days' },
+        { label: 'Acquisition Due Diligence, 5 days' }
       ],
       extra: true, travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
@@ -64,7 +76,7 @@
       ],
       deliver: 'A personal scorecard, a signed and dated 90 day action plan, an interactive dashboard you keep, the 50 question Management Readiness Score assessment with a score report and implementation templates.',
       see: { links: [{ t: 'Service Manager', h: 'service-manager-dashboard.html' }, { t: 'Parts Manager', h: 'parts-manager-dashboard.html' }, { t: 'Rental Manager', h: 'rental-manager-dashboard.html' }, { t: 'Rental Service Manager', h: 'rental-service-manager-dashboard.html' }], then: 'then book a discovery call to choose your course.' },
-      price: [ { label: 'Any one of the four courses', amount: 'Request a quote' } ],
+      price: [ { label: 'Any one of the four courses' } ],
       priceList: ['Service Manager', 'Parts Manager', 'Rental Manager', 'Rental Service Manager'],
       note: 'Location packages for several managers are scoped on a discovery call. Branch Manager and Regional and Executive Leadership courses are in development.',
       extra: true, travel: true,
@@ -81,8 +93,8 @@
       ],
       deliver: 'Virtual coaching sessions focused on the specific metric that is not progressing as planned.',
       price: [
-        { label: 'Follow-Up Coaching, one session', amount: 'Request a quote' },
-        { label: 'Follow-Up Coaching, 5 sessions', amount: 'Request a quote' }
+        { label: 'Follow-Up Coaching, one session' },
+        { label: 'Follow-Up Coaching, 5 sessions' }
       ],
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -98,8 +110,8 @@
       ],
       deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
       see: { links: [{ t: 'fleet KPI table', h: 'index.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
-      price: [ { label: 'HEDS for Fleet Owners', amount: 'Request a quote' } ],
-      note: 'The estimated hours for each fleet service are on the Fleet tab. Request a quote.',
+      price: [ { label: 'HEDS for Fleet Owners' } ],
+      note: 'The estimated hours for each fleet service are on the Fleet tab.',
       extra: true, travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -116,9 +128,9 @@
       deliver: 'HEDS leads the operational turnaround for a fixed 90-day term and coaches the service and parts managers through that term.',
       see: { links: [{ t: 'Operational Health Analysis', h: 'index.html#health-analysis' }], then: 'then, after findings are presented, you can also talk about a ', next: { t: 'Fractional Executive seat', h: 'index.html#fractional' } },
       price: [
-        { label: '90-day pilot implementation', amount: 'Request a quote' }
+        { label: '90-day pilot implementation' }
       ],
-      note: 'Request a quote for a 90-day pilot implementation.',
+      note: 'The 90-day term is scoped after the findings are presented.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -134,9 +146,9 @@
       ],
       deliver: 'A named leader in the seat, a written baseline, an action plan with an owner and a target for each leak, a weekly scorecard, a monthly review with you, and written standards your managers keep after the term.',
       price: [
-        { label: 'Fractional Executive seat', amount: 'Request a quote' }
+        { label: 'Fractional Executive seat' }
       ],
-      note: 'This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles. Request a quote.',
+      note: 'This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
@@ -182,9 +194,18 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-  function quoteLink(label) {
-    var text = label || 'Request a quote';
-    return '<span class="ho-quote">' + esc(text) + '</span>';
+  function topicFor(id) {
+    return Object.prototype.hasOwnProperty.call(QUOTE_TOPICS, id) ? QUOTE_TOPICS[id] : '';
+  }
+
+  function quoteHref(topic) {
+    var href = 'quote.html';
+    if (topic) href += '?topic=' + encodeURIComponent(topic);
+    return href;
+  }
+
+  function quoteLink(id) {
+    return '<p class="ho-quote-wrap"><a class="ho-quote" href="' + quoteHref(topicFor(id)) + '">Request a quote</a></p>';
   }
 
   function build(id, o, noCta, mount) {
@@ -196,14 +217,12 @@
     }).join('');
 
     var rows = o.price.map(function (r) {
-      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span><span class="ho-amount">' + quoteLink(r.amount) + '</span></div>';
+      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span></div>';
     }).join('');
 
     var list = o.priceList ? '<ul class="ho-list">' + o.priceList.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '';
 
-    var fine = [];
-    if (o.extra) fine.push(EXTRA);
-    if (o.travel) fine.push(TRAVEL);
+    var fine = (o.extra || o.travel) ? [FINE] : [];
 
     var see = '';
     if (o.see) {
@@ -225,8 +244,9 @@
         '<ol class="ho-steps">' + steps + '</ol>' +
         '<div class="ho-foot">' +
           '<div class="ho-box"><h4>What you receive</h4><p>' + esc(o.deliver) + '</p></div>' +
-          '<div class="ho-box ho-price"><h4>Price</h4>' + rows + list +
-            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') + '</div>' +
+          '<div class="ho-box ho-price"><h4>Options</h4>' + rows + list +
+            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') +
+            quoteLink(id) + '</div>' +
         '</div>' +
         (fine.length ? '<p class="ho-fine">' + esc(fine.join(' ')) + '</p>' : '') + see +
         cta +
@@ -247,7 +267,7 @@
 
   function buildCompact(id, o, noCta, mount) {
     var rows = o.price.map(function (r) {
-      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span><span class="ho-amount">' + quoteLink(r.amount) + '</span></div>';
+      return '<div class="ho-row"><span class="ho-label">' + esc(r.label) + '</span></div>';
     }).join('');
 
     var hideCta = true; // one shared Book a 30-minute call button at the bottom of the page
@@ -260,8 +280,9 @@
         (o.lead ? '<p class="ho-lead" data-oha-hook>' + esc(o.lead) + '</p>' : '') +
         '<div class="ho-foot">' +
           '<div class="ho-box"><h4>What you receive</h4><p>' + esc(o.deliver) + '</p></div>' +
-          '<div class="ho-box ho-price"><h4>Price</h4>' + rows +
-            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') + '</div>' +
+          '<div class="ho-box ho-price"><h4>Options</h4>' + rows +
+            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') +
+            quoteLink(id) + '</div>' +
         '</div>' +
         cta +
       '</section>';
