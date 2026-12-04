@@ -26,7 +26,7 @@
   var OFFERS = {
 
     analysis: {
-      title: 'Operational Health Analysis',
+      title: 'Financial and Operational Health Analysis',
       lead: 'This is a remote review of one branch. There is no onsite visit.',
       steps: [
         { h: 'Send your reports', t: 'You send your P&L and the standard service and parts reports for the branch from your dealer system.' },
@@ -35,7 +35,7 @@
       ],
       deliver: 'Your branch performance against HEDS benchmarks, a projection of what closing each gap is worth in dollars calculated from your own numbers, and a written report with recommendations for the branch.',
       see: { links: [{ t: 'Dealer KPI Library', h: 'dealer-kpi-library.html' }], then: 'then, when findings are presented, talk about the ', next: { t: '90-day pilot implementation', h: 'index.html#pilot' } },
-      price: [ { label: 'Operational Health Analysis, one branch, remote' } ],
+      price: [ { label: 'Financial and Operational Health Analysis, one branch, remote' } ],
       note: 'If you want an onsite review, the Single Location Audit is the onsite option.',
       extra: true, travel: false,
       cta: { label: 'Book a Discovery Call', href: BOOK }
@@ -51,7 +51,7 @@
         { h: 'Receive your findings report', t: 'HEDS delivers the findings report within 5 business days, and the report is included with every audit.' }
       ],
       deliver: 'A findings report with dollar quantified leaks, a department by department scorecard against industry benchmarks, and a prioritized fix list ranked by dollar impact and ease of implementation.',
-      see: { links: [{ t: 'Due Diligence Scorecard', h: 'due-diligence-scorecard.html' }], then: 'then book the ', next: { t: 'Operational Health Analysis', h: 'index.html#health-analysis' } },
+      see: { links: [{ t: 'Due Diligence Scorecard', h: 'due-diligence-scorecard.html' }], then: 'then book the ', next: { t: 'Financial and Operational Health Analysis', h: 'index.html#health-analysis' } },
       price: [
         { label: 'Single Location Audit, 8 hours' },
         { label: 'Full Branch Audit, 16 hours' },
@@ -118,15 +118,15 @@
 
     pilot: {
       title: '90-Day Pilot Implementation',
-      lead: 'The 90-day term starts after the findings from the Operational Health Analysis or an onsite audit are presented.',
+      lead: 'The 90-day term starts after the findings from the Financial and Operational Health Analysis or an onsite audit are presented.',
       steps: [
-        { h: 'Findings are presented', t: 'HEDS presents the findings from the Operational Health Analysis or from an onsite audit, and you agree which leaks the 90-day term will address first.' },
+        { h: 'Findings are presented', t: 'HEDS presents the findings from the Financial and Operational Health Analysis or an onsite audit. You agree which leaks the 90-day term will address first.' },
         { h: 'Agree the term', t: 'You and HEDS agree the 90-day scope, the managers we will coach, the onsite days, and the weekly operating rhythm for the term.' },
         { h: 'We lead the work', t: 'HEDS leads the turnaround for the fixed 90-day term and coaches the service and parts managers as the work proceeds.' },
         { h: 'Review the term', t: 'At the end of the 90 days you review the work against the plan and decide whether to continue with further implementation work or an operating seat.' }
       ],
       deliver: 'HEDS leads the operational turnaround for a fixed 90-day term and coaches the service and parts managers through that term.',
-      see: { links: [{ t: 'Operational Health Analysis', h: 'index.html#health-analysis' }], then: 'then, after findings are presented, you can also talk about a ', next: { t: 'Fractional Executive seat', h: 'index.html#fractional' } },
+      see: { links: [{ t: 'Financial and Operational Health Analysis', h: 'index.html#health-analysis' }], then: 'then, after findings are presented, you can also talk about a ', next: { t: 'Fractional Executive seat', h: 'index.html#fractional' } },
       price: [
         { label: '90-day pilot implementation' }
       ],
@@ -181,11 +181,11 @@
   OFFERS.review = OFFERS.analysis;
 
   // Short CTA used under dashboard results and library calculators.
-  // Wording, price and deliverable stay in step with the Operational Health Analysis offer.
+  // Wording, price and deliverable stay in step with the Financial and Operational Health Analysis offer.
   OFFERS['analysis-cta'] = {
     title: OFFERS.analysis.title,
     compact: true,
-    lead: 'When a KPI on this page is falling short, the Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.',
+    lead: 'When a KPI on this page is falling short, the Financial and Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.',
     deliver: OFFERS.analysis.deliver,
     price: OFFERS.analysis.price,
     note: OFFERS.analysis.note,
@@ -205,7 +205,11 @@
   }
 
   function quoteLink(id) {
-    return '<p class="ho-quote-wrap"><a class="ho-quote" href="' + quoteHref(topicFor(id)) + '">Request a quote</a></p>';
+    return quoteOrCall(id);
+  }
+
+  function quoteOrCall(id) {
+    return '<p class="quote-or-call"><a class="ho-quote" href="' + quoteHref(topicFor(id)) + '">Request a quote</a> <a href="tel:3527245603">Call (352) 724-5603</a></p>';
   }
 
   function build(id, o, noCta, mount) {
@@ -245,10 +249,10 @@
         '<div class="ho-foot">' +
           '<div class="ho-box"><h4>What you receive</h4><p>' + esc(o.deliver) + '</p></div>' +
           '<div class="ho-box ho-price"><h4>Options</h4>' + rows + list +
-            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') +
-            quoteLink(id) + '</div>' +
+            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') + '</div>' +
         '</div>' +
         (fine.length ? '<p class="ho-fine">' + esc(fine.join(' ')) + '</p>' : '') + see +
+        quoteOrCall(id) +
         cta +
       '</section>';
     return { html: html };
@@ -281,9 +285,9 @@
         '<div class="ho-foot">' +
           '<div class="ho-box"><h4>What you receive</h4><p>' + esc(o.deliver) + '</p></div>' +
           '<div class="ho-box ho-price"><h4>Options</h4>' + rows +
-            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') +
-            quoteLink(id) + '</div>' +
+            (o.note ? '<p class="ho-note">' + esc(o.note) + '</p>' : '') + '</div>' +
         '</div>' +
+        quoteOrCall(id) +
         cta +
       '</section>';
     return { html: html };
@@ -350,7 +354,7 @@
       '';
   }
 
-  var GENERIC_LEAD = 'When a KPI on this page is falling short, the Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.';
+  var GENERIC_LEAD = 'When a KPI on this page is falling short, the Financial and Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.';
 
   function updateOhaHooks() {
     var hooks = document.querySelectorAll('[data-oha-hook]');
@@ -358,7 +362,7 @@
       var hook = hooks[i];
       var name = weakestKpiName(hookScope(hook));
       var next = name
-        ? ('Your numbers flag ' + name + ' as a weak KPI. The Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.')
+        ? ('Your numbers flag ' + name + ' as a weak KPI. The Financial and Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.')
         : GENERIC_LEAD;
       if (hook.textContent !== next) hook.textContent = next;
     }
