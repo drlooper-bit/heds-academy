@@ -45,6 +45,8 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (a.closest && a.closest('[data-heds-book-bar]')) continue;
+      // Keep an inline text link in a blog article body whose label is the URL itself (a cited link, not a second booking button).
+      if (a.closest && a.closest('.article-body') && /^https?:\/\//.test((a.textContent || '').trim())) continue;
       var parent = a.parentNode;
       if (!parent) continue;
       var own = (a.textContent || '').replace(/\s*\(opens in a new tab\)\s*/gi, '').replace(/\s+/g, ' ').trim();
