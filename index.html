@@ -397,6 +397,9 @@ a.tab-btn:hover { color: var(--fg); }
   .service-grid.audit-depts .service-card:nth-child(5):last-child { grid-column: 4 / span 2; }
 }
 
+/* Seven-card What We Audit grid: Financial Review spans the last row. */
+.service-grid.audit-depts .service-card.audit-full { grid-column: 1 / -1; }
+
 /* ===== TABLES ===== */
 .table {
   width: 100%;
@@ -1290,16 +1293,6 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
         <h3 style="color:var(--accent);">Rental Fleet</h3>
         <p style="font-size:0.9rem;">HEDS reviews time utilization rate, dollar utilization rate, off-rent turnaround time, downtime percentage, maintenance cost as % of OEC, PM status by unit, and rent-ready status accuracy.</p>
       </div>
-      <div class="service-card" style="text-align:left;" data-shared="audit-branch">
-        <h3 style="color:var(--accent);">Branch Operations</h3>
-        <p style="font-size:0.9rem;">HEDS reviews location absorption, service absorption, and parts absorption.</p>
-      </div>
-    </div>
-  </div>
-
-  <div data-slide="Branch, Fleet and Financial Review" class="card">
-    <h2>What We Audit</h2>
-    <div class="service-grid">
       <div class="service-card" style="text-align:left;">
         <h3 style="color:var(--accent);">Branch Operations</h3>
         <p style="font-size:0.9rem;">HEDS reviews absorption rate, which is (Service GP + Parts GP) ÷ Total Operating Expenses of the Whole Location. The location target is 100% to 110%. It also reviews cross-functional accountability, daily operating rhythms, scorecard discipline and review cadence, working capital tied up in WIP and inventory, EBITDA quality and normalized margin, and branch-to-branch consistency.</p>
@@ -1308,7 +1301,7 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
         <h3 style="color:var(--accent);">Fleet Management</h3>
         <p style="font-size:0.9rem;">HEDS reviews utilization, availability, cost per operating hour, repair cost against replacement value, preventive maintenance compliance and mean time between failures.</p>
       </div>
-      <div class="service-card" style="text-align:left;">
+      <div class="service-card audit-full" style="text-align:left;">
         <h3 style="color:var(--accent);">Financial Review</h3>
         <p style="font-size:0.9rem;">HEDS reviews margins by department, fixed and variable expenses, and return on investment. This financial review is included with every audit.</p>
       </div>
@@ -1741,6 +1734,10 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
 <!-- ===== FOOTER ===== -->
 <!-- ===== SHARED SOURCES: hidden, cloned into Dealership, Rental and Training by fillSharedBlocks ===== -->
 <div hidden data-shared-store>
+      <div class="service-card" style="text-align:left;" data-shared="audit-branch">
+        <h3 style="color:var(--accent);">Branch Operations</h3>
+        <p style="font-size:0.9rem;">HEDS reviews location absorption, service absorption, and parts absorption.</p>
+      </div>
     <div data-shared="tracks-intro" style="display:contents">
       <p style="margin-bottom:16px;">Each track is a standalone program with its own interactive dashboard and 50-question assessment. All tracks share a Day 1 financial foundation so every role speaks the same language before breaking into position-specific work. Click any track to preview the curriculum syllabus and sign up.</p>
     </div>
