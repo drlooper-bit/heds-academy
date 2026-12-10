@@ -60,10 +60,8 @@
           inputs: [I('so', 'Stock order purchases', 65000, 0, 300000, 1000, '$'), I('tp', 'Total parts purchases', 100000, 1000, 300000, 1000, '$')], outputs: ratio('stock_order_percent', 'so', 'tp') },
         { title: 'Obsolete and Excess Stock', def: 'Obsolete and excess inventory divided by total parts inventory, times 100.',
           inputs: [I('ob', 'Obsolete and excess inventory', 24000, 0, 300000, 1000, '$'), I('ti', 'Total parts inventory', 400000, 10000, 1200000, 5000, '$')], outputs: ratio('obsolete_excess_stock', 'ob', 'ti') },
-        { title: 'Counter Fill Rate', def: 'Counter line items filled from stock divided by counter line items requested, times 100.',
-          inputs: [I('cf', 'Counter lines filled from stock', 78, 0, 300, 1, 'lines'), I('cn', 'Counter lines requested', 100, 1, 300, 1, 'lines')], outputs: ratio('counter_fill_rate', 'cf', 'cn') },
-        { title: 'Service Fill Rate', def: 'Service line items filled from stock divided by service line items requested, times 100.',
-          inputs: [I('sf', 'Service lines filled from stock', 82, 0, 300, 1, 'lines'), I('sn', 'Service lines requested', 100, 1, 300, 1, 'lines')], outputs: ratio('service_fill_rate', 'sf', 'sn') }
+        { title: 'First-Time Fill Rate (stocking parts)', def: 'Lines filled from stock divided by lines requested, times 100. Log lost sales. Counter and service are two views of this one number.',
+          inputs: [I('ff', 'Lines filled from stock', 88, 0, 300, 1, 'lines'), I('fr', 'Lines requested', 100, 1, 300, 1, 'lines')], outputs: ratio('first_time_fill_rate', 'ff', 'fr') }
       ] }
     ],
     rental: [

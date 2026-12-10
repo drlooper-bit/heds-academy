@@ -111,8 +111,8 @@
 <div data-slide="Parts Manager">
 <section class="dept" id="parts-kpis">
   <h3>Parts Manager</h3>
-  <p class="note">The Parts scorecard has eight core KPIs. Turns are reported overall and by ABC class, since a single part can run from about one turn to thousands. Parts Aging (slow moving at 6 to 8 months, obsolete at 12 months with no movement) sits inside Obsolete and Excess Stock, and Days of Supply, a secondary measure, is read alongside it.</p>
-  <h4 class="tier-h">Core KPIs (8)</h4>
+  <p class="note">The Parts scorecard has seven core KPIs. Turns are reported overall and by ABC class, since a single part can run from about one turn to thousands. Parts Aging (slow moving at 6 to 8 months, obsolete at 12 months with no movement) sits inside Obsolete and Excess Stock, and Days of Supply, a secondary measure, is read alongside it.</p>
+  <h4 class="tier-h">Core KPIs (7)</h4>
   <div class="tbl-wrap"><table class="kpi" data-tier="core">
     <thead><tr><th>KPI</th><th>Formula</th><th>HEDS Target</th></tr></thead>
     <tbody>
@@ -121,11 +121,11 @@
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-gross-parts-turns">Gross Parts Turns</a></td><td>Annual parts cost of sales divided by average parts inventory at cost</td><td>3 to 4 turns a year, reported overall and by ABC class</td></tr>
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-stock-order">Stock Order Percent</a></td><td>Parts purchases on stock orders divided by total parts purchases, times 100</td><td>80%</td></tr>
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-obsolete-excess">Obsolete and Excess Stock</a></td><td>Obsolete and excess inventory divided by total parts inventory, times 100</td><td>Under 5% of parts inventory</td></tr>
-      <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-counter-fill-rate">Counter Fill Rate</a></td><td>Counter line items filled from stock divided by counter line items requested, times 100</td><td>85%, the sweet spot</td></tr>
-      <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-service-fill-rate">Service Fill Rate</a></td><td>Service line items filled from stock divided by service line items requested, times 100</td><td>90% to 95%</td></tr>
+      <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-first-time-fill-rate">First-Time Fill Rate (stocking parts)</a></td><td>Lines filled from stock divided by lines requested, times 100, with lost sales logged. Counter and service are two views of this one number.</td><td>90% or more passes, 85% to 89% warns, below 85% fails. Above 95% can mean too much stock, so check it against turns.</td></tr>
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-salaries">Parts Salaries as a Percent of Parts Gross Profit</a></td><td>Parts salaries divided by parts gross profit, times 100</td><td>30% or less</td></tr>
     </tbody>
   </table></div>
+  <p class="note">Sources for the First-Time Fill Rate target. <a href="https://bobclements.com/your-parts-counter-has-a-dirty-little-secret-its-called-fill-rate/" target="_blank" rel="noopener">Bob Clements International<span class="sr-only"> (opens in a new tab)</span></a> (March 2026) sets the target at 90 percent and says going past 95 percent is rarely worth the inventory. The <a href="https://slideguide.nada.org/ATDSlideGuide.pdf" target="_blank" rel="noopener">American Truck Dealers 2026 guide<span class="sr-only"> (opens in a new tab)</span></a> lists First Time Fill Rate at 90 percent. The <a href="https://www.farm-equipment.com/articles/14176-are-dealers-parts-operations-improving" target="_blank" rel="noopener">Farm Equipment 2017 dealer survey<span class="sr-only"> (opens in a new tab)</span></a> found an average fill rate of 83 percent, and Bob Clements urged dealers to reach the low 90s.</p>
   <h4 class="tier-h tier-sec">Secondary measures (4)</h4>
   <p class="note">These stay in the library with their definitions. They are read as needed and are not on the core scorecard.</p>
   <div class="tbl-wrap"><table class="kpi" data-tier="secondary">
@@ -164,7 +164,7 @@
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-absorption">Parts Absorption</a></td><td>Parts department gross profit divided by total fixed expenses, times 100</td><td>The target is 40% to 50% of total fixed expenses.</td></tr>
     </tbody>
   </table></div>
-  <p class="note">What moves each result. Parts moves with counter sales, shop pull-through, fill rate over 90%, and inventory turns. Service moves with effective labor rate, technician efficiency, labor recovery, and WIP control. Rental gross profit moves with time and dollar utilization, fleet readiness, and maintenance drag.</p>
+  <p class="note">What moves each result. Parts moves with counter sales, shop pull-through, First-Time Fill Rate at 90% or more, and inventory turns. Service moves with effective labor rate, technician efficiency, labor recovery, and WIP control. Rental gross profit moves with time and dollar utilization, fleet readiness, and maintenance drag.</p>
 </section>
 </div>
 

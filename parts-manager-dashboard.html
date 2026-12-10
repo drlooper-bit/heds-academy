@@ -998,7 +998,7 @@ table {
       </div>
 
       <div class="curr-section">
-        <p>Before you can fix the parts department, you must know exactly where it stands today. The Baseline Audit is a structured, point-in-time assessment of the 8 core KPIs and the secondary measures, not to judge, but to establish the starting line. Every improvement is measured against this baseline.</p>
+        <p>Before you can fix the parts department, you must know exactly where it stands today. The Baseline Audit is a structured, point-in-time assessment of the 7 core KPIs and the secondary measures, not to judge, but to establish the starting line. Every improvement is measured against this baseline.</p>
       </div>
 
       <div class="table-scroll-wrap">
@@ -1015,7 +1015,7 @@ table {
             <tr><td>KPI 6: Stock Order Efficiency</td><td>&ge; 80%</td><td>75.0%</td><td><span class="metric-status status-warn">WARN</span></td></tr>
             <tr><td>KPI 7: Obsolescence &amp; Excess</td><td>&lt; 5%</td><td>9.0%</td><td><span class="metric-status status-warn">WARN</span></td></tr>
             <tr><td>KPI 8: Parts-to-Labor Ratio</td><td>$1 : $1</td><td>$1.20 : $1</td><td><span class="metric-status status-pass">PASS</span></td></tr>
-            <tr><td>KPI 9: First-Time Fill Rate</td><td>Counter &ge; 85% / Service &ge; 90%</td><td>90.0% / 94.7%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
+            <tr><td>KPI 9: First-Time Fill Rate (stocking parts)</td><td>&ge; 90%</td><td>92.4% (counter 90.0%, service 94.7%)</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 10: Days of Supply</td><td>Two measures. The blended average days of supply for the whole inventory, with 90 days or less as the HEDS starting point, and each part&#39;s own days of supply, judged by how fast that part moves.</td><td>101 days</td><td><span class="metric-status status-warn">WARN</span></td></tr>
           </tbody>
         </table>
@@ -1082,8 +1082,7 @@ table {
           <ul class="checklist cadence-list">
             <li><span>Emergency Orders Placed Yesterday</span><span>Trigger if &gt; 5</span></li>
             <li><span>Stock Orders Placed Yesterday ($)</span><span>Logged Daily</span></li>
-            <li><span>Counter First-Time Fill Rate %</span><span>Trigger if &lt; 85% (WARN 80 to 84.9%, FAIL &lt; 80%)</span></li>
-            <li><span>Service First-Time Fill Rate %</span><span>Trigger if &lt; 90% (WARN 85 to 89.9%, FAIL &lt; 85%)</span></li>
+            <li><span>First-Time Fill Rate % (counter and service views)</span><span>Trigger if &lt; 90% (WARN 85 to 89.9%, FAIL &lt; 85%)</span></li>
             <li><span>Returns / Exchanges Processed</span><span>Counter Lead</span></li>
             <li><span>Open RO Waiting List (Service Dept)</span><span>Action Standup</span></li>
           </ul>
@@ -1092,8 +1091,7 @@ table {
           <div class="formula-title">WEEKLY SCORECARD (MONDAY MORNING)</div>
           <ul class="checklist cadence-list">
             <li><span>Gross Margin % for Week</span><span>Target 33-37%</span></li>
-            <li><span>5-Day Rolling Counter Fill Rate %</span><span>Target &ge; 85%</span></li>
-            <li><span>5-Day Rolling Service Fill Rate %</span><span>Target &ge; 90%</span></li>
+            <li><span>5-Day Rolling First-Time Fill Rate %</span><span>Target &ge; 90%</span></li>
             <li><span>Stock Order Efficiency %</span><span>Target &ge; 80%</span></li>
             <li><span>Obsolescence Balance ($)</span><span>Target &lt; 5%</span></li>
             <li><span>Parts-to-Labor Ratio</span><span>Target $1:$1</span></li>
@@ -1147,10 +1145,10 @@ table {
           <p class="formula-note">Service shop partnership. The classic rule of thumb is $1 of parts sales for every $1 of labor sales on work orders, which supports profit in both departments. Below $1:1 indicates missed parts quotes or external buying. Well above $1:1, check that all labor is being billed.</p>
         </div>
         <div class="formula-card">
-          <div class="example-badge">KPI 9: First-Time Fill Rate</div>
-          <div class="formula-expr">[ Line Items Filled on First Request / Total Line Items Requested ] &times; 100</div>
-          <div class="formula-result">Counter: 855 / 950 = 90.0% (Target: &ge; 85%). Service: 900 / 950 = 94.7% (Target: &ge; 90%, no upper limit)</div>
-          <p class="formula-note">Customer &amp; technician availability metric, tracked separately for the counter and for service. Service fill below 90% causes shop downtime. Counted by line item, then averaged.</p>
+          <div class="example-badge">KPI 9: First-Time Fill Rate (stocking parts)</div>
+          <div class="formula-expr">[ Lines Filled From Stock / Lines Requested ] &times; 100</div>
+          <div class="formula-result">Counter view: 855 / 950 = 90.0%. Service view: 900 / 950 = 94.7%. Combined: 1,755 / 1,900 = 92.4% (Target: &ge; 90%)</div>
+          <p class="formula-note">One number for the parts department. Counter and service are two views of it, with no separate targets. Log lost sales. Above 95% can mean too much stock, so check it against turns.</p>
         </div>
         <div class="formula-card">
           <div class="example-badge">KPI 10: Days of Supply</div>
@@ -1187,12 +1185,11 @@ table {
           </thead>
           <tbody>
             <tr><td>01</td><td>Gross Margin &rarr; 33-37%</td><td>Enforce tiered pricing matrix; manager sign-off on overrides</td><td>Parts Manager</td><td>Day 30</td><td>WEEKLY</td></tr>
-            <tr><td>02</td><td>Counter Fill Rate &rarr; 85%</td><td>Recalculate min/max on top 50 high-velocity parts</td><td>Inventory Lead</td><td>Day 45</td><td>DAILY</td></tr>
-            <tr><td>03</td><td>Service Fill Rate &rarr; &ge; 90%</td><td>Recalculate min/max on top 50 high-velocity parts</td><td>Inventory Lead</td><td>Day 45</td><td>DAILY</td></tr>
-            <tr><td>04</td><td>Obsolescence &rarr; &lt;5%</td><td>Quarterly purge: return, discount, or scrap</td><td>Parts Manager</td><td>Day 60</td><td>MONTHLY</td></tr>
-            <tr><td>05</td><td>Stock Order &rarr; 80%</td><td>Adhere to DMS stock order runs; suppress emergency POs</td><td>Purchasing Lead</td><td>Day 60</td><td>WEEKLY</td></tr>
-            <tr><td>06</td><td>Turns &rarr; 3-4x</td><td>Tighten safety stock on slow movers; purge dead inventory</td><td>Warehouse Lead</td><td>Day 75</td><td>MONTHLY</td></tr>
-            <tr><td>07</td><td>Parts/Labor &rarr; $1:$1</td><td>Enforce internal sourcing protocol with service department</td><td>Parts &amp; Service Mgrs</td><td>Day 90</td><td>WEEKLY</td></tr>
+            <tr><td>02</td><td>First-Time Fill Rate &rarr; &ge; 90%</td><td>Recalculate min/max on top 50 high-velocity parts</td><td>Inventory Lead</td><td>Day 45</td><td>DAILY</td></tr>
+            <tr><td>03</td><td>Obsolescence &rarr; &lt;5%</td><td>Quarterly purge: return, discount, or scrap</td><td>Parts Manager</td><td>Day 60</td><td>MONTHLY</td></tr>
+            <tr><td>04</td><td>Stock Order &rarr; 80%</td><td>Adhere to DMS stock order runs; suppress emergency POs</td><td>Purchasing Lead</td><td>Day 60</td><td>WEEKLY</td></tr>
+            <tr><td>05</td><td>Turns &rarr; 3-4x</td><td>Tighten safety stock on slow movers; purge dead inventory</td><td>Warehouse Lead</td><td>Day 75</td><td>MONTHLY</td></tr>
+            <tr><td>06</td><td>Parts/Labor &rarr; $1:$1</td><td>Enforce internal sourcing protocol with service department</td><td>Parts &amp; Service Mgrs</td><td>Day 90</td><td>WEEKLY</td></tr>
           </tbody>
         </table>
       </div>
@@ -1229,7 +1226,7 @@ table {
         <div style="font-size:1.8rem; font-weight:800; color:var(--accent-color); margin-bottom:18px;">Management Readiness Score</div>
         <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">HEDS issues this Management Readiness Score to</div>
         <div id="cert_name" style="font-size:1.6rem; font-weight:700; color:var(--fg); margin:0 auto 18px; border-bottom:1px solid var(--border-color); padding-bottom:10px; max-width:480px;">[Participant Name]</div>
-        <p style="font-size:0.9rem; color:var(--muted); max-width:560px; margin:0 auto 24px;">after the manager completes all 6 Parts Manager curriculum modules covering the 8 core KPIs, the capstone 90-day action plan, and the assessment.</p>
+        <p style="font-size:0.9rem; color:var(--muted); max-width:560px; margin:0 auto 24px;">after the manager completes all 6 Parts Manager curriculum modules covering the 7 core KPIs, the capstone 90-day action plan, and the assessment.</p>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid var(--border-color); padding-top:18px; flex-wrap:wrap;">
           <div style="text-align:left;">
             <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">Issue Date</div>
@@ -1257,7 +1254,7 @@ table {
       <span>Interactive Operating Cockpit</span>
       <span class="curr-day-tag">Command Radar</span>
     </div>
-    <p style="color:var(--muted); font-size:0.92rem;">Real-time mathematical simulator. Enter your dealership figures below to recalculate the 8 core KPIs and the 3 secondary measures and immediately dollarize profit leakage.</p>
+    <p style="color:var(--muted); font-size:0.92rem;">Real-time mathematical simulator. Enter your dealership figures below to recalculate the 7 core KPIs and the 3 secondary measures and immediately dollarize profit leakage.</p>
     <div class="grid-2">
       <div class="metric-box">
         <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">MONTHLY CASH DRAG</div>
@@ -1280,7 +1277,7 @@ table {
     <div class="metric-box kpi-tile"><div class="kpi-label">06 Stock Order</div><div class="metric-val" id="m6_res">75.0%</div><div id="m6_status" class="metric-status status-warn">WARN</div><div class="kpi-desc">Target: &ge; 80%</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">07 Obsolescence</div><div class="metric-val" id="m7_res">9.0%</div><div id="m7_status" class="metric-status status-warn">WARN</div><div class="kpi-desc">Target: &lt; 5% (WARN 5 to 10%, FAIL over 10%)</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">08 Parts/Labor (secondary)</div><div class="metric-val" id="m8_res">$1.20 : $1</div><div id="m8_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: $1:$1 (PASS $1.00 to $1.50)</div></div>
-    <div class="metric-box kpi-tile"><div class="kpi-label">09 Fill Rate</div><div class="metric-val" id="m9_res">90.0% / 94.7%</div><div id="m9_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Counter / Service. Targets: counter &ge; 85%, service &ge; 90% (by line item, then averaged)</div></div>
+    <div class="metric-box kpi-tile"><div class="kpi-label">09 First-Time Fill Rate</div><div class="metric-val" id="m9_res">92.4%</div><div id="m9_status" class="metric-status status-pass">PASS</div><div class="kpi-desc" id="m9_views">Target &ge; 90%. Counter 90.0%, service 94.7% (lines filled from stock divided by lines requested)</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">10 Days of Supply (blended)</div><div class="metric-val" id="s_val_m10">101 days</div><div id="s_stat_m10"><span class="metric-status status-warn">WARN</span></div><div class="kpi-desc">Blended average for the whole inventory, plus each part&#39;s own days judged by its movement. 90 days or less blended is the HEDS starting point</div></div>
   </div>
 
@@ -1462,7 +1459,7 @@ table {
   <div id="dash_m9" class="tab-content">
     <div class="grid-2">
       <div class="card">
-        <div class="card-title">Enter Your Numbers: First-Time Fill Rate</div>
+        <div class="card-title">Enter Your Numbers: First-Time Fill Rate (stocking parts)</div>
         <div class="form-group"><label for="m9_counter_filled">Counter: Line Items Filled Immediately From Stock</label><input type="number" id="m9_counter_filled" value="855" oninput="calcAll()"></div>
         <div class="form-group"><label for="m9_counter_total">Counter: Total Line Items Requested</label><input type="number" id="m9_counter_total" value="950" oninput="calcAll()"></div>
         <div class="form-group"><label for="m9_filled">Service: Line Items Filled Immediately From Stock</label><input type="number" id="m9_filled" value="900" oninput="calcAll()"></div>
@@ -1470,19 +1467,23 @@ table {
       </div>
       <div class="card">
         <div class="card-title">Live Calculation</div>
-        <div id="kpi-counter-fill-rate" class="metric-box">
-          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">COUNTER FILL RATE</div>
+        <div id="kpi-first-time-fill-rate" class="metric-box">
+          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">FIRST-TIME FILL RATE (STOCKING PARTS)</div>
+          <div class="metric-val" id="m9_combined_res">92.4%</div>
+          <div id="m9_combined_status" class="metric-status status-pass">PASS</div>
+          <div class="kpi-desc">Target: &ge; 90%. WARN 85 to 89.9%. FAIL under 85%. Above 95% can mean too much stock, so check it against turns.</div>
+        </div>
+        <div class="metric-box">
+          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">COUNTER VIEW</div>
           <div class="metric-val" id="m9_counter_res">90.0%</div>
-          <div id="m9_counter_status" class="metric-status status-pass">PASS</div>
-          <div class="kpi-desc">Target: &ge; 85%. WARN 80 to 84.9%. FAIL under 80%.</div>
+          <div class="kpi-desc">Same number, counter lines only. No separate target.</div>
         </div>
-        <div id="kpi-service-fill-rate" class="metric-box">
-          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">SERVICE FILL RATE</div>
+        <div class="metric-box">
+          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">SERVICE VIEW</div>
           <div class="metric-val" id="m9_service_res">94.7%</div>
-          <div id="m9_service_status" class="metric-status status-pass">PASS</div>
-          <div class="kpi-desc">Target: &ge; 90% (no upper flag). WARN 85 to 89.9%. FAIL under 85%.</div>
+          <div class="kpi-desc">Same number, service lines only. No separate target.</div>
         </div>
-        <div class="kpi-desc" style="margin-top:10px;">Counted by line item, then averaged.</div>
+        <div class="kpi-desc" style="margin-top:10px;">Counted by line item. Log lost sales.</div>
       </div>
     </div>
   </div>
@@ -1491,7 +1492,7 @@ table {
   <div id="dash_m10" class="tab-content">
     <div class="card">
       <div class="card-title">
-        <span>Executive Scorecard Summary (8 core KPIs)</span>
+        <span>Executive Scorecard Summary (7 core KPIs)</span>
         <span style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn" onclick="printScorecard()">Print Scorecard</button>
           <button class="btn btn-outline" onclick="resetData()">Reset Defaults</button>
@@ -1503,14 +1504,13 @@ table {
             <tr><th>KPI Metric</th><th>Your Value</th><th>Target Benchmark</th><th>Status</th></tr>
           </thead>
           <tbody>
-            <tr><td colspan="4" style="padding:12px 10px 6px 10px; font-weight:800; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--accent-color);">Core KPIs (8)</td></tr>
+            <tr><td colspan="4" style="padding:12px 10px 6px 10px; font-weight:800; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--accent-color);">Core KPIs (7)</td></tr>
             <tr><td>Parts Gross Margin</td><td id="s_val_m1">35.7%</td><td>33%-37%</td><td id="s_stat_m1"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>Parts Absorption</td><td id="s_val_m2">45.5%</td><td>40% to 50% of total fixed expenses</td><td id="s_stat_m2"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>Gross Parts Turns</td><td id="s_val_m5">3.6x</td><td>3-4x</td><td id="s_stat_m5"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>Stock Order Percent</td><td id="s_val_m6">75.0%</td><td>&ge; 80%</td><td id="s_stat_m6"><span class="metric-status status-warn">WARN</span></td></tr>
             <tr><td>Obsolete and Excess Stock</td><td id="s_val_m7">9.0%</td><td>&lt; 5%</td><td id="s_stat_m7"><span class="metric-status status-warn">WARN</span></td></tr>
-            <tr><td>Counter Fill Rate</td><td id="s_val_m9c">90.0%</td><td>&ge; 85%</td><td id="s_stat_m9c"><span class="metric-status status-pass">PASS</span></td></tr>
-            <tr><td>Service Fill Rate</td><td id="s_val_m9">94.7%</td><td>&ge; 90%</td><td id="s_stat_m9"><span class="metric-status status-pass">PASS</span></td></tr>
+            <tr><td>First-Time Fill Rate (stocking parts)</td><td id="s_val_m9">92.4%</td><td>&ge; 90%</td><td id="s_stat_m9"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>Parts Salaries as a Percent of Parts Gross Profit</td><td id="s_val_m4">26.7%</td><td>&le; 30%</td><td id="s_stat_m4"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td colspan="4" style="padding:12px 10px 6px 10px; font-weight:800; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted);">Secondary measures (3)</td></tr>
             <tr><td>Parts Share of Dealership Gross Margin</td><td id="s_val_m3">25.0%</td><td>25%-30%</td><td id="s_stat_m3"><span class="metric-status status-pass">PASS</span></td></tr>
@@ -1798,32 +1798,26 @@ table {
     }
 
     function calcMod9() {
-      // Fill rate split (Daniel, Oct 23 2026): counter target 85%, service target 90% or higher (no upper flag), counted by line item then averaged.
-      // WARN bands are a HEDS working choice: counter 80-84.9%, service 85-89.9%. Grades use the displayed (rounded) value.
-      function grade(pct, target, warn) { return pct >= target ? 'PASS' : (pct >= warn ? 'WARN' : 'FAIL'); }
+      // First-Time Fill Rate (Daniel, Dec 10 2026): one number, lines filled from stock divided by lines requested. Pass 90% or more, warn 85 to 89.9%, fail below 85%.
+      // Counter and service are two views of that number, with no separate targets. Grades use the displayed (rounded) value.
+      function grade(pct) { return pct >= 90 ? 'PASS' : (pct >= 85 ? 'WARN' : 'FAIL'); }
       var cf = parseFloat(document.getElementById('m9_counter_filled').value) || 0;
       var ct = parseFloat(document.getElementById('m9_counter_total').value) || 0;
       var sf = parseFloat(document.getElementById('m9_filled').value) || 0;
       var st = parseFloat(document.getElementById('m9_total_orders').value) || 0;
-      var cg = null, sg = null, cTxt = '--', sTxt = '--';
-      if (ct > 0) {
-        var cp = Math.round((cf / ct) * 1000) / 10; cTxt = cp.toFixed(1) + '%'; cg = grade(cp, 85, 80);
-        document.getElementById('m9_counter_res').innerText = cTxt;
-        document.getElementById('s_val_m9c').innerText = cTxt;
-        setStatus('m9_counter_status', cg);
-        document.getElementById('s_stat_m9c').innerHTML = statusSpan(cg);
-      }
-      if (st > 0) {
-        var sp = Math.round((sf / st) * 1000) / 10; sTxt = sp.toFixed(1) + '%'; sg = grade(sp, 90, 85);
-        document.getElementById('m9_service_res').innerText = sTxt;
-        document.getElementById('s_val_m9').innerText = sTxt;
-        setStatus('m9_service_status', sg);
-        document.getElementById('s_stat_m9').innerHTML = statusSpan(sg);
-      }
-      if (cg || sg) {
-        document.getElementById('m9_res').innerText = cTxt + ' / ' + sTxt;
-        var worst = (cg === 'FAIL' || sg === 'FAIL') ? 'FAIL' : ((cg === 'WARN' || sg === 'WARN') ? 'WARN' : 'PASS');
-        setStatus('m9_status', worst);
+      function view(f, t) { return t > 0 ? (Math.round((f / t) * 1000) / 10).toFixed(1) + '%' : '--'; }
+      var cTxt = view(cf, ct), sTxt = view(sf, st);
+      document.getElementById('m9_counter_res').innerText = cTxt;
+      document.getElementById('m9_service_res').innerText = sTxt;
+      if (ct + st > 0) {
+        var tp = Math.round(((cf + sf) / (ct + st)) * 1000) / 10, tTxt = tp.toFixed(1) + '%', g = grade(tp);
+        document.getElementById('m9_combined_res').innerText = tTxt;
+        setStatus('m9_combined_status', g);
+        document.getElementById('s_val_m9').innerText = tTxt;
+        document.getElementById('s_stat_m9').innerHTML = statusSpan(g);
+        document.getElementById('m9_res').innerText = tTxt;
+        document.getElementById('m9_views').innerText = 'Target \u2265 90%. Counter ' + cTxt + ', service ' + sTxt + ' (lines filled from stock divided by lines requested)';
+        setStatus('m9_status', g);
       }
     }
 
@@ -2236,11 +2230,11 @@ table {
     "id": "q17",
     "module": "Module 2: Baseline Audit",
     "type": "scenario",
-    "question": "You document your department's current performance and find that 7 of 8 core KPIs are outside their target range. What should you do?",
+    "question": "You document your department's current performance and find that 6 of 7 core KPIs are outside their target range. What should you do?",
     "options": [
       "Resign immediately, the department is in crisis.",
       "Prioritize the issues with the highest dollar impact and the most straightforward operational fixes first. Address the rest in a phased plan.",
-      "Try to fix all 7 KPIs in the first 30 days.",
+      "Try to fix all 6 KPIs in the first 30 days.",
       "Hide the results from the dealer principal and hope they improve."
     ]
   
@@ -2548,12 +2542,12 @@ table {
     "id": "q41",
     "module": "Module 5: Inventory Discipline",
     "type": "mc",
-    "question": "Counted by line item, what are the First-Time Fill Rate targets for the parts counter and for service?",
+    "question": "Counted by line item, what is the First-Time Fill Rate target for stocking parts, with counter and service as views of the same number?",
     "options": [
-      "Counter 85%, service 90% or higher",
-      "Counter 75%, service 75%",
-      "Counter 90%, service 80%",
-      "Counter 98%, service 98%"
+      "90% or more",
+      "75% or more",
+      "98% or more",
+      "60% or more"
     ]
   
 },
@@ -2563,7 +2557,7 @@ table {
     "type": "scenario",
     "question": "Your fill rate is 82%. Service technicians complain they are constantly waiting for parts. What is the root cause and how do you fix it?",
     "options": [
-      "You are understocked on fast-moving parts. Adjust min/max levels upward on A-level parts to increase depth and bring fill rate above 90%.",
+      "You are understocked on fast-moving parts. Adjust min/max levels upward on A-level parts to increase depth and bring fill rate up to 90% or more.",
       "The technicians are too slow, train them to work faster while waiting.",
       "Fire the counter staff for poor inventory management.",
       "Reduce the total number of parts requests by turning away small orders."

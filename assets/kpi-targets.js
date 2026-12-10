@@ -67,12 +67,8 @@
     obsolete_excess_stock: { name: 'Obsolete and Excess Stock', unit: '%',
       text: 'Under 5% of parts inventory',
       rules: [{ op: 'lt', v: 5, grade: 'PASS' }, { op: 'lte', v: 10, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
-    counter_fill_rate: { name: 'Counter Fill Rate', unit: '%',
-      text: '85%, the sweet spot',
-      rules: [{ op: 'gte', v: 85, grade: 'PASS' }, { op: 'gte', v: 80, grade: 'WARN' }], otherwise: { grade: 'FAIL' },
-      pending: 'Target value. The canvas simulation says 90% or better. The live site says 85%.' },
-    service_fill_rate: { name: 'Service Fill Rate', unit: '%',
-      text: '90% to 95%',
+    first_time_fill_rate: { name: 'First-Time Fill Rate (stocking parts)', unit: '%',
+      text: '90% or more passes, 85% to 89% warns, below 85% fails. Above 95% can mean too much stock, so check it against turns.',
       rules: [{ op: 'gte', v: 90, grade: 'PASS' }, { op: 'gte', v: 85, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
     days_of_supply: { name: 'Days of Supply', unit: 'days',
       text: 'Two measures. The blended average days of supply for the whole inventory, with 90 days or less as the HEDS starting point, and each part\'s own days of supply, judged by how fast that part moves.',
@@ -200,7 +196,7 @@
   */
   var CORE = {
     service: ['technician_recovery', 'labor_utilization', 'shop_efficiency', 'effective_labor_rate', 'last_labor_to_invoice', 'service_absorption', 'first_time_fix_rate', 'service_labor_gross_margin'],
-    parts: ['parts_gross_margin', 'parts_absorption', 'gross_parts_turns', 'stock_order_percent', 'obsolete_excess_stock', 'counter_fill_rate', 'service_fill_rate', 'parts_salaries_pct_gp'],
+    parts: ['parts_gross_margin', 'parts_absorption', 'gross_parts_turns', 'stock_order_percent', 'obsolete_excess_stock', 'first_time_fill_rate', 'parts_salaries_pct_gp'],
     location: ['location_absorption', 'service_absorption', 'parts_absorption'],
     rental: ['time_utilization', 'dollar_utilization', 'maintenance_cost_oec', 'ebitda_margin', 'rate_realization', 'equipment_to_orders', 'equipment_downtime', 'damage_recovery_rate'],
     rentalService: ['rent_ready_turnaround', 'rs_technician_recovery', 'rs_labor_utilization', 'maintenance_cost_oec', 'late_close_work_orders', 'fleet_downtime', 'fleet_availability', 'damage_recovery_rate']
