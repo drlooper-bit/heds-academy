@@ -18,13 +18,13 @@
   var TABS = {
     dealer: [
       { name: 'Absorption', tiles: [
-        { title: 'Location Absorption',
-          def: "Service gross profit plus parts gross profit, divided by the location's total operating expenses, times 100. Service and parts each show their share of that same result.",
-          inputs: [I('sgp', 'Service gross profit', 87000, 0, 300000, 1000, '$'), I('pgp', 'Parts gross profit', 36000, 0, 300000, 1000, '$'), I('opex', "Total location operating expenses", 120000, 10000, 500000, 1000, '$')],
+        { title: 'Total Product Support Absorption',
+          def: "Parts gross profit plus service gross profit plus rental gross profit, divided by total fixed expenses, times 100. Service and parts each show their share of the same fixed expenses. Rental gross profit counts toward the total only.",
+          inputs: [I('sgp', 'Service gross profit', 245000, 0, 600000, 5000, '$'), I('pgp', 'Parts gross profit', 315000, 0, 600000, 5000, '$'), I('rgp', 'Rental gross profit (0 if none)', 105000, 0, 600000, 5000, '$'), I('tfe', 'Total fixed expenses', 700000, 50000, 1500000, 10000, '$')],
           outputs: [
-            { kpi: 'location_absorption', f: function (v) { return pct(v.sgp + v.pgp, v.opex); } },
-            { kpi: 'service_absorption', f: function (v) { return pct(v.sgp, v.opex); } },
-            { kpi: 'parts_absorption', f: function (v) { return pct(v.pgp, v.opex); } }] },
+            { kpi: 'location_absorption', f: function (v) { return pct(v.pgp + v.sgp + v.rgp, v.tfe); } },
+            { kpi: 'service_absorption', f: function (v) { return pct(v.sgp, v.tfe); } },
+            { kpi: 'parts_absorption', f: function (v) { return pct(v.pgp, v.tfe); } }] },
       ] },
       { name: 'Service', tiles: [
         { title: 'Labor Recovery', def: 'Hours on work orders divided by paid payroll hours, times 100.',

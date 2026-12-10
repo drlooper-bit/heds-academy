@@ -59,7 +59,7 @@
   <div class="jump">
     <a href="#service-kpis">Service</a>
     <a href="#parts-kpis">Parts</a>
-    <a href="#absorption-kpis">Location Absorption</a>
+    <a href="#absorption-kpis">Total Product Support Absorption</a>
     <a href="#service-calculator">Service Calculator</a>
     <a href="#parts-calculator">Parts Calculator</a>
     <a href="#absorption-calculator">Absorption Calculator</a>
@@ -79,7 +79,7 @@
       <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-shop-efficiency">Technician Efficiency</a></td><td>Shop: flat rate or estimated time divided by actual job time, times 100. Road: billed hours divided by clocked on-job hours, times 100.</td><td>Shop 110%. Road 80% to 110%.</td></tr>
       <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-effective-labor-rate">Effective Labor Rate</a></td><td>Effective labor rate on customer-billed work divided by posted labor rate, times 100</td><td>95% of posted labor rate. Below 95% is a red flag. Only the service manager approves labor discounts. Internal and warranty labor have their own rates and are not counted as discounts from the posted rate.</td></tr>
       <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-last-labor-to-invoice">Last Labor to Invoice</a></td><td>Count of work orders not invoiced within 48 hours of the last labor posted on the work order</td><td>48 hours</td></tr>
-      <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-service-absorption">Service Absorption</a></td><td>Service department gross profit divided by the location's total operating expenses, times 100. This is service's contribution to the location's absorption.</td><td>Service carries 70% to 75% of the location's absorption. Below 70% is a red flag.</td></tr>
+      <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-service-absorption">Service Absorption</a></td><td>Service department gross profit divided by total fixed expenses, times 100</td><td>The target is 30% to 40% of total fixed expenses.</td></tr>
       <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-first-time-fix-rate">First-Time Fix Rate</a></td><td>Repairs fixed on the first attempt divided by completed repairs, times 100</td><td>85% to 90%</td></tr>
       <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-service-labor-gross-margin">Service Labor Gross Margin</a></td><td>(Labor sales minus direct technician cost) divided by labor sales, times 100</td><td>75% to 80%</td></tr>
     </tbody>
@@ -117,7 +117,7 @@
     <thead><tr><th>KPI</th><th>Formula</th><th>HEDS Target</th></tr></thead>
     <tbody>
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-gross-margin">Parts Gross Margin</a></td><td>(Parts sales minus parts cost of sales) divided by parts sales, times 100</td><td>33% to 37%</td></tr>
-      <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-absorption">Parts Absorption</a></td><td>Parts department gross profit divided by the location's total operating expenses, times 100. This is parts' contribution to the location's absorption.</td><td>Parts carries 30% to 40% of the location's absorption. Below 30% is a red flag.</td></tr>
+      <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-absorption">Parts Absorption</a></td><td>Parts department gross profit divided by total fixed expenses, times 100</td><td>The target is 40% to 50% of total fixed expenses.</td></tr>
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-gross-parts-turns">Gross Parts Turns</a></td><td>Annual parts cost of sales divided by average parts inventory at cost</td><td>3 to 4 turns a year, reported overall and by ABC class</td></tr>
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-stock-order">Stock Order Percent</a></td><td>Parts purchases on stock orders divided by total parts purchases, times 100</td><td>80%</td></tr>
       <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-obsolete-excess">Obsolete and Excess Stock</a></td><td>Obsolete and excess inventory divided by total parts inventory, times 100</td><td>Under 5% of parts inventory</td></tr>
@@ -151,25 +151,26 @@
   </div>
 </div>
 
-<div data-slide="Location Absorption">
+<div data-slide="Total Product Support Absorption">
 <section class="dept" id="absorption-kpis">
-  <h3>Location Absorption</h3>
-  <p class="note">Absorption uses the total operating expenses of the whole location. Service and parts each show their share of the same result. These measures are worked on the Service and Parts dashboards. Service Absorption is counted in the Service eight and Parts Absorption in the Parts eight, so the three are shown here once as a set.</p>
+  <h3>Total Product Support Absorption</h3>
+  <p class="note">Absorption is departmental gross profit divided by total fixed expenses. Total Product Support adds parts, service and rental gross profit. Service and parts each show their share of the same fixed expenses. Rental gross profit feeds the total, and its share runs 10% to 20% or more. Absorption is not a rental KPI and is not scored on the rental pages. These measures are worked on the Service and Parts dashboards. Service Absorption is counted in the Service eight and Parts Absorption in the Parts eight, so the three are shown here once as a set.</p>
   <h4 class="tier-h">Core KPIs (3)</h4>
   <div class="tbl-wrap"><table class="kpi" data-tier="core">
     <thead><tr><th>KPI</th><th>Formula</th><th>HEDS Target</th></tr></thead>
     <tbody>
-      <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-service-absorption">Location Absorption</a></td><td>Service gross profit plus parts gross profit, divided by the location's total operating expenses, times 100</td><td>The location target is 100% to 110%.</td></tr>
-      <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-service-absorption">Service Absorption</a></td><td>Service department gross profit divided by the location's total operating expenses, times 100. This is service's contribution to the location's absorption.</td><td>Service carries 70% to 75% of the location's absorption. Below 70% is a red flag.</td></tr>
-      <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-absorption">Parts Absorption</a></td><td>Parts department gross profit divided by the location's total operating expenses, times 100. This is parts' contribution to the location's absorption.</td><td>Parts carries 30% to 40% of the location's absorption. Below 30% is a red flag.</td></tr>
+      <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-service-absorption">Total Product Support Absorption</a></td><td>Parts gross profit plus service gross profit plus rental gross profit, divided by total fixed expenses, times 100</td><td>The target is 85% to 100% or more of total fixed expenses.</td></tr>
+      <tr><td class="kn"><a href="service-manager-dashboard.html#kpi-service-absorption">Service Absorption</a></td><td>Service department gross profit divided by total fixed expenses, times 100</td><td>The target is 30% to 40% of total fixed expenses.</td></tr>
+      <tr><td class="kn"><a href="parts-manager-dashboard.html#kpi-parts-absorption">Parts Absorption</a></td><td>Parts department gross profit divided by total fixed expenses, times 100</td><td>The target is 40% to 50% of total fixed expenses.</td></tr>
     </tbody>
   </table></div>
+  <p class="note">What moves each result. Parts moves with counter sales, shop pull-through, fill rate over 90%, and inventory turns. Service moves with effective labor rate, technician efficiency, labor recovery, and WIP control. Rental gross profit moves with time and dollar utilization, fleet readiness, and maintenance drag.</p>
 </section>
 </div>
 
-<div data-slide="Location Absorption Calculator">
+<div data-slide="Total Product Support Absorption Calculator">
   <div class="calc-block" id="absorption-calculator">
-    <h4>Location Absorption Calculator</h4>
+    <h4>Total Product Support Absorption Calculator</h4>
     <p class="note">Move the sliders to see how each result and grade changes against the HEDS targets. The sample numbers are made up. Nothing you enter leaves your device.</p>
     <div data-calc="absorption"></div>
     <noscript><p class="note">The calculator needs JavaScript. The KPI table above and the dashboard work without it.</p></noscript>

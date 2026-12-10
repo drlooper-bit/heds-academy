@@ -10,15 +10,15 @@
   var LAB_TXT = 'Check time coding';
   var T = {
     /* ---- Dealer: Service ---- */
-    location_absorption: { name: 'Location Absorption', unit: '%',
-      text: 'The location target is 100% to 110%.',
-      rules: [{ op: 'lt', v: 100, grade: 'FAIL', label: 'Below 100%' }], otherwise: { grade: 'PASS' } },
+    location_absorption: { name: 'Total Product Support Absorption', unit: '%',
+      text: 'The target is 85% to 100% or more of total fixed expenses.',
+      rules: [{ op: 'lt', v: 85, grade: 'FAIL', label: 'Below 85%' }], otherwise: { grade: 'PASS' } },
     service_absorption: { name: 'Service Absorption', unit: '%',
-      text: "Service carries 70% to 75% of the location's absorption. Below 70% is a red flag.",
-      rules: [{ op: 'lt', v: 70, grade: 'FAIL', label: 'Below 70%' }], otherwise: { grade: 'PASS' } },
-    parts_absorption: { name: 'Parts Absorption', unit: '%',
-      text: "Parts carries 30% to 40% of the location's absorption. Below 30% is a red flag.",
+      text: 'The target is 30% to 40% of total fixed expenses.',
       rules: [{ op: 'lt', v: 30, grade: 'FAIL', label: 'Below 30%' }], otherwise: { grade: 'PASS' } },
+    parts_absorption: { name: 'Parts Absorption', unit: '%',
+      text: 'The target is 40% to 50% of total fixed expenses.',
+      rules: [{ op: 'lt', v: 40, grade: 'FAIL', label: 'Below 40%' }], otherwise: { grade: 'PASS' } },
     technician_recovery: { name: 'Labor Recovery', unit: '%', formula: 'Hours on work orders divided by paid payroll hours, times 100',
       text: '95% to 100%',
       rules: [{ op: 'gt', v: 100, grade: 'WARN', label: LAB_TXT }, { op: 'gte', v: 95, grade: 'PASS' }, { op: 'gt', v: 85, grade: 'WARN' }],

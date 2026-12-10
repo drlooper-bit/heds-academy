@@ -902,7 +902,7 @@ table {
 
       <div class="curr-section">
         <div class="curr-section-h3">The Diagnosis</div>
-        <p>Parts departments consistently operate without understanding the four foundational financial KPIs that determine whether the department is generating profit or draining it. When gross margin falls below 33%, parts absorption drops below 30% of the location's absorption, or salary exceeds 30% of gross profit, the department becomes a cost center rather than a profit center. You cannot fix what you do not measure.</p>
+        <p>Parts departments consistently operate without understanding the four foundational financial KPIs that determine whether the department is generating profit or draining it. When gross margin falls below 33%, Parts Absorption drops below 40% of total fixed expenses, or salary exceeds 30% of gross profit, the department becomes a cost center rather than a profit center. You cannot fix what you do not measure.</p>
       </div>
 
       <div class="kpi-grid kpi-grid-4">
@@ -913,8 +913,8 @@ table {
         </div>
         <div class="metric-box kpi-card">
           <div class="kpi-label">KPI 2: Absorption Rate</div>
-          <div class="kpi-target">Target 30% to 40%</div>
-          <div class="kpi-desc">Parts' contribution to the location's absorption</div>
+          <div class="kpi-target">Target 40% to 50%</div>
+          <div class="kpi-desc">Parts gross profit divided by total fixed expenses</div>
         </div>
         <div class="metric-box kpi-card">
           <div class="kpi-label">KPI 3: Parts Share of Gross Margin</div>
@@ -954,12 +954,12 @@ table {
       <!-- KPI 2 WORKED EXAMPLE -->
       <div class="formula-card">
         <div class="example-badge">Worked Example: KPI 2 (Parts Absorption Rate)</div>
-        <div class="formula-title">BENCHMARK: 30% to 40% of the location's absorption</div>
-        <div class="formula-expr">Parts contribution % = [ Parts Gross Profit / Location Total Operating Expenses ] &times; 100</div>
+        <div class="formula-title">BENCHMARK: 40% to 50% of total fixed expenses</div>
+        <div class="formula-expr">Parts Absorption % = [ Parts Gross Profit / Total Fixed Expenses ] &times; 100</div>
         <div class="step-grid">
-          <div class="step-cell"><span>1. Parts Gross Profit</span><strong>$150,000</strong></div>
-          <div class="step-cell"><span>2. Location Operating Expenses</span><strong>$250,000</strong></div>
-          <div class="step-cell"><span>3. Parts contribution</span><strong>60.0% (above the 30% to 40% target)</strong></div>
+          <div class="step-cell"><span>1. Parts Gross Profit (example figure)</span><strong>$150,000</strong></div>
+          <div class="step-cell"><span>2. Total Fixed Expenses (example figure)</span><strong>$330,000</strong></div>
+          <div class="step-cell"><span>3. Parts Absorption</span><strong>45.5% (inside the 40% to 50% target)</strong></div>
         </div>
       </div>
 
@@ -1008,7 +1008,7 @@ table {
           </thead>
           <tbody>
             <tr><td>KPI 1: Gross Margin</td><td>33%-37%</td><td>35.7%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
-            <tr><td>KPI 2: Absorption Rate</td><td>30% to 40% of the location's absorption</td><td>35.0%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
+            <tr><td>KPI 2: Absorption Rate</td><td>40% to 50% of total fixed expenses</td><td>45.5%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 3: Parts Share of Dealership Gross Margin</td><td>25%-30%</td><td>25.0%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 4: Salary % of GP</td><td>&le; 30%</td><td>26.7%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 5: Gross Turns</td><td>3-4x</td><td>3.6x</td><td><span class="metric-status status-pass">PASS</span></td></tr>
@@ -1273,7 +1273,7 @@ table {
   <!-- 10-KPI MASTER TELEMETRY BANK -->
   <div class="kpi-grid kpi-grid-5" style="margin-bottom:24px;">
     <div class="metric-box kpi-tile"><div class="kpi-label">01 Gross Margin</div><div class="metric-val" id="m1_res">35.7%</div><div id="m1_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: 33%-37%</div></div>
-    <div class="metric-box kpi-tile"><div class="kpi-label">02 Absorption</div><div class="metric-val" id="m2_res">35.0%</div><div id="m2_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: 30% to 40% of the location's absorption</div></div>
+    <div class="metric-box kpi-tile"><div class="kpi-label">02 Absorption</div><div class="metric-val" id="m2_res">45.5%</div><div id="m2_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: 40% to 50% of total fixed expenses</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">03 Parts Share of GM (secondary)</div><div class="metric-val" id="m3_res">25.0%</div><div id="m3_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: 25%-30% of dealership gross margin</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">04 Salary / GP</div><div class="metric-val" id="m4_res">26.7%</div><div id="m4_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: &le; 30%</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">05 Gross Turns</div><div class="metric-val" id="m5_res">3.6x</div><div id="m5_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: 3.0x to 4.0x</div><div class="kpi-desc" id="m5_note" style="color:var(--warning);"></div></div>
@@ -1321,17 +1321,17 @@ table {
   <div id="dash_m2" class="tab-content">
     <div id="kpi-parts-absorption" class="grid-2">
       <div class="card">
-        <div class="card-title">Enter Your Numbers: Parts Contribution to Location Absorption</div>
-        <div class="form-group"><label for="m2_parts_gp">Parts Gross Profit ($)</label><input type="number" id="m2_parts_gp" value="87500" oninput="calcAll()"></div>
-        <div class="form-group"><label for="m2_total_exp">Total Store Fixed + Variable Operating Expenses ($)</label><input type="number" id="m2_total_exp" value="250000" oninput="calcAll()"></div>
+        <div class="card-title">Enter Your Numbers: Parts Absorption</div>
+        <div class="form-group"><label for="m2_parts_gp">Parts Gross Profit ($)</label><input type="number" id="m2_parts_gp" value="150000" oninput="calcAll()"></div>
+        <div class="form-group"><label for="m2_total_exp">Total Fixed Expenses ($)</label><input type="number" id="m2_total_exp" value="330000" oninput="calcAll()"></div>
       </div>
       <div class="card">
         <div class="card-title">Live Calculation</div>
         <div class="metric-box">
-          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">PARTS CONTRIBUTION TO LOCATION ABSORPTION</div>
-          <div class="metric-val" id="dash_m2_hero">35.0%</div>
+          <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">PARTS ABSORPTION (PARTS GP / TOTAL FIXED EXPENSES)</div>
+          <div class="metric-val" id="dash_m2_hero">45.5%</div>
           <div id="dash_m2_status" class="metric-status status-pass">PASS</div>
-          <div class="kpi-desc">Target: 30% to 40% of the location's absorption. Below 30% is a red flag.</div>
+          <div class="kpi-desc">Target: 40% to 50% of total fixed expenses. Counter sales, shop pull-through, fill rate and inventory turns move it.</div>
         </div>
       </div>
     </div>
@@ -1505,7 +1505,7 @@ table {
           <tbody>
             <tr><td colspan="4" style="padding:12px 10px 6px 10px; font-weight:800; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--accent-color);">Core KPIs (8)</td></tr>
             <tr><td>Parts Gross Margin</td><td id="s_val_m1">35.7%</td><td>33%-37%</td><td id="s_stat_m1"><span class="metric-status status-pass">PASS</span></td></tr>
-            <tr><td>Parts Absorption</td><td id="s_val_m2">35.0%</td><td>30% to 40% of the location's absorption</td><td id="s_stat_m2"><span class="metric-status status-pass">PASS</span></td></tr>
+            <tr><td>Parts Absorption</td><td id="s_val_m2">45.5%</td><td>40% to 50% of total fixed expenses</td><td id="s_stat_m2"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>Gross Parts Turns</td><td id="s_val_m5">3.6x</td><td>3-4x</td><td id="s_stat_m5"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>Stock Order Percent</td><td id="s_val_m6">75.0%</td><td>&ge; 80%</td><td id="s_stat_m6"><span class="metric-status status-warn">WARN</span></td></tr>
             <tr><td>Obsolete and Excess Stock</td><td id="s_val_m7">9.0%</td><td>&lt; 5%</td><td id="s_stat_m7"><span class="metric-status status-warn">WARN</span></td></tr>
@@ -1528,7 +1528,7 @@ table {
       </div>
       <div class="kpi-grid kpi-grid-4">
         <div class="form-group"><label for="dl_margin">Gross Margin Leak ($/mo)</label><input type="number" id="dl_margin" value="0" oninput="calcLeak()"><div class="kpi-desc">(Target % - Actual %) &times; Rev</div></div>
-        <div class="form-group"><label for="dl_absorption">Absorption Leak ($/mo)</label><input type="number" id="dl_absorption" value="0" oninput="calcLeak()"><div class="kpi-desc">Dollar gap applied to overhead</div></div>
+        <div class="form-group"><label for="dl_absorption">Absorption Leak ($/mo)</label><input type="number" id="dl_absorption" value="0" oninput="calcLeak()"><div class="kpi-desc">Dollar gap applied to fixed expenses</div></div>
         <div class="form-group"><label for="dl_turns">Slow Turn Leak ($/mo)</label><input type="number" id="dl_turns" value="0" oninput="calcLeak()"><div class="kpi-desc">Excess inv &times; monthly carry %</div></div>
         <div class="form-group"><label for="dl_stock">Stock Order Leak ($/mo)</label><input type="number" id="dl_stock" value="0" oninput="calcLeak()"><div class="kpi-desc">Emergency freight surcharges</div></div>
         <div class="form-group"><label for="dl_obsolescence">Obsolescence Leak ($/mo)</label><input type="number" id="dl_obsolescence" value="0" oninput="calcLeak()"><div class="kpi-desc">Dead stock &times; 2-3% carry</div></div>
@@ -1719,7 +1719,7 @@ table {
       if (exp > 0) {
         var abs = (gp / exp) * 100;
         var absShown = parseFloat(abs.toFixed(1));
-        showKpi(2, abs.toFixed(1) + '%', absShown < 30 ? 'FAIL' : 'PASS');
+        showKpi(2, abs.toFixed(1) + '%', absShown < 40 ? 'FAIL' : 'PASS');
       }
     }
 
@@ -1871,7 +1871,7 @@ table {
       if (confirm('Reset all manager inputs to default values?')) {
         var defaults = {
           'm1_parts_rev': '420000', 'm1_parts_cost': '270000',
-          'm2_parts_gp': '87500', 'm2_total_exp': '250000',
+          'm2_parts_gp': '150000', 'm2_total_exp': '330000',
           'm3_parts_gm': '150000', 'm3_total_gm': '600000',
           'm4_salary': '40000', 'm4_gp': '150000',
           'm5_annual_cos': '1800000', 'm5_avg_inv': '500000',
@@ -2082,7 +2082,7 @@ table {
     "type": "mc",
     "question": "Parts Absorption Rate measures which of the following?",
     "options": [
-      "Parts' contribution to the location's absorption: parts gross profit divided by the location's total operating expenses, times 100",
+      "Parts gross profit divided by total fixed expenses, times 100",
       "How quickly parts inventory turns over during the year",
       "The percentage of parts requests filled from stock on the first request",
       "The ratio of parts sales to labor sales in the service department"
@@ -2093,11 +2093,11 @@ table {
     "id": "q06",
     "module": "Module 1: Financials",
     "type": "calc",
-    "question": "Your parts gross profit is $150,000 and your total store fixed plus variable operating expenses are $400,000. What is your Parts Absorption Rate?",
+    "question": "Your parts gross profit is $150,000 and your total fixed expenses are $330,000. These are example figures. What is your Parts Absorption Rate?",
     "options": [
-      "266.7%",
-      "37.5%",
-      "62.5%",
+      "220.0%",
+      "45.5%",
+      "54.5%",
       "25%"
     ]
   
@@ -2108,9 +2108,9 @@ table {
     "type": "mc",
     "question": "What is the Parts Absorption Rate target for a healthy heavy equipment parts department?",
     "options": [
-      "30% to 40% of the location's absorption",
+      "40% to 50% of total fixed expenses",
       "60% or higher",
-      "50%",
+      "25%",
       "75%"
     ]
   
@@ -2124,7 +2124,7 @@ table {
       "The parts department generates a 55% profit margin on all sales.",
       "55% of all parts in inventory are obsolete and should be purged.",
       "The parts department fills 55% of all customer orders on the first request.",
-      "Parts gross profit covers 55% of total store fixed and variable operating expenses; the remaining 45% must be covered by other departments."
+      "Parts gross profit covers 55% of total fixed expenses; the remaining 45% must be covered by other departments."
     ]
   
 },

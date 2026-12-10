@@ -57,13 +57,13 @@
           why: 'Down days cut revenue and often point to maintenance problems that the earnings do not yet show.' }] }
     ] },
     { name: 'Location', rows: [
-      { inputs: [F('sgp', 'Service gross profit', '$'), F('pgp', 'Parts gross profit', '$'), F('opex', 'Total operating expenses for the whole location', '$')], need: ['sgp', 'pgp', 'opex'],
+      { inputs: [F('sgp', 'Service gross profit', '$'), F('pgp', 'Parts gross profit', '$'), F('rgp', 'Rental gross profit (enter 0 if none)', '$'), F('tfe', 'Total fixed expenses for the whole location', '$')], need: ['sgp', 'pgp', 'rgp', 'tfe'],
         outputs: [
-          { id: 'location_absorption', f: function (v) { return pct(v.sgp + v.pgp, v.opex); },
-            why: "Service and parts gross profit that covers the whole location's operating expenses is recurring earnings, and a shortfall means the location leans on one-time equipment sales." },
-          { id: 'service_absorption', f: function (v) { return pct(v.sgp, v.opex); },
+          { id: 'location_absorption', f: function (v) { return pct(v.pgp + v.sgp + v.rgp, v.tfe); },
+            why: "Parts, service and rental gross profit that covers the whole location's total fixed expenses is recurring earnings, and a shortfall means the location leans on one-time equipment sales." },
+          { id: 'service_absorption', f: function (v) { return pct(v.sgp, v.tfe); },
             why: "A service share below the band means the location's recurring earnings depend less on the shop than they should." },
-          { id: 'parts_absorption', f: function (v) { return pct(v.pgp, v.opex); },
+          { id: 'parts_absorption', f: function (v) { return pct(v.pgp, v.tfe); },
             why: "A parts share below the band means the location's recurring earnings depend less on the parts counter than they should." }] }
     ] }
   ];
