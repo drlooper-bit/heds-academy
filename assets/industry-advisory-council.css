@@ -1,0 +1,46 @@
+/* HEDS Industry Advisory Council preview page. Uses the site colors from contact.html. */
+body.iac-page { max-width: 1100px; }
+.iac-page h2.iac-page-title { font-size: 1.5rem; margin-bottom: 10px; }
+.iac-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.iac-card { position: relative; background: #0e1f38; border: 1px solid var(--border-color); border-radius: var(--radius); padding: 18px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.iac-card:hover, .iac-card:focus-within { border-color: var(--accent-color); }
+.iac-avatar { display: inline-flex; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 50%; background: #203b60; overflow: hidden; margin-bottom: 6px; flex-shrink: 0; }
+.iac-avatar img, .iac-avatar svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.iac-initials { color: var(--fg); font-weight: 800; font-size: 1.6rem; }
+.iac-name { font-size: 1.05rem; color: var(--fg); margin: 0; }
+.iac-open { color: var(--fg); text-decoration: none; }
+.iac-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.iac-open:focus-visible { outline: none; }
+.iac-card:has(.iac-open:focus-visible) { outline: 3px solid var(--accent-color); outline-offset: 2px; }
+.iac-title { color: #cbd5e1; font-size: 0.92rem; }
+.iac-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 0.82rem; color: var(--muted); }
+.iac-tag { display: inline-block; color: var(--accent-color); border: 1px solid var(--accent-color); border-radius: 999px; padding: 1px 10px; font-weight: 700; }
+.iac-more { margin-top: 6px; color: var(--accent-color); font-weight: 700; font-size: 0.85rem; text-decoration: underline; }
+.iac-linkedin { position: relative; z-index: 1; color: var(--accent-color); font-size: 0.85rem; font-weight: 700; }
+.iac-card-linkedin { margin-top: 4px; }
+
+.iac-profiles .iac-profile { display: none; scroll-margin-top: 16px; }
+.iac-profiles .iac-profile:target { display: block; }
+.iac-profile:focus { outline: none; }
+.iac-profile-head { display: flex; gap: 18px; align-items: center; margin-bottom: 14px; }
+.iac-profile-head .iac-avatar { width: 110px; height: 110px; margin-bottom: 0; }
+.iac-profile-name { margin-bottom: 4px; }
+.iac-part { border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 12px; }
+.iac-part-title { color: var(--accent-color); font-size: 1.05rem; margin-bottom: 6px; }
+.iac-empty { color: var(--muted); font-size: 0.95rem; }
+.iac-list { margin: 4px 0 0 20px; color: #cbd5e1; }
+.iac-list a { color: var(--accent-color); }
+.iac-role { color: var(--muted); }
+.iac-back { display: inline-block; margin-top: 16px; color: var(--accent-color); font-weight: 700; font-size: 0.9rem; }
+
+.iac-cta .cta { display: inline-block; margin-top: 8px; background: var(--accent-color); color: #0e1f38; font-weight: 800; padding: 10px 18px; border-radius: var(--radius); text-decoration: none; }
+.iac-cta .cta:hover { background: #c89718; }
+.iac-cta .iac-phone { margin-top: 10px; color: #cbd5e1; }
+.iac-cta .iac-phone a { color: var(--accent-color); }
+
+@media (max-width: 899px) { .iac-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 639px) {
+  .iac-grid { grid-template-columns: 1fr; }
+  .iac-profile-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .iac-cta .cta { display: block; text-align: center; }
+}
