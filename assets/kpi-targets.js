@@ -11,13 +11,13 @@
   var T = {
     /* ---- Dealer: Service ---- */
     location_absorption: { name: 'Total Product Support Absorption', unit: '%',
-      text: 'The target is 85% to 100% or more of total fixed expenses.',
+      text: 'The target is 85% to 100% or more of all expenses (fixed plus variable).',
       rules: [{ op: 'lt', v: 85, grade: 'FAIL', label: 'Below 85%' }], otherwise: { grade: 'PASS' } },
     service_absorption: { name: 'Service Absorption', unit: '%',
-      text: 'The target is 30% to 40% of total fixed expenses.',
+      text: 'The target is 30% to 40% of all expenses (fixed plus variable).',
       rules: [{ op: 'lt', v: 30, grade: 'FAIL', label: 'Below 30%' }], otherwise: { grade: 'PASS' } },
     parts_absorption: { name: 'Parts Absorption', unit: '%',
-      text: 'The target is 40% to 50% of total fixed expenses.',
+      text: 'The target is 40% to 50% of all expenses (fixed plus variable).',
       rules: [{ op: 'lt', v: 40, grade: 'FAIL', label: 'Below 40%' }], otherwise: { grade: 'PASS' } },
     technician_recovery: { name: 'Technician Utilization', unit: '%', formula: 'Hours on work orders divided by paid payroll hours, times 100',
       text: '95% to 100%',

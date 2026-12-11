@@ -19,12 +19,12 @@
     dealer: [
       { name: 'Absorption', tiles: [
         { title: 'Total Product Support Absorption',
-          def: "Parts gross profit plus service gross profit plus rental gross profit, divided by total fixed expenses, times 100. Service and parts each show their share of the same fixed expenses. Rental gross profit counts toward the total only. Rental gross profit is rental revenue minus the direct cost of the rental fleet: depreciation, fleet maintenance and repair, and rental labor. The department floors are minimums, and the 85% Total Product Support pass is the location test.",
-          inputs: [I('sgp', 'Service gross profit', 245000, 0, 600000, 5000, '$'), I('pgp', 'Parts gross profit', 315000, 0, 600000, 5000, '$'), I('rgp', 'Rental gross profit (0 if none)', 105000, 0, 600000, 5000, '$'), I('tfe', 'Total fixed expenses', 700000, 50000, 1500000, 10000, '$')],
+          def: "Parts gross profit plus service gross profit plus rental gross profit, divided by all expenses (fixed plus variable), times 100. Service and parts each show their share of the same all-expense total. Rental gross profit counts toward the total only. Rental gross profit is rental revenue minus the direct cost of the rental fleet: depreciation, fleet maintenance and repair, and rental labor. All expenses means every expense of the location, fixed plus variable. The department floors are minimums, and the 85% Total Product Support pass is the location test.",
+          inputs: [I('sgp', 'Service gross profit', 245000, 0, 600000, 5000, '$'), I('pgp', 'Parts gross profit', 315000, 0, 600000, 5000, '$'), I('rgp', 'Rental gross profit (0 if none)', 105000, 0, 600000, 5000, '$'), I('tex', 'All expenses, fixed plus variable', 700000, 50000, 1500000, 10000, '$')],
           outputs: [
-            { kpi: 'location_absorption', f: function (v) { return pct(v.pgp + v.sgp + v.rgp, v.tfe); } },
-            { kpi: 'service_absorption', f: function (v) { return pct(v.sgp, v.tfe); } },
-            { kpi: 'parts_absorption', f: function (v) { return pct(v.pgp, v.tfe); } }] },
+            { kpi: 'location_absorption', f: function (v) { return pct(v.pgp + v.sgp + v.rgp, v.tex); } },
+            { kpi: 'service_absorption', f: function (v) { return pct(v.sgp, v.tex); } },
+            { kpi: 'parts_absorption', f: function (v) { return pct(v.pgp, v.tex); } }] },
       ] },
       { name: 'Service', tiles: [
         { title: 'Technician Utilization', def: 'Hours on work orders divided by paid payroll hours, times 100. Technician Utilization times Labor Efficiency equals hours sold divided by hours paid.',
