@@ -1012,8 +1012,8 @@ table {
             <tr><td>KPI 3: Parts Share of Dealership Gross Margin</td><td>25%-30%</td><td>25.0%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 4: Salary % of GP</td><td>&le; 30%</td><td>26.7%</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 5: Gross Turns</td><td>3-4x</td><td>3.6x</td><td><span class="metric-status status-pass">PASS</span></td></tr>
-            <tr><td>KPI 6: Stock Order Efficiency</td><td>&ge; 80%</td><td>75.0%</td><td><span class="metric-status status-warn">WARN</span></td></tr>
-            <tr><td>KPI 7: Obsolescence &amp; Excess</td><td>&lt; 5%</td><td>9.0%</td><td><span class="metric-status status-warn">WARN</span></td></tr>
+            <tr><td>KPI 6: Stock Order Percent</td><td>&ge; 80%</td><td>75.0%</td><td><span class="metric-status status-warn">WARN</span></td></tr>
+            <tr><td>KPI 7: Obsolete and Excess Stock</td><td>&lt; 5%</td><td>9.0%</td><td><span class="metric-status status-warn">WARN</span></td></tr>
             <tr><td>KPI 8: Parts-to-Labor Ratio</td><td>$1 : $1</td><td>$1.20 : $1</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 9: First-Time Fill Rate (stocking parts)</td><td>&ge; 90%</td><td>92.4% (counter 90.0%, service 94.7%)</td><td><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td>KPI 10: Days of Supply</td><td>Two measures. The blended average days of supply for the whole inventory, with 90 days or less as the HEDS starting point, and each part&#39;s own days of supply, judged by how fast that part moves.</td><td>101 days</td><td><span class="metric-status status-warn">WARN</span></td></tr>
@@ -1092,7 +1092,7 @@ table {
           <ul class="checklist cadence-list">
             <li><span>Gross Margin % for Week</span><span>Target 33-37%</span></li>
             <li><span>5-Day Rolling First-Time Fill Rate %</span><span>Target &ge; 90%</span></li>
-            <li><span>Stock Order Efficiency %</span><span>Target &ge; 80%</span></li>
+            <li><span>Stock Order Percent %</span><span>Target &ge; 80%</span></li>
             <li><span>Obsolescence Balance ($)</span><span>Target &lt; 5%</span></li>
             <li><span>Parts-to-Labor Ratio</span><span>Target $1:$1</span></li>
           </ul>
@@ -1126,13 +1126,13 @@ table {
           <p class="formula-note">3-4x is the sweet spot. Below 3x: too much stock (capital sleeping on shelves). Above 4x: generally too little stock (fill rate risk). Either side is a warning.</p>
         </div>
         <div class="formula-card">
-          <div class="example-badge">KPI 6: Stock Order Efficiency</div>
+          <div class="example-badge">KPI 6: Stock Order Percent</div>
           <div class="formula-expr">[ Stock Receipts / Total Receipts ] &times; 100</div>
           <div class="formula-result">$75K / $100K = 75.0% (Target: 80% or higher. This example grades WARN.)</div>
           <p class="formula-note">Stock orders are planned &amp; discounted. Every emergency order is a freight penalty.</p>
         </div>
         <div class="formula-card">
-          <div class="example-badge">KPI 7: Obsolescence &amp; Excess</div>
+          <div class="example-badge">KPI 7: Obsolete and Excess Stock</div>
           <div class="formula-expr">[ Dead Stock Value / Total Inv ] &times; 100</div>
           <div class="formula-result">$50K / $500K = 10.0% (Target: &lt;5%)</div>
           <p class="formula-note">Dead capital. Execute quarterly purge: RTV to vendor, markdown, or scrap.</p>
@@ -1141,7 +1141,7 @@ table {
           <div class="example-badge">KPI 8: Parts-to-Labor Ratio</div>
           <div class="formula-expr">Shop Parts $ / Total Work Order Labor $ (customer, warranty and internal)</div>
           <p class="formula-note">Work orders only (no counter sales). One dealer-wide ratio, not split by cat class.</p>
-          <div class="formula-result">$120K / $100K = $1.20:1 (Target: $1:$1, PASS $1.00 to $1.50)</div>
+          <div class="formula-result">$120K / $100K = $1.20:1 (Target: $1:$1. The PASS band of $1.00 to $1.50 is bot proposed.)</div>
           <p class="formula-note">Service shop partnership. The classic rule of thumb is $1 of parts sales for every $1 of labor sales on work orders, which supports profit in both departments. Below $1:1 indicates missed parts quotes or external buying. Well above $1:1, check that all labor is being billed.</p>
         </div>
         <div class="formula-card">
@@ -1276,7 +1276,7 @@ table {
     <div class="metric-box kpi-tile"><div class="kpi-label">05 Gross Turns</div><div class="metric-val" id="m5_res">3.6x</div><div id="m5_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: 3.0x to 4.0x</div><div class="kpi-desc" id="m5_note" style="color:var(--warning);"></div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">06 Stock Order</div><div class="metric-val" id="m6_res">75.0%</div><div id="m6_status" class="metric-status status-warn">WARN</div><div class="kpi-desc">Target: &ge; 80%</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">07 Obsolescence</div><div class="metric-val" id="m7_res">9.0%</div><div id="m7_status" class="metric-status status-warn">WARN</div><div class="kpi-desc">Target: &lt; 5% (WARN 5 to 10%, FAIL over 10%)</div></div>
-    <div class="metric-box kpi-tile"><div class="kpi-label">08 Parts/Labor (secondary)</div><div class="metric-val" id="m8_res">$1.20 : $1</div><div id="m8_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: $1:$1 (PASS $1.00 to $1.50)</div></div>
+    <div class="metric-box kpi-tile"><div class="kpi-label">08 Parts/Labor (secondary)</div><div class="metric-val" id="m8_res">$1.20 : $1</div><div id="m8_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: $1:$1 (PASS $1.00 to $1.50, bot proposed)</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">09 First-Time Fill Rate</div><div class="metric-val" id="m9_res">92.4%</div><div id="m9_status" class="metric-status status-pass">PASS</div><div class="kpi-desc" id="m9_views">Target &ge; 90%. Counter 90.0%, service 94.7% (lines filled from stock divided by lines requested)</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">10 Days of Supply (blended)</div><div class="metric-val" id="s_val_m10">101 days</div><div id="s_stat_m10"><span class="metric-status status-warn">WARN</span></div><div class="kpi-desc">Blended average for the whole inventory, plus each part&#39;s own days judged by its movement. 90 days or less blended is the HEDS starting point</div></div>
   </div>
@@ -1398,7 +1398,7 @@ table {
   <div id="dash_m6" class="tab-content">
     <div id="kpi-stock-order" class="grid-2">
       <div class="card">
-        <div class="card-title">Enter Your Numbers: Stock Order Efficiency</div>
+        <div class="card-title">Enter Your Numbers: Stock Order Percent</div>
         <div class="form-group"><label for="m6_stock_receipts">Stock Order Receipts ($)</label><input type="number" id="m6_stock_receipts" value="75000" oninput="calcAll()"></div>
         <div class="form-group"><label for="m6_total_receipts">Total Receipts ($)</label><input type="number" id="m6_total_receipts" value="100000" oninput="calcAll()"></div>
       </div>
@@ -1418,7 +1418,7 @@ table {
   <div id="dash_m7" class="tab-content">
     <div id="kpi-obsolete-excess" class="grid-2">
       <div class="card">
-        <div class="card-title">Enter Your Numbers: Obsolescence &amp; Excessive Stock</div>
+        <div class="card-title">Enter Your Numbers: Obsolete and Excess Stock</div>
         <div class="form-group"><label for="m7_obsolete">Obsolete + Excessive Stock Value ($)</label><input type="number" id="m7_obsolete" value="45000" oninput="calcAll()"></div>
         <div class="form-group"><label for="m7_total_inv">Total Inventory Value ($)</label><input type="number" id="m7_total_inv" value="500000" oninput="calcAll()"></div>
       </div>
@@ -1448,7 +1448,7 @@ table {
           <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">PARTS-TO-LABOR RATIO</div>
           <div class="metric-val" id="dash_m8_hero">$1.20 : $1</div>
           <div id="dash_m8_status" class="metric-status status-pass">PASS</div>
-          <div class="kpi-desc">Benchmark Target: $1.00 to $2.00 : $1</div>
+          <div class="kpi-desc">Target: $1 : $1. PASS $1.00 to $1.50, bot proposed.</div>
           <div class="kpi-desc">Work orders only (no counter sales). One dealer-wide ratio.</div>
         </div>
       </div>
@@ -1733,7 +1733,7 @@ table {
       }
     }
 
-    // KPI 4: parts salary target is 30% of parts gross profit or less (HEDS standard). WARN band up to 32% kept from the prior build.
+    // KPI 4: parts salary target is 30% of parts gross profit or less (HEDS standard). WARN band up to 32% is bot proposed.
     function calcMod4() {
       var salary = parseFloat(document.getElementById('m4_salary').value) || 0;
       var gp = parseFloat(document.getElementById('m4_gp').value) || 0;
@@ -1758,7 +1758,7 @@ table {
       calcMod10();
     }
 
-    // KPI 6: stock order target is 80% of receipts (HEDS standard). WARN floor of 65% kept from the prior build.
+    // KPI 6: stock order target is 80% of receipts (HEDS standard). WARN floor of 65% is bot proposed.
     function calcMod6() {
       var stock = parseFloat(document.getElementById('m6_stock_receipts').value) || 0;
       var total = parseFloat(document.getElementById('m6_total_receipts').value) || 0;
@@ -1786,7 +1786,7 @@ table {
       if (labor > 0) {
         var ratio = parts / labor;
         var ratioStr = '$' + ratio.toFixed(2) + ' : $1';
-        // Daniel, Oct 23 2026: target 1:1 on all work order labor. Bands are a HEDS choice: PASS 1.00-1.50, WARN 0.90-0.99 or 1.51-2.00, FAIL under 0.90 or over 2.00. Grades the displayed value.
+        // Daniel, Oct 23 2026: target 1:1 on all work order labor. Bands are bot proposed: PASS 1.00-1.50, WARN 0.90-0.99 or 1.51-2.00, FAIL under 0.90 or over 2.00. Grades the displayed value.
         ratio = Math.round(ratio * 100) / 100;
         var g;
         if (ratio >= 1.0 && ratio <= 1.5) g = 'PASS';
@@ -2129,7 +2129,7 @@ table {
     "question": "The parts department's share of the dealership is measured on gross margin. How is it calculated?",
     "options": [
       "(Parts Sales / Total Dealership Sales) × 100",
-      "(Parts Gross Margin / Total Dealership Gross Margin) × 100",
+      "(Parts Gross Profit / Total Dealership Gross Profit) × 100",
       "(Parts Inventory / Total Dealership Assets) × 100",
       "(Parts Cost / Parts Revenue) × 100"
     ]
@@ -2139,7 +2139,7 @@ table {
     "id": "q10",
     "module": "Module 1: Financials",
     "type": "calc",
-    "question": "Your parts gross margin is $150,000 and total dealership gross margin is $600,000. What is the parts share of dealership gross margin?",
+    "question": "Your parts gross profit is $150,000 and total dealership gross profit is $600,000. What is the parts share of dealership gross margin?",
     "options": [
       "20.0%",
       "25.0%",
@@ -2152,7 +2152,7 @@ table {
     "id": "q11",
     "module": "Module 1: Financials",
     "type": "scenario",
-    "question": "Your parts department generates $90,000 in monthly gross margin. Your dealership total gross margin is $300,000. The dealer principal says parts should be contributing more. What is your current share and what does the HEDS standard say it should be?",
+    "question": "Your parts department generates $90,000 in monthly gross profit. Your dealership total gross profit is $300,000. The dealer principal says parts should be contributing more. What is your current share and what does the HEDS standard say it should be?",
     "options": [
       "Parts is 30% of total dealership gross margin, above the 25-30% target range. No action needed.",
       "Parts is 20% of total dealership gross margin, below the 25-30% target. You need to grow parts gross margin.",
@@ -2401,10 +2401,10 @@ table {
     "type": "scenario",
     "question": "Your purchasing report shows $60,000 in stock order receipts and $40,000 in emergency and special order receipts this month. Your dealer principal asks what this means. What do you tell them?",
     "options": [
-      "Stock order efficiency is 150%: you ordered more stock than emergencies, which is good.",
-      "Stock order efficiency is 40%: most of your parts are coming from emergencies, which is acceptable.",
-      "Stock order efficiency is 60%: below the 80% target. Your stocking plan is not matching actual demand, and you are over-relying on emergency orders.",
-      "Stock order efficiency is 60%: this is above the 80% target and performing well."
+      "Stock Order Percent is 150%: you ordered more stock than emergencies, which is good.",
+      "Stock Order Percent is 40%: most of your parts are coming from emergencies, which is acceptable.",
+      "Stock Order Percent is 60%: below the 80% target. Your stocking plan is not matching actual demand, and you are over-relying on emergency orders.",
+      "Stock Order Percent is 60%: this is above the 80% target and performing well."
     ]
   
 },
@@ -2412,7 +2412,7 @@ table {
     "id": "q31",
     "module": "Module 5: Inventory Discipline",
     "type": "calc",
-    "question": "Your stock order receipts are $75,000 and total receipts are $100,000. What is your Stock Order Efficiency %?",
+    "question": "Your stock order receipts are $75,000 and total receipts are $100,000. What is your Stock Order Percent %?",
     "options": [
       "65.0%",
       "70.0%",
@@ -2425,7 +2425,7 @@ table {
     "id": "q32",
     "module": "Module 5: Inventory Discipline",
     "type": "mc",
-    "question": "What does a Stock Order Efficiency below 65% indicate?",
+    "question": "What does a Stock Order Percent below 65% indicate?",
     "options": [
       "The purchasing process is reactive, too many emergency and special orders instead of planned stock orders.",
       "The department is efficiently managing its supply chain.",
@@ -2438,12 +2438,12 @@ table {
     "id": "q33",
     "module": "Module 5: Inventory Discipline",
     "type": "scenario",
-    "question": "You pull your inventory aging report and find $50,000 in obsolete parts (over 365 days) and $25,000 in excessive stock (on-hand exceeding max by 50%+). Your total inventory is $500,000. The controller asks what the obsolescence percentage is and whether it is acceptable.",
+    "question": "You pull your inventory aging report and find $50,000 in obsolete parts (over 365 days) and $25,000 in excessive stock (on-hand exceeding max by 50%+). Your total inventory is $500,000. The controller asks what the Obsolete and Excess Stock percentage is and whether it is acceptable.",
     "options": [
-      "Obsolescence is 20%: this is acceptable for heavy equipment because parts have longer lifecycles.",
-      "Obsolescence is 15%: over 10%, so it fails the under-5% target. You need to initiate a purge: RTV, markdown, or scrap.",
-      "Obsolescence is 10%: within tolerance. No action needed.",
-      "Obsolescence is 5%: the department is managing inventory well."
+      "Obsolete and Excess Stock is 20%: this is acceptable for heavy equipment because parts have longer lifecycles.",
+      "Obsolete and Excess Stock is 15%: over 10%, so it fails the under-5% target. You need to initiate a purge: RTV, markdown, or scrap.",
+      "Obsolete and Excess Stock is 10%: within tolerance. No action needed.",
+      "Obsolete and Excess Stock is 5%: the department is managing inventory well."
     ]
   
 },
@@ -2451,7 +2451,7 @@ table {
     "id": "q34",
     "module": "Module 5: Inventory Discipline",
     "type": "calc",
-    "question": "Your obsolete and excessive stock is $50,000 and your total inventory is $500,000. What is your Obsolescence %?",
+    "question": "Your obsolete and excessive stock is $50,000 and your total inventory is $500,000. What is your Obsolete and Excess Stock %?",
     "options": [
       "5.0%",
       "10.0%",
@@ -2464,7 +2464,7 @@ table {
     "id": "q35",
     "module": "Module 5: Inventory Discipline",
     "type": "mc",
-    "question": "What is the target for Obsolescence and Excessive Stock as a percentage of total inventory?",
+    "question": "What is the target for Obsolete and Excess Stock as a percentage of total inventory?",
     "options": [
       "<10%",
       "<5%",
@@ -2519,7 +2519,7 @@ table {
     "question": "A customer calls asking for a hydraulic filter. Your counter person checks the system and says it is not in stock, they will need to special order it, which will take 5 days. The customer says they will buy it from a competitor instead. What metric does this situation impact and what should you do?",
     "options": [
       "This is an obsolescence issue, you should reduce the stocking level to avoid future dead stock.",
-      "This is a stock order efficiency issue, you should order more stock from the vendor.",
+      "This is a stock order percent issue, you should order more stock from the vendor.",
       "This is a gross margin issue, you should increase the price to compensate for the lost sale.",
       "This is a fill rate miss, the percentage of parts requests filled from stock on the first request fell to zero for this SKU. You should adjust the min/max upward to stock this filter going forward."
     ]

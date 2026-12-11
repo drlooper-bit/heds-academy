@@ -950,7 +950,7 @@ table {
         <div class="curr-section-h3">Standard</div>
         <ul style="padding-left: 20px;">
           <li>The Total Product Support Absorption target is 85% to 100% or more. That is parts gross profit plus service gross profit plus rental gross profit, divided by total fixed expenses, times 100.</li>
-          <li>Service Absorption is service gross profit divided by total fixed expenses. The target is 30% to 40%. Technician efficiency, effective labor rate, labor recovery and WIP control move it.</li>
+          <li>Service Absorption is service gross profit divided by total fixed expenses. The target is 30% to 40%. Technician efficiency, effective labor rate, technician utilization and WIP control move it.</li>
           <li>Parts Absorption is parts gross profit divided by total fixed expenses. The target is 40% to 50%.</li>
           <li><strong>Service Labor Gross Margin Target:</strong> <strong>75% to 80%</strong> gross margin on total billable labor sales.</li>
         </ul>
@@ -1055,7 +1055,7 @@ table {
             </div>
           </li>
           <li style="margin-bottom:16px;">
-            <strong>Rental Gross Profit:</strong> Rental Department Monthly GP = <strong>$105,000 GP</strong> <em>(Example figure)</em>. Rental gross profit counts toward the Total Product Support total only.
+            <strong>Rental Gross Profit:</strong> Rental Department Monthly GP = <strong>$105,000 GP</strong> <em>(Example figure)</em>. Rental gross profit is rental revenue minus depreciation, fleet maintenance and repair, and rental labor. It counts toward the Total Product Support total only.
           </li>
           <li style="margin-bottom:16px;">
             <strong>Total Product Support Gross Profit:</strong> $245,000 (Service) + $315,000 (Parts) + $105,000 (Rental) = <strong>$665,000 Total GP</strong>.
@@ -1116,7 +1116,7 @@ table {
                 <li>Sales Allocation <em>(Portion of shared corporate/facility expenses assigned to branch)</em></li>
                 <li>IT &amp; Technology <em>(Network infrastructure, dealer management systems, CRM subscriptions)</em></li>
                 <li>Utilities <em>(Electricity, water, internet)</em></li>
-                <li>Other fixed expenses <em>(every other fixed expense line)</em></li>
+                <li>Other fixed expenses <em>(insurance, property taxes and any other cost that stays the same when sales move)</em></li>
                 <li>Total Fixed Expenses: <strong style="color:var(--warning);">$700,000</strong></li>
               </ul>
               
@@ -1169,10 +1169,8 @@ table {
                 <div class="spec-box" style="background:rgba(34, 197, 94, 0.08); border-left-color:var(--success); margin:0;">
                   <div class="spec-title" style="color:var(--success);">What Absorption Measures</div>
                   <ul style="padding-left:16px; font-size:0.85rem; line-height:1.6;">
-                    <li><strong>Financial Resilience (Bulletproofing):</strong> Total Product Support Absorption of 100% or more means the dealership covers its fixed expenses. It does not have to sell a single piece of new or used equipment. If the economy crashes and sales drop to zero, the branch can still pay rent, keep the lights on, and make payroll purely on aftermarket operations.</li>
                     <li><strong>Sales Profit Velocity:</strong> As Total Product Support Absorption moves toward 100%, financial pressure on Sales eases. At 100% or more, every dollar of whole goods gross profit drops to the bottom line, minus variable sales commissions.</li>
-                    <li><strong>True Fixed Operations Performance:</strong> Proves the combined strength of Parts, Service and Rental. The Total Product Support target is 85% to 100% or more. Service should cover 30% to 40% of total fixed expenses, and parts 40% to 50%.</li>
-                    <li><strong>Business Valuation:</strong> Dealerships with an absorption rate consistently over 100% are highly valued in the industry because they represent low-risk, cash-flowing businesses capable of surviving market downturns.</li>
+                    <li><strong>True Fixed Operations Performance:</strong> Proves the combined strength of Parts, Service and Rental. The Total Product Support target is 85% to 100% or more. Service should cover 30% to 40% of total fixed expenses, and parts 40% to 50%. The department floors are minimums. The 85% Total Product Support pass is the test for the location.</li>
                   </ul>
                 </div>
 
@@ -1182,7 +1180,7 @@ table {
                     <li><strong>Front-End Sales Performance:</strong> Tells you absolutely nothing about how many machines the dealership is selling, market share, or whole goods sales margins.</li>
                     <li><strong>Internal Departmental Equity:</strong> A combined 95.0% rate is strong, but does not reveal who is doing the heavy lifting. Service could be at peak efficiency while Parts is struggling, or vice versa. Individual departmental GPs must still be managed.</li>
                     <li><strong>Cost of Goods Sold:</strong> Parts cost and direct tech labor are already taken out in the gross profit numerator; they are not part of the fixed expense denominator.</li>
-                    <li><strong>Total Branch Net Profit:</strong> Absorption of 100% or more means product support covers its fixed expenses. Final branch net profit still depends on whether Sales generates positive margins or loses money on bad trades/heavy discounting.</li>
+                    <li><strong>Total Branch Net Profit:</strong> Final branch net profit still depends on whether Sales generates positive margins or loses money on bad trades/heavy discounting.</li>
                   </ul>
                 </div>
               </div>
@@ -1473,9 +1471,10 @@ table {
       <div class="floor-rule">
         <div class="floor-rule-title">HEDS Labor Measures (Same for Dealer and Rental)</div>
         <ul style="padding-left:20px; margin-top:6px; line-height:1.8;">
-          <li id="kpi-technician-recovery"><strong>Labor Recovery %</strong> = hours on work orders divided by paid payroll hours, times 100. Target 95% to 100%.</li>
-          <li id="kpi-labor-utilization"><strong>Labor Utilization %</strong> = hours invoiced on work orders divided by hours on work orders, times 100. Target 100% to 110%. Above 110% passes. 85% or below is a red flag.</li>
-          <li><strong>Both:</strong> red flag at 85% or below (at that point the shop is not making money, it is losing money). Labor Utilization above 110% passes. Labor Recovery above 100%: WARN, check the time coding.</li>
+          <li id="kpi-technician-recovery"><strong>Technician Utilization %</strong> = hours on work orders divided by paid payroll hours, times 100. Target 95% to 100%.</li>
+          <li id="kpi-labor-utilization"><strong>Labor Efficiency %</strong> = hours invoiced on work orders divided by hours on work orders, times 100. Target 100% to 110%. Above 110% passes. 85% or below is a red flag.</li>
+          <li><strong>Both:</strong> red flag at 85% or below (at that point the shop is not making money, it is losing money). Labor Efficiency above 110% passes. Technician Utilization above 100%: WARN, check the time coding.</li>
+          <li>Technician Utilization times Labor Efficiency equals hours sold divided by hours paid, which many dealers call recovery.</li>
         </ul>
         HEDS uses only these two labor measures and has no separate measure beyond them. Technician Efficiency (shop and road, above) is a job-time measure and stay as they are.
       </div>
@@ -1781,7 +1780,7 @@ table {
             <tbody>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Gross Margin &lt; 75%</td><td style="padding:8px;">Invoice write-downs, unbilled diagnostic time</td><td style="padding:8px;">Enforce flat-rate estimating, bill all diagnostics, manager sign-off on write-downs</td><td style="padding:8px; color:var(--danger);">$[Your number]</td></tr>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Total absorption below 85%</td><td style="padding:8px;">Low parts, service and rental GP combined against total fixed expenses</td><td style="padding:8px;">Fix margin leaks in service and parts, and check that service covers 30% to 40% and parts 40% to 50%</td><td style="padding:8px; color:var(--danger);">$[Your number]</td></tr>
-              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Recovery &le; 85% (red flag)</td><td style="padding:8px;">Technicians idle, no dispatch, waiting on parts</td><td style="padding:8px;">Multi-job queue rule, parts staging before teardown, dispatch matching</td><td style="padding:8px; color:var(--danger);">$[Your number]</td></tr>
+              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Technician Utilization &le; 85% (red flag)</td><td style="padding:8px;">Technicians idle, no dispatch, waiting on parts</td><td style="padding:8px;">Multi-job queue rule, parts staging before teardown, dispatch matching</td><td style="padding:8px; color:var(--danger);">$[Your number]</td></tr>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Efficiency &lt; 110%</td><td style="padding:8px;">Wrong technician on complex job, bad flat-rate quote</td><td style="padding:8px;">Skill-to-job matching, quote review before dispatch</td><td style="padding:8px; color:var(--danger);">$[Your number]</td></tr>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">ELR &gt; 5% below posted (Effective Labor Rate % below 95%)</td><td style="padding:8px;">Unauthorized discounts, rework not billed</td><td style="padding:8px;">Stop unauthorized discounting, bill all rework, bill diagnostic time</td><td style="padding:8px; color:var(--danger);">$[Your number]</td></tr>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">WOs not invoiced within 48 hrs of last labor</td><td style="padding:8px;">Completed WOs sitting with no owner, no invoice</td><td style="padding:8px;">Daily WIP standup, weekly WIP review, close and invoice every WO within 48 hours of last labor</td><td style="padding:8px; color:var(--danger);">$[Your number]</td></tr>
@@ -2615,7 +2614,7 @@ table {
           <label for="m3_field_clocked">Your Field Tech Clocked On-Job Hours</label>
           <input type="number" id="m3_field_clocked" value="195" placeholder="Enter field clocked hrs" oninput="calcMod3()">
         </div>
-        <div class="card-title" style="margin-top:18px;">Enter Your Branch Numbers: Labor Recovery and Labor Utilization</div>
+        <div class="card-title" style="margin-top:18px;">Enter Your Branch Numbers: Technician Utilization and Labor Efficiency</div>
         <div class="form-group">
           <label for="m3_wo_hours">Your Hours on Work Orders</label>
           <input type="number" id="m3_wo_hours" value="960" placeholder="Enter hours on work orders" oninput="calcMod3()">
@@ -2634,13 +2633,13 @@ table {
         <div class="card">
           <div class="card-title">Your Labor Benchmarks</div>
           <div class="metric-box">
-            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">YOUR LABOR RECOVERY %</div>
+            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">YOUR TECHNICIAN UTILIZATION %</div>
             <div class="metric-val" id="m3_res_rec">96.0%</div>
             <div id="m3_status_rec" class="metric-status status-pass">PASS</div>
             <div style="font-size:0.75rem; color:var(--muted); margin-top:6px;">Target: 95% to 100%. Red flag at 85% or below. Above 100%: check the time coding.</div>
           </div>
           <div class="metric-box">
-            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">YOUR LABOR UTILIZATION %</div>
+            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">YOUR LABOR EFFICIENCY %</div>
             <div class="metric-val" id="m3_res_util">107.3%</div>
             <div id="m3_status_util" class="metric-status status-pass">PASS</div>
             <div style="font-size:0.75rem; color:var(--muted); margin-top:6px;">Target 100% to 110%. Above 110% passes. 85% or below is a red flag.</div>
@@ -2849,13 +2848,13 @@ table {
           <tbody>
             <tr><td colspan="4" style="padding:12px 10px 6px 10px; font-weight:800; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--accent-color); border-bottom:2px solid var(--border-color);">Core KPIs (8)</td></tr>
             <tr style="border-bottom:1px solid var(--border-color);">
-              <td style="padding:10px; font-weight:600;">Labor Recovery</td>
+              <td style="padding:10px; font-weight:600;">Technician Utilization</td>
               <td style="padding:10px;" id="s_val_rec">96.0%</td>
               <td style="padding:10px;">95% to 100% (red flag at 85% or below)</td>
               <td style="padding:10px;" id="s_stat_rec"><span class="metric-status status-pass">PASS</span></td>
             </tr>
             <tr style="border-bottom:1px solid var(--border-color);">
-              <td style="padding:10px; font-weight:600;">Labor Utilization</td>
+              <td style="padding:10px; font-weight:600;">Labor Efficiency</td>
               <td style="padding:10px;" id="s_val_util">107.3%</td>
               <td style="padding:10px;">100% to 110%. Above 110% passes. 85% or below is a red flag.</td>
               <td style="padding:10px;" id="s_stat_util"><span class="metric-status status-pass">PASS</span></td>
@@ -3835,7 +3834,7 @@ function switchMainSection(secId, btnEl) {
     "question": "What is a shop labor capacity stress flag in a morning standup agenda?",
     "options": [
       "A flag that shows when parts inventory is too low for the week's scheduled jobs.",
-      "A flag that shows when the 2-week labor forecast has scheduled work order hours exceeding available technician hours by more than 15%.",
+      "A flag that shows when the 2-week labor forecast has scheduled work order hours exceeding available technician hours by 15% or more.",
       "A flag that shows when the shop has too many technicians for the current workload.",
       "A flag that shows when customer satisfaction scores are trending downward."
     ]

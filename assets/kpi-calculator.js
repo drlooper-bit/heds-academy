@@ -19,7 +19,7 @@
     dealer: [
       { name: 'Absorption', tiles: [
         { title: 'Total Product Support Absorption',
-          def: "Parts gross profit plus service gross profit plus rental gross profit, divided by total fixed expenses, times 100. Service and parts each show their share of the same fixed expenses. Rental gross profit counts toward the total only.",
+          def: "Parts gross profit plus service gross profit plus rental gross profit, divided by total fixed expenses, times 100. Service and parts each show their share of the same fixed expenses. Rental gross profit counts toward the total only. Rental gross profit is rental revenue minus the direct cost of the rental fleet: depreciation, fleet maintenance and repair, and rental labor. The department floors are minimums, and the 85% Total Product Support pass is the location test.",
           inputs: [I('sgp', 'Service gross profit', 245000, 0, 600000, 5000, '$'), I('pgp', 'Parts gross profit', 315000, 0, 600000, 5000, '$'), I('rgp', 'Rental gross profit (0 if none)', 105000, 0, 600000, 5000, '$'), I('tfe', 'Total fixed expenses', 700000, 50000, 1500000, 10000, '$')],
           outputs: [
             { kpi: 'location_absorption', f: function (v) { return pct(v.pgp + v.sgp + v.rgp, v.tfe); } },
@@ -27,9 +27,9 @@
             { kpi: 'parts_absorption', f: function (v) { return pct(v.pgp, v.tfe); } }] },
       ] },
       { name: 'Service', tiles: [
-        { title: 'Labor Recovery', def: 'Hours on work orders divided by paid payroll hours, times 100.',
+        { title: 'Technician Utilization', def: 'Hours on work orders divided by paid payroll hours, times 100. Technician Utilization times Labor Efficiency equals hours sold divided by hours paid.',
           inputs: [I('wo', 'Hours on work orders', 820, 10, 2200, 10, 'hours'), I('paid', 'Paid payroll hours', 1000, 100, 2000, 10, 'hours')], outputs: ratio('technician_recovery', 'wo', 'paid') },
-        { title: 'Labor Utilization', def: 'Hours invoiced on work orders divided by hours on work orders, times 100.',
+        { title: 'Labor Efficiency', def: 'Hours invoiced on work orders divided by hours on work orders, times 100.',
           inputs: [I('inv', 'Hours invoiced on work orders', 680, 0, 2200, 10, 'hours'), I('wo', 'Hours on work orders', 820, 10, 2200, 10, 'hours')], outputs: ratio('labor_utilization', 'inv', 'wo') },
         { title: 'Technician Efficiency', def: 'Shop: flat rate or estimated time divided by actual job time, times 100. This calculator grades the shop number. The road target is 80% to 110%.',
           inputs: [I('est', 'Flat rate or estimated time', 9, 1, 30, 0.1, 'hours'), I('act', 'Actual job time', 10, 1, 30, 0.1, 'hours')], outputs: ratio('shop_efficiency', 'est', 'act') },
@@ -42,7 +42,7 @@
         { title: 'Effective Labor Rate', def: 'Effective labor rate on customer-billed work divided by posted labor rate, times 100. Effective labor rate is customer-billed labor sales divided by customer-billed hours. Only the service manager approves labor discounts. Internal and warranty labor have their own rates and are not counted as discounts from the posted rate.',
           inputs: [I('cbs', 'Customer-billed labor sales', 100000, 1000, 400000, 1000, '$'), I('cbh', 'Customer-billed hours', 680, 10, 2200, 10, 'hours'), I('posted', 'Example dealer posted labor rate', 160, 25, 300, 1, '$/hour')],
           outputs: [{ kpi: 'effective_labor_rate', f: function (v) { return pct(v.cbs / Math.max(v.cbh, 1), v.posted); } }] },
-        { title: 'First-Time Fix Rate', def: 'Repairs fixed on the first attempt divided by completed repairs, times 100.',
+        { title: 'First-Time Fix Rate', def: 'Repairs fixed on the first attempt divided by completed repairs, times 100. A repeat return for the same complaint counts as not fixed the first time.',
           inputs: [I('fx', 'Repairs fixed on the first attempt', 78, 0, 300, 1, 'repairs'), I('rp', 'Completed repairs', 100, 1, 300, 1, 'repairs')], outputs: ratio('first_time_fix_rate', 'fx', 'rp') }
       ] },
       { name: 'Parts', tiles: [
@@ -66,14 +66,14 @@
     ],
     rental: [
       { name: 'Rental', tiles: [
-        { title: 'Time Utilization', def: 'Days on rent divided by available rentable days, times 100.',
+        { title: 'Time Utilization', def: 'Days on rent divided by available rentable days, times 100. This is the HEDS unit-weighted view. The ARA weights days on rent by OEC over total days in the period.',
           inputs: [I('on', 'Days on rent', 2100, 0, 15000, 50, 'days'), I('av', 'Available rentable days', 3000, 100, 15000, 100, 'days')], outputs: ratio('time_utilization', 'on', 'av') },
         { title: 'Dollar Utilization', def: 'Annual rental revenue divided by total original equipment cost (OEC), times 100.',
           inputs: [I('rev', 'Annual rental revenue', 2700000, 0, 10000000, 50000, '$'), I('oec', 'Fleet OEC', 4800000, 100000, 20000000, 100000, '$')], outputs: ratio('dollar_utilization', 'rev', 'oec') },
         { title: 'Maintenance Cost as a Percent of OEC', def: 'Annual maintenance cost, with technician labor left out, divided by fleet OEC, times 100.',
           inputs: [I('mc', 'Annual maintenance cost, no technician labor', 420000, 0, 2000000, 10000, '$'), I('oec2', 'Fleet OEC', 4800000, 100000, 20000000, 100000, '$')], outputs: ratio('maintenance_cost_oec', 'mc', 'oec2') },
-        { title: 'EBITDA Margin', def: 'EBITDA divided by total rental revenue, times 100.',
-          inputs: [I('eb', 'EBITDA', 700000, -500000, 4000000, 10000, '$'), I('rr', 'Total rental revenue', 2700000, 10000, 10000000, 50000, '$')], outputs: ratio('ebitda_margin', 'eb', 'rr') },
+        { title: 'EBITDA Margin', def: 'EBITDA divided by total revenue, times 100. Total revenue includes rental revenue and equipment sales, the same basis the national chains report.',
+          inputs: [I('eb', 'EBITDA', 700000, -500000, 4000000, 10000, '$'), I('rr', 'Total revenue', 2700000, 10000, 10000000, 50000, '$')], outputs: ratio('ebitda_margin', 'eb', 'rr') },
         { title: 'Customer Churn (quarterly)', def: 'Customers lost this quarter divided by active customers last quarter, times 100.',
           inputs: [I('lost', 'Customers lost this quarter', 6, 0, 100, 1, 'customers'), I('act', 'Active customers last quarter', 80, 1, 400, 1, 'customers')], outputs: ratio('customer_churn', 'lost', 'act') },
         { title: 'Fleet Downtime', def: 'Down days divided by days available for rent, times 100. Downtime lost revenue is downtime revenue times the cat class time utilization.',
@@ -86,11 +86,11 @@
           inputs: [I('au', 'Available units in the class', 12, 0, 200, 1, 'units'), I('rq', 'Active rental requests for the class', 12, 1, 200, 1, 'requests')], outputs: [{ kpi: 'equipment_to_orders', f: function (v) { return v.au / Math.max(v.rq, 1); } }] }
       ] },
       { name: 'Rental Service', tiles: [
-        { title: 'Off Rent to Rent-Ready', def: 'Hours from off rent into service to the rent-ready line, or to a failed inspection.',
-          inputs: [I('hrs', 'Average hours, off rent to rent-ready', 36, 1, 200, 1, 'hours')], outputs: [{ kpi: 'rent_ready_turnaround', f: function (v) { return v.hrs; } }] },
-        { title: 'Labor Recovery', def: 'Hours on work orders divided by paid payroll hours, times 100.',
+        { title: 'Off Rent to Rent-Ready', def: 'Hours from physical return of the machine to the rent-ready line, or to a failed inspection.',
+          inputs: [I('hrs', 'Average hours, physical return to rent-ready', 36, 1, 200, 1, 'hours')], outputs: [{ kpi: 'rent_ready_turnaround', f: function (v) { return v.hrs; } }] },
+        { title: 'Technician Utilization', def: 'Hours on work orders divided by paid payroll hours, times 100. Technician Utilization times Labor Efficiency equals hours sold divided by hours paid.',
           inputs: [I('wo', 'Hours on work orders', 870, 10, 2200, 10, 'hours'), I('paid', 'Paid payroll hours', 1000, 100, 2000, 10, 'hours')], outputs: ratio('rs_technician_recovery', 'wo', 'paid') },
-        { title: 'Labor Utilization', def: 'Hours invoiced on work orders divided by hours on work orders, times 100.',
+        { title: 'Labor Efficiency', def: 'Hours invoiced on work orders divided by hours on work orders, times 100.',
           inputs: [I('inv', 'Hours invoiced on work orders', 780, 0, 2200, 10, 'hours'), I('wo2', 'Hours on work orders', 870, 10, 2200, 10, 'hours')], outputs: ratio('rs_labor_utilization', 'inv', 'wo2') },
         { title: 'Maintenance Cost as a Percent of OEC', def: 'Annual maintenance cost, with technician labor left out, divided by fleet OEC, times 100.',
           inputs: [I('mc', 'Annual maintenance cost, no technician labor', 420000, 0, 2000000, 10000, '$'), I('oec', 'Fleet OEC', 4800000, 100000, 20000000, 100000, '$')], outputs: ratio('maintenance_cost_oec', 'mc', 'oec') },

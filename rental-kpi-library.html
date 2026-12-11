@@ -72,26 +72,27 @@
   <div class="tbl-wrap"><table class="kpi" data-tier="core">
     <thead><tr><th>KPI</th><th>Formula</th><th>HEDS Target</th></tr></thead>
     <tbody>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-time-utilization">Time Utilization</a></td><td>Days on rent divided by available rentable days, times 100</td><td>65% to 75% passes.</td></tr>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-dollar-utilization">Dollar Utilization</a></td><td>Annual rental revenue divided by total original equipment cost (OEC), times 100</td><td>55% or more passes.</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-time-utilization">Time Utilization</a></td><td>Days on rent divided by available rentable days, times 100</td><td>65% to 75% passes. WARN at 55% to 64% or above 75%, and FAIL above 85%, are bot proposed.</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-dollar-utilization">Dollar Utilization</a></td><td>Annual rental revenue divided by total original equipment cost (OEC), times 100</td><td>55% or more passes. The WARN band of 50% to 54% is bot proposed.</td></tr>
       <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-maintenance-cost-oec">Maintenance Cost as a Percent of OEC</a></td><td>Annual maintenance cost, with technician labor left out, divided by fleet OEC, times 100</td><td>8% to 10% of OEC. Above 10% is a WARN.</td></tr>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-ebitda-margin">EBITDA Margin</a></td><td>EBITDA divided by total rental revenue, times 100</td><td>National chains pass at 41% to 48% of revenue: United Rentals 47.6% (Q3 2026), Herc 44.2% (Q3 2026), Sunbelt 41.9% (fiscal year ended April 2026). Regional, smaller independent and single location operators run below the national chains, in that order, and have no pass or fail grade.</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-ebitda-margin">EBITDA Margin</a></td><td>EBITDA divided by total revenue, times 100. Total revenue includes rental revenue and equipment sales.</td><td>EBITDA divided by total revenue. National chains pass at 41% to 48% of total revenue: United Rentals 47.6% (Q3 2026), Herc 44.2% (Q3 2026), Sunbelt 41.9% (fiscal year ended April 2026). Regional, smaller independent and single location operators run below the national chains, in that order, and have no pass or fail grade.</td></tr>
       <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-rate-realization">Rate Realization</a></td><td>Actual invoiced rate divided by rack rate, times 100</td><td>90% or more passes.</td></tr>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-equipment-to-orders">Equipment to Orders Ratio</a></td><td>Available units in a class divided by active rental requests for that class</td><td>0.9 to 1.2 passes.</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-equipment-to-orders">Equipment to Orders Ratio</a></td><td>Available units in a class divided by active rental requests for that class</td><td>0.9 to 1.2 passes. The WARN and FAIL bands outside that range are bot proposed.</td></tr>
       <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-equipment-downtime">Fleet Downtime</a></td><td>Down days divided by days available for rent, times 100. Downtime lost revenue is downtime revenue times the cat class time utilization.</td><td>Under 8% passes.</td></tr>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-damage-recovery">Damage Recovery Rate</a></td><td>Customer damage collected divided by total cost of customer damage repairs, times 100</td><td>85% or more passes.</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-damage-recovery">Damage Recovery Rate</a></td><td>Customer damage collected divided by total cost of customer damage repairs, times 100</td><td>85% or more passes. The WARN band of 70% to 84% is bot proposed.</td></tr>
     </tbody>
   </table></div>
+  <p class="note">Time Utilization here is the HEDS unit-weighted view, with overhaul days taken out of available days. The ARA weights days on rent by OEC and divides by total days in the period. Both are shown on the dashboard.</p>
   <h4 class="tier-h tier-sec">Secondary measures (5)</h4>
   <p class="note">These stay in the library with their definitions. They are read as needed and are not on the core scorecard.</p>
   <div class="tbl-wrap"><table class="kpi" data-tier="secondary">
     <thead><tr><th>KPI</th><th>Formula</th><th>HEDS Target</th></tr></thead>
     <tbody>
       <tr><td class="kn"><a href="rental-manager-dashboard.html#kpi-customer-churn">Customer Churn (quarterly)</a></td><td>Customers lost this quarter divided by active customers last quarter, times 100</td><td>Under 10% passes.</td></tr>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#sec_dashboard">Quote to Conversion</a></td><td>Quotes won divided by total quotes sent, times 100</td><td>60% or more quote-to-conversion rate.</td></tr>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#sec_dashboard">Freight Recovery</a></td><td>Freight charged to the customer divided by total freight cost, times 100</td><td>80% or more of total freight cost recovered.</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#sec_dashboard">Quote to Conversion</a></td><td>Quotes won divided by total quotes sent, times 100</td><td>60% or more quote-to-conversion rate. The WARN band of 45% to 59% is bot proposed.</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#sec_dashboard">Freight Recovery</a></td><td>Freight charged to the customer divided by total freight cost, times 100</td><td>80% or more of total freight cost recovered. The WARN band of 60% to 79% is bot proposed.</td></tr>
       <tr><td class="kn"><a href="rental-manager-dashboard.html#sec_dashboard">Transport Cost per Move</a></td><td>Total freight cost divided by the number of moves</td><td>Target set with your team.</td></tr>
-      <tr><td class="kn"><a href="rental-manager-dashboard.html#sec_dashboard">Net Contribution per Unit</a></td><td>Revenue per unit minus cost per unit, by class</td><td>Positive net contribution per unit (class is profitable).</td></tr>
+      <tr><td class="kn"><a href="rental-manager-dashboard.html#sec_dashboard">Net Contribution per Unit</a></td><td>Revenue per unit minus cost per unit, by class</td><td>More than $5,000 per unit passes. $0 to $5,000 warns, and below $0 fails. The $5,000 line is bot proposed.</td></tr>
     </tbody>
   </table></div>
   <a class="open" href="rental-manager-dashboard.html#sec_dashboard">Open the Rental Dashboard</a>
@@ -116,14 +117,14 @@
   <div class="tbl-wrap"><table class="kpi" data-tier="core">
     <thead><tr><th>KPI</th><th>Formula</th><th>HEDS Target</th></tr></thead>
     <tbody>
-      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-off-rent-to-rent-ready">Off Rent to Rent-Ready</a></td><td>Hours from off rent into service to the rent-ready line, or to a failed inspection</td><td>48 hours or less passes.</td></tr>
-      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-technician-recovery">Labor Recovery</a></td><td>Hours on work orders divided by paid payroll hours, times 100</td><td>95% to 100%</td></tr>
-      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-labor-utilization">Labor Utilization</a></td><td>Hours invoiced on work orders divided by hours on work orders, times 100</td><td>100% to 110%. Above 110% passes. 85% or below is a red flag.</td></tr>
+      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-off-rent-to-rent-ready">Off Rent to Rent-Ready</a></td><td>Hours from physical return of the machine to the rent-ready line, or to a failed inspection</td><td>48 hours or less passes.</td></tr>
+      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-technician-recovery">Technician Utilization</a></td><td>Hours on work orders divided by paid payroll hours, times 100</td><td>95% to 100%</td></tr>
+      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-labor-utilization">Labor Efficiency</a></td><td>Hours invoiced on work orders divided by hours on work orders, times 100</td><td>100% to 110%. Above 110% passes. 85% or below is a red flag.</td></tr>
       <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-maintenance-cost-oec">Maintenance Cost as a Percent of OEC</a></td><td>Annual maintenance cost, with technician labor left out, divided by fleet OEC, times 100</td><td>8% to 10% of OEC. Above 10% is a WARN.</td></tr>
       <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-late-close-work-orders">Late Close Work Orders</a></td><td>Count of work orders not closed and invoiced within 48 hours of last labor</td><td>Any work order past 48 hours of last labor is a fail.</td></tr>
       <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-fleet-downtime">Fleet Downtime</a></td><td>Down days divided by days available for rent, times 100. Downtime lost revenue is downtime revenue times the cat class time utilization.</td><td>Under 8% passes.</td></tr>
       <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-fleet-availability">Fleet Physical Availability</a></td><td>(Rent-ready units plus on-rent units) divided by total fleet units, times 100</td><td>92% or more passes.</td></tr>
-      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-damage-recovery">Damage Recovery Rate</a></td><td>Customer damage collected divided by total cost of customer damage repairs, times 100</td><td>85% or more passes.</td></tr>
+      <tr><td class="kn"><a href="rental-service-manager-dashboard.html#kpi-damage-recovery">Damage Recovery Rate</a></td><td>Customer damage collected divided by total cost of customer damage repairs, times 100</td><td>85% or more passes. The WARN band of 70% to 84% is bot proposed.</td></tr>
     </tbody>
   </table></div>
   <h4 class="tier-h tier-sec">Secondary measures (1)</h4>

@@ -57,7 +57,7 @@
           why: 'Down days cut revenue and often point to maintenance problems that the earnings do not yet show.' }] }
     ] },
     { name: 'Location', rows: [
-      { inputs: [F('sgp', 'Service gross profit', '$'), F('pgp', 'Parts gross profit', '$'), F('rgp', 'Rental gross profit (enter 0 if none)', '$'), F('tfe', 'Total fixed expenses for the whole location', '$')], need: ['sgp', 'pgp', 'rgp', 'tfe'],
+      { inputs: [F('sgp', 'Service gross profit', '$'), F('pgp', 'Parts gross profit', '$'), F('rgp', 'Rental gross profit (blank counts as 0)', '$'), F('tfe', 'Total fixed expenses for the whole location', '$')], need: ['sgp', 'pgp', 'tfe'], zero: ['rgp'],
         outputs: [
           { id: 'location_absorption', f: function (v) { return pct(v.pgp + v.sgp + v.rgp, v.tfe); },
             why: "Parts, service and rental gross profit that covers the whole location's total fixed expenses is recurring earnings, and a shortfall means the location leans on one-time equipment sales." },
@@ -139,6 +139,7 @@
         box.appendChild(row);
         function update() {
           var ok = r.need.every(function (k) { var x = parseFloat(inputs[k].value); vals[k] = x; return isFinite(x); });
+          (r.zero || []).forEach(function (k) { var x = parseFloat(inputs[k].value); vals[k] = isFinite(x) ? x : 0; });
           var denomOk = ok && r.need.every(function (k) { return true; });
           rowResults.forEach(function (res) {
             var value = NaN;

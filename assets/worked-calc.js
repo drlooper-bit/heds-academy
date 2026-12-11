@@ -130,7 +130,7 @@
       sync: function (res) { setDash('dm9_rate_erosion', money(res / 12)); }
     },
     oec_roi: {
-      kpi: 'dollar_utilization', format: 'pct', resultLabel: 'OEC ROI (Class)',
+      kpi: 'dollar_utilization', format: 'pct', resultLabel: 'Revenue to OEC (Class)',
       inputs: [
         { id: 'rev', label: 'Annual rental revenue for the class ($)', value: 1360000 },
         { id: 'oec', label: 'Total OEC for the class ($)', value: 1920000 }
@@ -140,13 +140,13 @@
     debt_to_asset: {
       kpi: 'debt_to_asset', format: 'pct', resultLabel: 'Debt-to-Asset Ratio',
       inputs: [
-        { id: 'debt', label: 'Long-term fleet debt ($)', value: 1260000 },
-        { id: 'oec', label: 'Total fleet OEC ($)', value: 4200000 }
+        { id: 'debt', label: 'Total liabilities ($)', value: 1260000 },
+        { id: 'oec', label: 'Total assets ($)', value: 4200000 }
       ],
       compute: function (v) { return v.oec ? (v.debt / v.oec) * 100 : null; }
     },
     lifetime_roi: {
-      format: 'pct', resultLabel: 'Cumulative Lifetime ROI',
+      format: 'pct', resultLabel: 'Cumulative Revenue to OEC',
       inputs: [
         { id: 'rev', label: 'Total lifetime rental revenue ($)', value: 112000 },
         { id: 'oec', label: 'OEC ($)', value: 95000 },
@@ -161,7 +161,7 @@
           else if (roi < 100 && v.net > 0) decision = 'Keep and monitor.';
           else if (roi < 100 && v.net < 0) decision = 'Review for major overhaul vs. disposition.';
         }
-        var out = [{ label: 'Cumulative Lifetime ROI', value: roi, format: 'pct' }];
+        var out = [{ label: 'Cumulative Revenue to OEC', value: roi, format: 'pct' }];
         if (decision) out.push({ label: 'Decision (from the stated trigger)', text: decision });
         return out;
       }
@@ -266,7 +266,7 @@
     ebitda_block: {
       inputs: [
         { id: 'ebitda', label: 'EBITDA ($)', value: 720000 },
-        { id: 'rev', label: 'Total rental revenue ($)', value: 2400000 },
+        { id: 'rev', label: 'Total revenue ($)', value: 2400000 },
         { id: 'pers', label: 'Total wages + benefits + payroll taxes ($)', value: 624000 },
         { id: 'prior', label: 'Prior period revenue ($)', value: 2180000 }
       ],
@@ -313,8 +313,8 @@
         { id: 'inv', label: 'Hours invoiced on work orders', value: '' }
       ],
       results: function (v) {
-        var out = [{ label: 'Labor Recovery', value: v.paid ? (v.wo / v.paid) * 100 : null, format: 'pct', kpi: 'rs_technician_recovery' }];
-        if (v.wo && v.inv != null) out.push({ label: 'Labor Utilization', value: (v.inv / v.wo) * 100, format: 'pct', kpi: 'rs_labor_utilization' });
+        var out = [{ label: 'Technician Utilization', value: v.paid ? (v.wo / v.paid) * 100 : null, format: 'pct', kpi: 'rs_technician_recovery' }];
+        if (v.wo && v.inv != null) out.push({ label: 'Labor Efficiency', value: (v.inv / v.wo) * 100, format: 'pct', kpi: 'rs_labor_utilization' });
         return out;
       },
       sync: function (res, v) {

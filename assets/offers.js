@@ -46,7 +46,7 @@
       title: 'Onsite Audit and Due Diligence',
       lead: 'The onsite audit is done at your location.',
       steps: [
-        { h: 'Scope the audit', t: 'You book a 30 minute discovery call, and HEDS agrees the locations, the departments and the number of days with you.' },
+        { h: 'Scope the audit', t: 'You book a Discovery Call, and HEDS agrees the locations, the departments and the number of days with you.' },
         { h: 'Send your reports', t: 'You pull four standard ERP or DMS reports, and HEDS builds a baseline snapshot before arriving onsite.' },
         { h: 'We audit onsite', t: 'Our team walks the shop floor, reviews the parts counter and the rental yard, verifies the ERP reports and interviews your managers.' },
         { h: 'Receive your findings report', t: 'HEDS delivers the findings report within 5 business days, and the report is included with every audit.' }

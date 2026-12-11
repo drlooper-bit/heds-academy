@@ -870,7 +870,7 @@ table {
       <div class="dropdown-group-label">Rental Service Manager Curriculum</div>
       <button class="dropdown-item active" onclick="switchCurrTab('c_m1', this)">Module 1: The Rental Service Mindset &amp; Yard Flow</button>
       <button class="dropdown-item" onclick="switchCurrTab('c_m2', this)">Module 2: Fleet Economics, Lifecycle Costs &amp; OEC</button>
-      <button class="dropdown-item" onclick="switchCurrTab('c_m3', this)">Module 3: Shop Workflow, WIP Discipline &amp; Labor Recovery</button>
+      <button class="dropdown-item" onclick="switchCurrTab('c_m3', this)">Module 3: Shop Workflow, WIP Discipline &amp; Technician Utilization</button>
       <button class="dropdown-item" onclick="switchCurrTab('c_m4', this)">Module 4: Regulatory Compliance, Safety &amp; Environmental Control</button>
       <button class="dropdown-item" onclick="switchCurrTab('c_m5', this)">Module 5: Lean Parts Management &amp; Dealer Supply Integration</button>
       <button class="dropdown-item" onclick="switchCurrTab('c_m6', this)">Module 6: Economic Downtime, Telematics &amp; Commercial Sync</button>
@@ -942,11 +942,11 @@ table {
 
       <div class="curr-section">
         <div class="curr-section-h3">Part 2: The 48-Hour Rent-Ready Rule &amp; Stage Gates</div>
-        <p style="font-size:0.9rem; margin-bottom:10px;">The elapsed time from the moment a unit comes off rent into service until it is on the rent-ready line. If the inspection finds a failure, the clock stops at the failed inspection and the unit becomes a normal work order. HEDS rule: 48 hours. Stages: Check-In &rarr; Wash &rarr; Inspection/PM &rarr; Ready-Line Tagging.</p>
+        <p style="font-size:0.9rem; margin-bottom:10px;">The elapsed time from the physical return of a unit until it is on the rent-ready line. If the inspection finds a failure, the clock stops at the failed inspection and the unit becomes a normal work order. HEDS rule: 48 hours. Stages: Check-In &rarr; Wash &rarr; Inspection/PM &rarr; Ready-Line Tagging.</p>
         <div class="grid-2" style="margin: 12px 0;">
           <div class="spec-box" style="background:rgba(34, 197, 94, 0.08); border-left-color:var(--success); margin:0;">
             <div class="spec-title" style="color:var(--success);">What It Measures</div>
-            <p style="font-size:0.88rem;">The elapsed time from the moment a unit comes off rent into service until it is on the rent-ready line. If the inspection finds a failure, the clock stops at the failed inspection and the unit becomes a normal work order. HEDS rule: 48 hours. Stages: Check-In &rarr; Wash &rarr; Inspection/PM &rarr; Ready-Line Tagging.</p>
+            <p style="font-size:0.88rem;">The elapsed time from the physical return of a unit until it is on the rent-ready line. If the inspection finds a failure, the clock stops at the failed inspection and the unit becomes a normal work order. HEDS rule: 48 hours. Stages: Check-In &rarr; Wash &rarr; Inspection/PM &rarr; Ready-Line Tagging.</p>
 </div>
           <div class="spec-box" style="background:rgba(239, 68, 68, 0.08); border-left-color:var(--danger); margin:0;">
             <div class="spec-title" style="color:var(--danger);">What It Does NOT Measure</div>
@@ -958,9 +958,9 @@ table {
           <p style="font-size:0.88rem;">Turnaround time is lost in the gaps between stages, not during actual wrench-time. A machine takes 45 minutes to wash and 1.5 hours to service, yet it takes 4 days to get back to the ready-line. Why? Because it sat in the return yard for 24 hours before check-in, sat in the wash queue for 36 hours, and sat in front of the bay for another 24 hours waiting on an oil filter. Setting strict stage-gate SLAs eliminates the dead dwell time.</p>
 </div>
         <div style="margin:12px 0; font-size:0.85rem; padding:14px; background:rgba(0,0,0,0.25); border-radius:8px; border:1px solid var(--border-color);">
-          <strong style="color:var(--accent-color);">HEDS Rent-Ready Rule:</strong> When a unit comes off rent, it goes to service for inspection and has 48 hours to be back on the rent-ready line. The clock starts when the unit comes off rent into service and stops when it is on the rent-ready line. If the inspection finds a failure, the rent-ready clock stops at the failed inspection. From there the unit is handled as a normal work order in the service process, under the 48-hour close rule (closed and invoiced within 48 hours of last labor). Repair time does not count against the 48-hour rent-ready clock.
+          <strong style="color:var(--accent-color);">HEDS Rent-Ready Rule:</strong> When a unit comes off rent, it goes to service for inspection and has 48 hours to be back on the rent-ready line. The clock starts at physical return, when the unit is back in the yard, and stops when it is on the rent-ready line. If the inspection finds a failure, the rent-ready clock stops at the failed inspection. From there the unit is handled as a normal work order in the service process, under the 48-hour close rule (closed and invoiced within 48 hours of last labor). Repair time does not count against the 48-hour rent-ready clock.
           <strong style="color:var(--accent-color); display:block; margin-top:8px;">Stage Gates (they add up to the 48 hours):</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Item</th><th style="padding:8px;">Detail</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 1: Return Check-In &amp; Photo Audit</td><td style="padding:8px;">&le; 4 hours from coming off rent into service.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 2: Wash Rack &amp; Decontamination</td><td style="padding:8px;">&le; 8 hours from check-in completion.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 3: Safety Inspection &amp; Standard PM</td><td style="padding:8px;">&le; 24 hours from wash rack exit.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 4: Ready-Line Green Tagging &amp; ERP Release</td><td style="padding:8px;">&le; 12 hours from service completion.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Total</td><td style="padding:8px;">&le; 48 hours from coming off rent into service to the rent-ready line (or to the failed inspection, if the unit fails).</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Item</th><th style="padding:8px;">Detail</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 1: Return Check-In &amp; Photo Audit</td><td style="padding:8px;">&le; 4 hours from physical return.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 2: Wash Rack &amp; Decontamination</td><td style="padding:8px;">&le; 8 hours from check-in completion.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 3: Safety Inspection &amp; Standard PM</td><td style="padding:8px;">&le; 24 hours from wash rack exit.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Gate 4: Ready-Line Green Tagging &amp; ERP Release</td><td style="padding:8px;">&le; 12 hours from service completion.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Total</td><td style="padding:8px;">&le; 48 hours from physical return to the rent-ready line (or to the failed inspection, if the unit fails).</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -996,7 +996,7 @@ table {
 
       <div class="curr-section">
         <div class="curr-section-h3">Rhythm &amp; Operating Cadence</div>
-        <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Item</th><th style="padding:8px;">Detail</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Daily 7:00 AM Yard Sweep</td><td style="padding:8px;">Shop Foreman and Lead Yard Specialist walk the return yard to verify all machines returned overnight have yellow tags and work orders opened.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Daily 1:00 PM Turnaround Handoff</td><td style="padding:8px;">Service Manager and Rental Counter Supervisor review the ready-line queue for afternoon customer dispatch.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Weekly Turnaround SLA Review</td><td style="padding:8px;">Every Tuesday at 8:00 AM, review average hours from off rent into service to the rent-ready line per asset class vs. the 48-hour rent-ready rule.</td></tr></tbody></table></div>
+        <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Item</th><th style="padding:8px;">Detail</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Daily 7:00 AM Yard Sweep</td><td style="padding:8px;">Shop Foreman and Lead Yard Specialist walk the return yard to verify all machines returned overnight have yellow tags and work orders opened.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Daily 1:00 PM Turnaround Handoff</td><td style="padding:8px;">Service Manager and Rental Counter Supervisor review the ready-line queue for afternoon customer dispatch.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Weekly Turnaround SLA Review</td><td style="padding:8px;">Every Tuesday at 8:00 AM, review average hours from physical return to the rent-ready line per asset class vs. the 48-hour rent-ready rule.</td></tr></tbody></table></div>
 </div>
 
       <div class="curr-section">
@@ -1105,12 +1105,12 @@ table {
 </div>
 </div>
 
-  <!-- MODULE 3: Shop Workflow, WIP Discipline & Labor Recovery -->
+  <!-- MODULE 3: Shop Workflow, WIP Discipline & Technician Utilization -->
   <div id="c_m3" class="tab-content">
     <div class="card">
       <div class="curr-module-header">
         <div class="curr-day-tag">Module 3: Shop Workflow &amp; WIP</div>
-        <div class="curr-module-title">Module 3: Shop Workflow, WIP Discipline &amp; Labor Recovery</div>
+        <div class="curr-module-title">Module 3: Shop Workflow, WIP Discipline &amp; Technician Utilization</div>
 </div>
 
       <div class="curr-section">
@@ -1156,12 +1156,12 @@ table {
 </div>
 
       <div class="curr-section">
-        <div class="curr-section-h3">Part 2: Labor Recovery, Utilization &amp; Applied Wrench-Time</div>
+        <div class="curr-section-h3">Part 2: Technician Utilization, Labor Efficiency &amp; Applied Wrench-Time</div>
 
         <div class="grid-2" style="margin: 12px 0;">
           <div class="spec-box" style="background:rgba(34, 197, 94, 0.08); border-left-color:var(--success); margin:0;">
             <div class="spec-title" style="color:var(--success);">What It Measures</div>
-            <p style="font-size:0.88rem;">Recovery: the percentage of paid technician hours spent on open fleet maintenance and repair work orders. Utilization: the percentage of work order hours that are invoiced on the work order.</p>
+            <p style="font-size:0.88rem;">Technician Utilization is the percentage of paid technician hours spent on open fleet maintenance and repair work orders. Labor Efficiency is the percentage of work order hours that are invoiced on the work order.</p>
 </div>
           <div class="spec-box" style="background:rgba(239, 68, 68, 0.08); border-left-color:var(--danger); margin:0;">
             <div class="spec-title" style="color:var(--danger);">What It Does NOT Measure</div>
@@ -1170,12 +1170,12 @@ table {
 </div>
 
         <div id="kpi-labor-utilization" class="formula-card">
-          <div class="formula-title">LABOR RECOVERY &amp; UTILIZATION FORMULAS</div>
-          <div class="formula-expr">Labor Recovery % = hours on work orders divided by paid payroll hours, times 100</div>
-          <div class="formula-expr" style="margin-top:6px;">Labor Utilization % = hours invoiced on work orders divided by hours on work orders, times 100</div>
+          <div class="formula-title">TECHNICIAN UTILIZATION &amp; LABOR EFFICIENCY FORMULAS</div>
+          <div class="formula-expr">Technician Utilization % = hours on work orders divided by paid payroll hours, times 100</div>
+          <div class="formula-expr" style="margin-top:6px;">Labor Efficiency % = hours invoiced on work orders divided by hours on work orders, times 100</div>
         <div class="worked-calc" data-calc="labor_rs"></div>
-          <p style="font-size:0.85rem; margin-top:6px;"><strong>Worked Example:</strong> Shop has 5 technicians working 40 hours = 200 Total Paid Payroll Hours. Total hours booked to open fleet work orders = 174 hours. Unapplied hours = 26 hours. Recovery: (174 / 200) &times; 100 = <strong style="color:var(--warning);">87.0% (WARN: below the 95 to 100% target, above the 85% red flag)</strong></p>
-          <p style="font-size:0.85rem; margin-top:4px;"><strong>HEDS Target Benchmarks (same as dealer):</strong> Recovery 95% to 100% and Utilization 100% to 110%, red flag at 85% or below on either. Labor Utilization above 110% passes. Labor Recovery above 100%: WARN, check the time coding. HEDS has no separate measure beyond these two.</p>
+          <p style="font-size:0.85rem; margin-top:6px;"><strong>Worked Example:</strong> Shop has 5 technicians working 40 hours = 200 Total Paid Payroll Hours. Total hours booked to open fleet work orders = 174 hours. Unapplied hours = 26 hours. Technician Utilization: (174 / 200) &times; 100 = <strong style="color:var(--warning);">87.0% (WARN: below the 95 to 100% target, above the 85% red flag)</strong></p>
+          <p style="font-size:0.85rem; margin-top:4px;"><strong>HEDS Target Benchmarks (same as dealer):</strong> Technician Utilization 95% to 100% and Labor Efficiency 100% to 110%, red flag at 85% or below on either. Labor Efficiency above 110% passes. Technician Utilization above 100%: WARN, check the time coding. HEDS has no separate measure beyond these two. Technician Utilization times Labor Efficiency equals hours sold divided by hours paid, which many dealers call recovery.</p>
 </div>
 
         <div class="floor-rule">
@@ -1251,7 +1251,7 @@ table {
 </div>
           <div class="spec-box" style="background:rgba(239, 68, 68, 0.08); border-left-color:var(--danger); margin:0;">
             <div class="spec-title" style="color:var(--danger);">What It Does NOT Measure</div>
-            <p style="font-size:0.88rem;">Shop-based repair throughput or labor recovery and utilization.</p>
+            <p style="font-size:0.88rem;">Shop-based repair throughput or technician utilization and labor efficiency.</p>
 </div>
 </div>
 
@@ -1459,7 +1459,7 @@ table {
 
         <div class="formula-card">
           <div class="formula-title">DAMAGE RECOVERY FORMULA</div>
-          <div class="formula-expr" style="margin-top:6px;">Damage Recovery % = Customer Abuse Invoiced &amp; Collected / Total Cost of Customer Damage Repairs &times; 100</div>
+          <div class="formula-expr" style="margin-top:6px;">Damage Recovery % = Customer Damage Collected / Total Cost of Customer Damage Repairs &times; 100</div>
         <div class="worked-calc" data-calc="damage_rs"></div>
           <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Step</th><th style="padding:8px;">Formula step</th></tr></thead><tbody><tr><td style="padding:8px; font-weight:600; width:30%;">Step 1</td><td style="padding:8px;">Enter customer abuse invoiced &amp; collected vs. total damage repair cost to calculate Damage Recovery %.</td></tr></tbody></table></div>
           <div style="margin-top:10px; font-size:0.85rem;">
@@ -1601,7 +1601,7 @@ table {
           <p><strong>Weekly Variance Review (Tuesday, 30 Minutes)</strong></p>
           <p style="margin-top:4px; font-size:0.82rem; color:var(--muted);">Participants: Rental Service Manager, Shop Foreman, Rental Operations Manager, Parts Expediter.</p>
           <p style="margin-top:6px; font-weight:700; font-size:0.85rem;">Standing 4-Point Agenda:</p>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Item</th><th style="padding:8px;">Detail</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Overdue PM Review</td><td style="padding:8px;">Review the PM status of each unit against its due meter. Flag any unit &gt;25 hours overdue.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Weekly WIP Scrub</td><td style="padding:8px;">Review every work order past 48 hours of last labor, plus every stalled in-progress job. Close and invoice, or assign vendor escalation owners.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Rent-Ready Rule Performance</td><td style="padding:8px;">Review average hours from off rent into service to the rent-ready line vs. the 48-hour rule. Identify wash rack or staging bottlenecks.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">First-Time Fix Post-Mortem</td><td style="padding:8px;">Audit any repeat breakdown on a machine within 30 days of release. Review root cause with signing technician.</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Item</th><th style="padding:8px;">Detail</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Overdue PM Review</td><td style="padding:8px;">Review the PM status of each unit against its due meter. Flag any unit &gt;25 hours overdue.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Weekly WIP Scrub</td><td style="padding:8px;">Review every work order past 48 hours of last labor, plus every stalled in-progress job. Close and invoice, or assign vendor escalation owners.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Rent-Ready Rule Performance</td><td style="padding:8px;">Review average hours from physical return to the rent-ready line vs. the 48-hour rule. Identify wash rack or staging bottlenecks.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">First-Time Fix Post-Mortem</td><td style="padding:8px;">Audit any repeat breakdown on a machine within 30 days of release. Review root cause with signing technician.</td></tr></tbody></table></div>
 </div>
 
         <div style="padding:14px; background:rgba(0,0,0,0.25); border-radius:8px; border:1px solid var(--border-color); margin:10px 0; font-size:0.85rem;">
@@ -1743,7 +1743,7 @@ table {
           <input type="number" id="dm3_total_returns" value="45" placeholder="Enter total returns" oninput="calcMod3()">
 </div>
         <div class="form-group">
-          <label for="dm3_avg_hours">Your Average Hours, Off Rent into Service to Rent-Ready Line (rule: 48 hours; a failed unit stops at the failed inspection)</label>
+          <label for="dm3_avg_hours">Your Average Hours, Physical Return to Rent-Ready Line (rule: 48 hours; a failed unit stops at the failed inspection)</label>
           <input type="number" id="dm3_avg_hours" value="36" placeholder="Enter avg turnaround hours" oninput="calcMod3()" step="0.1">
 </div>
 </div>
@@ -1822,11 +1822,11 @@ table {
 </div>
 </div>
 
-  <!-- DASH M5: Labor Recovery -->
+  <!-- DASH M5: Technician Utilization -->
   <div id="dash_m5" class="tab-content">
     <div id="kpi-technician-recovery" class="grid-2">
       <div class="card">
-        <div class="card-title">Enter Your Branch Numbers: Labor Recovery</div>
+        <div class="card-title">Enter Your Branch Numbers: Technician Utilization</div>
         <div class="form-group">
           <label for="dm5_wo_hours">Your Hours on Work Orders</label>
           <input type="number" id="dm5_wo_hours" value="174" placeholder="Enter WO hours" oninput="calcMod5()">
@@ -1835,7 +1835,7 @@ table {
           <label for="dm5_payroll_hours">Your Paid Payroll Hours</label>
           <input type="number" id="dm5_payroll_hours" value="200" placeholder="Enter paid payroll hours" oninput="calcMod5()">
 </div>
-        <div class="card-title" style="margin-top:18px;">Enter Your Branch Numbers: Labor Utilization and the 48-Hour Close</div>
+        <div class="card-title" style="margin-top:18px;">Enter Your Branch Numbers: Labor Efficiency and the 48-Hour Close</div>
         <div class="form-group">
           <label for="dm5_inv_hours">Your Hours Invoiced on Work Orders</label>
           <input type="number" id="dm5_inv_hours" value="190" placeholder="Enter hours invoiced" oninput="calcMod5()">
@@ -1847,14 +1847,14 @@ table {
 </div>
       <div>
         <div class="card">
-          <div class="card-title">Recovery Diagnostic</div>
+          <div class="card-title">Technician Utilization Diagnostic</div>
           <div class="metric-box">
-            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">LABOR RECOVERY %</div>
+            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">TECHNICIAN UTILIZATION %</div>
             <div class="metric-val" id="dm5_res_prod">87.0%</div>
             <div id="dm5_status" class="metric-status status-warn">WARN</div>
 </div>
           <div class="metric-box">
-            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">LABOR UTILIZATION %</div>
+            <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">LABOR EFFICIENCY %</div>
             <div class="metric-val" id="dm5_res_util">109.2%</div>
             <div id="dm5_status_util" class="metric-status status-pass">PASS</div>
             <div style="font-size:0.75rem; color:var(--muted); margin-top:6px;">Target 100% to 110%. Above 110% passes. 85% or below is a red flag.</div>
@@ -2015,17 +2015,17 @@ table {
             <tr style="border-bottom:1px solid var(--border-color);">
               <td style="padding:10px; font-weight:600;">Off Rent to Rent-Ready (hours)</td>
               <td style="padding:10px;" id="s_val_dti">--</td>
-              <td style="padding:10px;">&le; 48h (off rent into service to rent-ready line, or to the failed inspection)</td>
+              <td style="padding:10px;">&le; 48h (physical return to rent-ready line, or to the failed inspection)</td>
               <td style="padding:10px;" id="s_stat_dti">--</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border-color);">
-              <td style="padding:10px; font-weight:600;">Labor Recovery</td>
+              <td style="padding:10px; font-weight:600;">Technician Utilization</td>
               <td style="padding:10px;" id="s_val_prod">--</td>
               <td style="padding:10px;">95% to 100%</td>
               <td style="padding:10px;" id="s_stat_prod">--</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border-color);">
-              <td style="padding:10px; font-weight:600;">Labor Utilization</td>
+              <td style="padding:10px; font-weight:600;">Labor Efficiency</td>
               <td style="padding:10px;" id="s_val_util">--</td>
               <td style="padding:10px;">100% to 110%. Above 110% passes. 85% or below is a red flag.</td>
               <td style="padding:10px;" id="s_stat_util">--</td>
@@ -2711,7 +2711,7 @@ table {
     "module": "Module 1: Mindset & Yard Flow",
     "module_id": "c_m1",
     "type": "mc",
-    "question": "Under standard rental shop service level agreements (SLAs), what is the maximum target time allowed for initial check-in and photo inspection after a machine comes off rent into service?",
+    "question": "Under standard rental shop service level agreements (SLAs), what is the maximum target time allowed for initial check-in and photo inspection after a machine is physically returned?",
     "options": [
       "Within 24 hours",
       "Within 48 hours",
@@ -2767,7 +2767,7 @@ table {
     "module": "Module 1: Mindset & Yard Flow",
     "module_id": "c_m1",
     "type": "mc",
-    "question": "What is the HEDS rule for rent-ready turnaround (from the moment a unit comes off rent into service until it is on the rent-ready line, or until a failed inspection moves it to a work order)?",
+    "question": "What is the HEDS rule for rent-ready turnaround (from the physical return of a unit until it is on the rent-ready line, or until a failed inspection moves it to a work order)?",
     "options": [
       "5 to 7 business days",
       "10 to 14 days",
@@ -2879,7 +2879,7 @@ table {
     "module": "Module 2: Fleet Economics & OEC",
     "module_id": "c_m2",
     "type": "mc",
-    "question": "What is the recommended ratio of Planned Maintenance (scheduled PMs and planned component overhauls) to Unplanned Reactive Maintenance in rental fleet operations?",
+    "question": "HEDS uses a bot proposed guide here. What is the recommended ratio of Planned Maintenance (scheduled PMs and planned component overhauls) to Unplanned Reactive Maintenance in rental fleet operations?",
     "options": [
       "80% Planned / 20% Reactive",
       "50% Planned / 50% Reactive",
@@ -2907,7 +2907,7 @@ table {
     "module": "Module 3: Shop Workflow & WIP",
     "module_id": "c_m3",
     "type": "calc",
-    "question": "A shop employs 4 technicians working 40 paid payroll hours each (160 total paid hours). During the week, technicians work a combined 136 hours directly on open fleet repair and PM work orders. What is the Labor Recovery rate (hours on work orders / hours of payroll)?",
+    "question": "A shop employs 4 technicians working 40 paid payroll hours each (160 total paid hours). During the week, technicians work a combined 136 hours directly on open fleet repair and PM work orders. What is the Technician Utilization rate (hours on work orders / hours of payroll)?",
     "options": [
       "85.0%",
       "75.0%",
@@ -3117,7 +3117,7 @@ table {
     "module": "Module 5: Lean Parts & Supply",
     "module_id": "c_m5",
     "type": "mc",
-    "question": "Counted by line item, then averaged, what is the industry benchmark target for Maintenance Parts Fill Rate on scheduled PM kits from the local stockroom?",
+    "question": "Counted by line item, then averaged, what is the bot proposed HEDS target for Maintenance Parts Fill Rate on scheduled PM kits from the local stockroom?",
     "options": [
       "60% to 70%",
       "≥ 95% off-the-shelf",
