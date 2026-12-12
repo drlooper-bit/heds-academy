@@ -44,3 +44,10 @@ body.iac-page { max-width: 1100px; }
   .iac-profile-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .iac-cta .cta { display: block; text-align: center; }
 }
+
+/* Intro panels */
+.iac-intro-panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.iac-intro-panel { background: #0e1f38; border: 1px solid var(--border-color); border-radius: var(--radius); padding: 16px; }
+.block .iac-intro-panel h3 { color: var(--accent-color); font-size: 1.02rem; margin: 0 0 6px; }
+.iac-intro-panel p { color: #cbd5e1; font-size: 0.92rem; }
+@media (max-width: 700px) { .iac-intro-panels { grid-template-columns: 1fr; gap: 12px; } }
