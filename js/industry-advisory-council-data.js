@@ -55,5 +55,19 @@ window.HEDS_INDUSTRY_ADVISORY_COUNCIL = [
     bio: "[PLACEHOLDER] Biography goes here.",
     articles: [],
     caseStudies: []
+  },
+  {
+    id: "placeholder-contractor-fleet-management",
+    name: "Advisor Name [PLACEHOLDER]",
+    title: "Contractor Fleet Management Specialist [PLACEHOLDER]",
+    specialty: "Contractor Fleet Management",
+    years: "",
+    employer: "",
+    showEmployer: false,
+    linkedin: "",
+    headshot: "",
+    bio: "[PLACEHOLDER] Biography goes here.",
+    articles: [],
+    caseStudies: []
   }
 ];
