@@ -66,9 +66,9 @@
     ],
     rental: [
       { name: 'Rental', tiles: [
-        { title: 'Time Utilization', def: 'Days on rent divided by available rentable days, times 100. This is the HEDS unit-weighted view. The ARA weights days on rent by OEC over total days in the period.',
-          inputs: [I('on', 'Days on rent', 2100, 0, 15000, 50, 'days'), I('av', 'Available rentable days', 3000, 100, 15000, 100, 'days')], outputs: ratio('time_utilization', 'on', 'av') },
-        { title: 'Dollar Utilization', def: 'Annual rental revenue divided by total original equipment cost (OEC), times 100.',
+        { title: 'Time Utilization', def: 'OEC-weighted fleet days on rent divided by OEC-weighted available fleet days, times 100. For one machine, days on rent divided by calendar days in the active fleet. Machines down in the shop stay in the denominator. Only retired or disposed units leave it.',
+          inputs: [I('on', 'Days on rent', 2100, 0, 15000, 50, 'days'), I('av', 'Calendar days in the active fleet', 3000, 100, 15000, 100, 'days')], outputs: ratio('time_utilization', 'on', 'av') },
+        { title: 'Dollar Utilization', def: 'Annual rental revenue divided by total fleet OEC, times 100. High Time Utilization with low Dollar Utilization means the equipment is discounted too heavily.',
           inputs: [I('rev', 'Annual rental revenue', 2700000, 0, 10000000, 50000, '$'), I('oec', 'Fleet OEC', 4800000, 100000, 20000000, 100000, '$')], outputs: ratio('dollar_utilization', 'rev', 'oec') },
         { title: 'Maintenance Cost as a Percent of OEC', def: 'Annual maintenance cost, with technician labor left out, divided by fleet OEC, times 100.',
           inputs: [I('mc', 'Annual maintenance cost, no technician labor', 420000, 0, 2000000, 10000, '$'), I('oec2', 'Fleet OEC', 4800000, 100000, 20000000, 100000, '$')], outputs: ratio('maintenance_cost_oec', 'mc', 'oec2') },

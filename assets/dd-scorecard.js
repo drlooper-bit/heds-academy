@@ -43,7 +43,7 @@
           why: 'A low share of stock orders means more emergency buying, which adds cost and makes parts earnings less predictable.' }] }
     ] },
     { name: 'Rental Fleet', rows: [
-      { inputs: [F('on', 'Days on rent', 'days'), F('av', 'Available rentable days', 'days')], need: ['on', 'av'],
+      { inputs: [F('on', 'Days on rent', 'days'), F('av', 'Calendar days in the active fleet', 'days')], need: ['on', 'av'],
         outputs: [{ id: 'time_utilization', f: function (v) { return pct(v.on, v.av); },
           why: 'Time on rent shows whether rental earnings come from steady demand or from a fleet that sits idle much of the time.' }] },
       { inputs: [F('rev', 'Annual rental revenue', '$'), F('oec', 'Fleet original equipment cost', '$')], need: ['rev', 'oec'],

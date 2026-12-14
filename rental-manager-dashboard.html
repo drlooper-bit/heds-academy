@@ -956,7 +956,7 @@ table {
 </div>
         <div class="spec-box" style="background:rgba(59, 130, 246, 0.1); border-color:var(--accent-color);">
           <div class="spec-title">Manager's Insight</div>
-          <p style="font-size:0.88rem;">Time utilization tells you whether the machine was on rent. Dollar utilization tells you whether the machine was worth owning. A $50,000 skid steer on rent 280 days at $110/day generates $30,800/year: a 61.6% dollar utilization (PASS). A $240,000 excavator on rent 280 days at $450/day generates $126,000/year: a 52.5% dollar utilization (WARN). Both have the same time utilization (77%) but very different capital efficiency profiles. Dollar utilization is the metric your CFO and your bank care about.</p>
+          <p style="font-size:0.88rem;">Time utilization tells you whether the machine was on rent. Dollar utilization tells you whether the machine was worth owning. A $50,000 skid steer on rent 280 days at $110/day generates $30,800/year: a 61.6% dollar utilization (PASS). A $240,000 excavator on rent 280 days at $450/day generates $126,000/year: a 52.5% dollar utilization (WARN). Both have the same time utilization (77%) but very different capital efficiency profiles. Dollar utilization is the metric your CFO and your bank care about. High time utilization with low dollar utilization means the equipment is discounted too heavily.</p>
 </div>
 </div>
 
@@ -964,13 +964,13 @@ table {
         <div class="example-badge">Industry Standard Worked Example</div>
         <div class="formula-title">DOLLAR UTILIZATION FORMULA</div>
         <p style="font-size:0.85rem; margin-bottom:6px;">Definition (American Rental Association method): dollar (financial) utilization is the capital efficiency of an asset, its annual rental revenue against its purchase cost (OEC).</p>
-        <div class="formula-expr">Dollar Utilization % = (Annual Rental Revenue / Total Original Equipment Cost (OEC) ) &times; 100</div>
+        <div class="formula-expr">Dollar Utilization % = (Annual Rental Revenue / Total Fleet OEC) &times; 100</div>
         <div class="worked-calc" data-calc="dollar_utilization"></div>
         <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Step</th><th style="padding:8px;">Formula step</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 1</td><td style="padding:8px;">Sum the annual rental revenue for all units in a class (or the entire fleet).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 2</td><td style="padding:8px;">Sum the OEC (original capitalized acquisition cost) for all units in that class.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 3</td><td style="padding:8px;">Divide total annual rental revenue by total OEC.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Step 4</td><td style="padding:8px;">Multiply by 100 to get the dollar utilization percentage.</td></tr></tbody></table></div>
         <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example (Fleet-wide):</strong> Total Annual Rental Revenue: $2,520,000. Total Fleet OEC: $4,200,000. Dollar Utilization = ($2,520,000 / $4,200,000) &times; 100 = <strong style="color:var(--success);">60.0% (PASS: 55% or more)</strong></p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target Band</td><td style="padding:8px;">55% or more passes. Above 65% still passes, so check for a fleet shortage or under-pricing. For reference, <a href="https://www.sec.gov/Archives/edgar/data/1364479/000162828026067391/herc2026q3-earningsprese.htm" target="_blank" rel="noopener">Herc Rentals reported 43.5%<span class="sr-only"> (opens in a new tab)</span></a> for Q3 2026 and <a href="https://ir.sunbeltrentals.com/_assets/_3654480b22f94191e163d3a01e19e7ec/sunbeltrentals/db/3734/35124/earnings_release/Sunbelt+Rentals+Full+Year+2026+Earnings+Press+Release_FINAL.pdf" target="_blank" rel="noopener">Sunbelt Rentals reported 55%<span class="sr-only"> (opens in a new tab)</span></a> for the trailing twelve months.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">50% to 54.9%, bot proposed. Independent and specialty dealers often accept 50% to 58%, depending on machine life and secondary-market salvage value.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Fail</td><td style="padding:8px;">&lt; 50%, bot proposed (review fleet mix, rate or disposition: capital is trapped)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Contrast</td><td style="padding:8px;">light general tools and event rentals run 100% to 150%, because heavy machinery carries a higher upfront cost that amortizes over a 5 to 7+ year life.</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target Band</td><td style="padding:8px;">55% or more passes. Above 65% still passes, so check for a fleet shortage or under-pricing. For reference, <a href="https://www.sec.gov/Archives/edgar/data/1364479/000162828026067391/herc2026q3-earningsprese.htm" target="_blank" rel="noopener">Herc Rentals reported 43.5%<span class="sr-only"> (opens in a new tab)</span></a> for Q3 2026 and <a href="https://ir.sunbeltrentals.com/_assets/_3654480b22f94191e163d3a01e19e7ec/sunbeltrentals/db/3734/35124/earnings_release/Sunbelt+Rentals+Full+Year+2026+Earnings+Press+Release_FINAL.pdf" target="_blank" rel="noopener">Sunbelt Rentals reported 55%<span class="sr-only"> (opens in a new tab)</span></a> for the trailing twelve months.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">50% to 54.9%. Independent and specialty dealers often accept 50% to 58%, depending on machine life and secondary-market salvage value.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Fail</td><td style="padding:8px;">&lt; 50% (review fleet mix, rate or disposition: capital is trapped)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Contrast</td><td style="padding:8px;">light general tools and event rentals run 100% to 150%, because heavy machinery carries a higher upfront cost that amortizes over a 5 to 7+ year life.</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -1049,7 +1049,7 @@ table {
         <div class="grid-2" style="margin: 12px 0;">
           <div class="spec-box" style="background:rgba(34, 197, 94, 0.08); border-left-color:var(--success); margin:0;">
             <div class="spec-title" style="color:var(--success);">What It Measures</div>
-            <p style="font-size:0.88rem;">The percentage of available days that equipment is actually out on rent to a customer, the most fundamental demand indicator in the rental business.</p>
+            <p style="font-size:0.88rem;">The share of calendar days in the active fleet that equipment is out on rent to a customer. Fleet-wide, it is weighted by OEC. It is the most basic demand indicator in rental.</p>
 </div>
           <div class="spec-box" style="background:rgba(239, 68, 68, 0.08); border-left-color:var(--danger); margin:0;">
             <div class="spec-title" style="color:var(--danger);">What It Does NOT Measure</div>
@@ -1058,7 +1058,7 @@ table {
 </div>
         <div class="spec-box" style="background:rgba(59, 130, 246, 0.1); border-color:var(--accent-color);">
           <div class="spec-title">Manager's Insight</div>
-          <p style="font-size:0.88rem;">Time utilization is the entry metric. It tells you whether your fleet is too big, too small, or right-sized for your market. 65% to 75% is the sweet spot, high enough to generate revenue, low enough to leave room for maintenance, inspection turnaround, and unexpected demand. Below 55% means you have too much inventory for your market. Above 85% means you're turning away business and need to acquire more units.</p>
+          <p style="font-size:0.88rem;">Time utilization is the entry metric. It tells you whether your fleet is too big, too small, or right-sized for your market. 60% to 75% passes. A healthy baseline is 60% to 65%, and a strong market runs 70% or more. 55% to 58% means the fleet is over-fleeted, and below 55% fails. Above 75% usually means rates are too low or the fleet is short.</p>
 </div>
         <div class="spec-box">
           <div class="spec-title">Required ERP Reports</div>
@@ -1070,20 +1070,20 @@ table {
       <div class="formula-card">
         <div class="example-badge">Industry Standard Worked Example</div>
         <div class="formula-title">TIME UTILIZATION FORMULA</div>
-        <div class="formula-expr">Time Utilization % = (Total Days Units Were On Rent / Total Available Rentable Days ) &times; 100</div>
+        <div class="formula-expr">Time Utilization % = (OEC-Weighted Fleet Days On Rent / OEC-Weighted Available Fleet Days) &times; 100. For one class: (Days On Rent / Calendar Days in Active Fleet) &times; 100</div>
         <div class="worked-calc" data-calc="time_utilization"></div>
-        <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Step</th><th style="padding:8px;">Formula step</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 1</td><td style="padding:8px;">Count the total number of units in a class (e.g., 12 excavators).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 2</td><td style="padding:8px;">Multiply by 365 days to get Total Available Rentable Days (12 &times; 365 = 4,380).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 3</td><td style="padding:8px;">Subtract days units were in major overhaul or off-fleet (e.g., 120 days) to get Net Available Days (4,380 &minus; 120 = 4,260).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 4</td><td style="padding:8px;">Pull the total rental days from the ERP contract extract for that class (e.g., 2,980 days).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 5</td><td style="padding:8px;">Divide rental days by net available days and multiply by 100.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Step 6</td><td style="padding:8px;">Compare against the 65% to 75% target band.</td></tr></tbody></table></div>
-        <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example (Excavator Class, 12 units):</strong> Total Available Days: 12 &times; 365 = 4,380. Major Overhaul Days: 120. Net Available Days: 4,260. Total Days On Rent: 2,980. Time Utilization = (2,980 / 4,260) &times; 100 = <strong style="color:var(--success);">70.0% (PASS: Within 65% to 75% Target)</strong></p>
-        <p style="margin-top:8px; font-size:0.88rem;">This is the HEDS view, weighted by unit, with overhaul days taken out. The American Rental Association (ARA) weights days on rent by OEC and divides by total days in the period. A class of costly machines then counts for more. Use the HEDS view for class decisions and the ARA view when you compare with published figures.</p>
+        <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Step</th><th style="padding:8px;">Formula step</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 1</td><td style="padding:8px;">Count the total number of units in a class (e.g., 12 excavators).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 2</td><td style="padding:8px;">Multiply by 365 days to get Calendar Days in the Active Fleet (12 &times; 365 = 4,380).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 3</td><td style="padding:8px;">Keep shop and overhaul days in the count (e.g., 120 overhaul days stay in). Only retired or disposed units come out. None left this class, so the count stays 4,380.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 4</td><td style="padding:8px;">Pull the total rental days from the ERP contract extract for that class (e.g., 2,980 days).</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Step 5</td><td style="padding:8px;">Divide rental days by calendar days in the active fleet and multiply by 100.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Step 6</td><td style="padding:8px;">Compare against the 60% to 75% target band.</td></tr></tbody></table></div>
+        <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example (Excavator Class, 12 units):</strong> Calendar Days in Active Fleet: 12 &times; 365 = 4,380. Major Overhaul Days: 120, which stay in the count. Total Days On Rent: 2,980. Time Utilization = (2,980 / 4,380) &times; 100 = <strong style="color:var(--success);">68.0% (PASS: Within 60% to 75% Target)</strong></p>
+        <p style="margin-top:8px; font-size:0.88rem;">This follows ARA Rental Market Metrics and Rouse Analytics. Fleet-wide, days on rent are weighted by OEC, so a costly excavator counts for more than a small generator. Machines down in the shop stay in the denominator, so downtime drags the score down instead of hiding.</p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target Band</td><td style="padding:8px;">65% to 75% time utilization</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">55% to 64%, bot proposed (monitor, may need fleet reduction)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 55%, bot proposed (over-supplied, sell underperformers) or &gt; 85% (under-supplied, acquire more)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target Band</td><td style="padding:8px;">60% to 75% time utilization</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">55% to 59%, or above 75% (rates may be too low or the fleet is short)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 55% (over-fleeted, sell underperformers)</td></tr></tbody></table></div>
 </div>
 </div>
 
       <div class="floor-rule">
         <div class="floor-rule-title">PRO TIP</div>
-        Below 55% time utilization on a class means you own too many of that machine for your market. Above 85% means you're turning away business. Both problems are fixable, but only if you measure by class, not fleet-wide.
+        Below 55% time utilization on a class means you own too many of that machine for your market. Above 75% usually means rates are too low or you're turning away business. Both problems are fixable, but only if you measure by class, not fleet-wide.
 </div>
 
       <div class="curr-section">
@@ -1113,7 +1113,7 @@ table {
         <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example:</strong> Total Fleet: 150 units. Units On Rent: 105. Units in Shop: 10. Units in Yard (idle): 35. Idle Fleet % = (35 / 150) &times; 100 = <strong style="color:var(--warning);">23.3% (PASS: Below 25% Target)</strong></p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&lt; 25% idle fleet (75%+ are on rent or in active shop work)</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">25% to 35%, bot proposed (too much iron sitting dead)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&gt; 35%, bot proposed (severe over-supply, disposition review required)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&lt; 25% idle fleet (75%+ are on rent or in active shop work)</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">25% to 35% (too much iron sitting dead)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&gt; 35% (severe over-supply, disposition review required)</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -1161,7 +1161,7 @@ table {
 </div>
         <div style="margin-top:10px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">PASS</td><td style="padding:8px;">More than $5,000 net contribution per unit (bot proposed line)</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">WARN</td><td style="padding:8px;">$0 to $5,000 net contribution (marginal, review rate or cost)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">FAIL</td><td style="padding:8px;">Negative net contribution (class is losing money, disposition candidate)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">PASS</td><td style="padding:8px;">$0 or more net contribution per unit</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">FAIL</td><td style="padding:8px;">Negative net contribution (class is losing money, disposition candidate)</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -1393,7 +1393,7 @@ table {
         <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example:</strong> Total Liabilities: $1,260,000. Total Assets: $4,200,000. Debt-to-Asset = ($1,260,000 / $4,200,000) &times; 100 = <strong style="color:var(--success);">30.0% (PASS: 30% or less)</strong></p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&lt; 30% (healthy leverage, majority equity)</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">30% to 45%, bot proposed (moderate leverage, monitor debt service coverage)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&gt; 45%, bot proposed (highly leveraged, vulnerable to market downturn)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&lt; 30% (healthy leverage, majority equity)</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">30% to 45% (moderate leverage, monitor debt service coverage)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&gt; 45% (highly leveraged, vulnerable to market downturn)</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -1530,7 +1530,7 @@ table {
         <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example:</strong> Total Customer Damage Repair Cost (12 mo): $186,000. Total Damage Invoiced to Customers: $158,000. Total Damage Collected: $143,000. Damage Recovery Rate = ($143,000 / $186,000) &times; 100 = <strong style="color:var(--warning);">76.9% (WARN: Below 85% target)</strong>. Gap: $43,000 in uncollected damage. Target improvement: 4-photo documentation + 48-hour estimate workflow + joint dispatch inspection.</p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&ge; 85% damage recovery rate</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">70% to 84%, bot proposed (documentation or collection process gaps)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 70%, bot proposed (severe, damage cost is eroding rental margin)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&ge; 85% damage recovery rate</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">70% to 84% (documentation or collection process gaps)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 70% (severe, damage cost is eroding rental margin)</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -1645,7 +1645,7 @@ table {
         <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example:</strong> Excavator Class: 10 available units, 14 active requests &rarr; ratio = 0.71 (<strong style="color:var(--danger);">UNDER-SUPPLIED</strong>: turning away 4 requests/month). Light Tower Class: 8 available units, 4 active requests &rarr; ratio = 2.0 (<strong style="color:var(--danger);">OVER-SUPPLIED</strong>: 4 units idle).</p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target Band</td><td style="padding:8px;">0.9 to 1.2 (balanced supply and demand)</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning</td><td style="padding:8px;">0.8 to 0.89, bot proposed (slightly under-supplied) or 1.21 to 1.5 (slightly over-supplied)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 0.8, bot proposed (severe stock-out) or &gt; 1.5 (severe over-supply)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target Band</td><td style="padding:8px;">0.9 to 1.2 (balanced supply and demand)</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning</td><td style="padding:8px;">0.8 to 0.89 (slightly under-supplied) or 1.21 to 1.5 (slightly over-supplied)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 0.8 (severe stock-out) or &gt; 1.5 (severe over-supply)</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -1681,7 +1681,7 @@ table {
         <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example:</strong> Trailing 30 days: 85 quotes sent, 52 won. Quote-to-Conversion = (52 / 85) &times; 100 = <strong style="color:var(--success);">61.2% (PASS: Above 60% Target)</strong>. Breakdown by class: Excavator 68% (PASS), Skid Steer 55% (WARN, check rate competitiveness), Boom Lift 42% (FAIL, rate too high or fleet too old for market).</p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&ge; 60% quote-to-conversion rate</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">45% to 59%, bot proposed (rates may be uncompetitive, audit rack rate vs. market)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 45%, bot proposed (severe rate or availability problem, review pricing and inventory)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Target</td><td style="padding:8px;">&ge; 60% quote-to-conversion rate</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">45% to 59% (rates may be uncompetitive, audit rack rate vs. market)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 45% (severe rate or availability problem, review pricing and inventory)</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -1718,7 +1718,7 @@ table {
         <p style="margin-top:10px; font-size:0.88rem;"><strong>Worked Example:</strong> Trailing 90 days: 150 moves, $48,000 total freight cost. Transport Cost/Move = $48,000 / 150 = <strong>$320/move</strong>. Freight charged to customers: $39,600. Freight Recovery = ($39,600 / $48,000) &times; 100 = <strong style="color:var(--warning);">82.5% (PASS: Above 80% Target)</strong>. Unrecovered freight: $8,400/quarter = $33,600/year absorbed.</p>
         <div style="margin-top:8px; font-size:0.85rem;">
           <strong>HEDS Target Benchmark:</strong>
-          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Freight Recovery Target</td><td style="padding:8px;">&ge; 80% of total freight cost recovered</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">60% to 79%, bot proposed (freight absorbing margin, raise delivery charge)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 60%, bot proposed (severe freight leakage, build freight into rental rate or charge separately)</td></tr></tbody></table></div>
+          <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Freight Recovery Target</td><td style="padding:8px;">&ge; 80% of total freight cost recovered</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Warning Band</td><td style="padding:8px;">60% to 79% (freight absorbing margin, raise delivery charge)</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Critical Fail</td><td style="padding:8px;">&lt; 60% (severe freight leakage, build freight into rental rate or charge separately)</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -2004,7 +2004,7 @@ table {
           <li><strong>Participants:</strong> Rental Manager, Branch Manager.</li>
         </ul>
         <p style="font-size:0.9rem; margin-top:8px; font-weight:700;">Standing Agenda:</p>
-        <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Time Utilization by Class</td><td style="padding:8px;">Trailing 7-day utilization vs. 65 to 75% target.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Dollar Utilization by Class</td><td style="padding:8px;">Trailing 12-month rental revenue &divide; OEC by class.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Rate Realization</td><td style="padding:8px;">Actual invoiced rate vs. rack rate for the week. Flag any class below 90%.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Stock-Out &amp; Turned-Away Revenue</td><td style="padding:8px;">Count and dollar value of unfulfilled requests.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Damage Recovery Status</td><td style="padding:8px;">New damage events, invoiced, collected, aging.</td></tr></tbody></table></div>
+        <div class="dash-table" style="margin:10px 0; font-size:0.85rem; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left;"><thead><tr style="border-bottom:2px solid var(--accent-color); color:var(--accent-color);"><th style="padding:8px;">Measure</th><th style="padding:8px;">Target</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Time Utilization by Class</td><td style="padding:8px;">Trailing 7-day utilization vs. 60 to 75% target.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Dollar Utilization by Class</td><td style="padding:8px;">Trailing 12-month rental revenue &divide; OEC by class.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Rate Realization</td><td style="padding:8px;">Actual invoiced rate vs. rack rate for the week. Flag any class below 90%.</td></tr><tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600; width:30%;">Stock-Out &amp; Turned-Away Revenue</td><td style="padding:8px;">Count and dollar value of unfulfilled requests.</td></tr><tr><td style="padding:8px; font-weight:600; width:30%;">Damage Recovery Status</td><td style="padding:8px;">New damage events, invoiced, collected, aging.</td></tr></tbody></table></div>
 </div>
 
       <div class="curr-section">
@@ -2023,9 +2023,9 @@ table {
             </thead>
             <tbody>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Rental Revenue</td><td style="padding:8px;">Total rental revenue (trailing 30 days)</td><td style="padding:8px;">Growing &ge; 10% YoY</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
-              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Time Utilization</td><td style="padding:8px;">Days on rent &divide; available days</td><td style="padding:8px;">65% to 75%</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
-              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Dollar Utilization</td><td style="padding:8px;">Annual rental revenue &divide; total OEC</td><td style="padding:8px;">55% or more</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
-              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Revenue Per Unit (by class)</td><td style="padding:8px;">Class revenue &divide; unit count</td><td style="padding:8px;">More than $5,000 per unit (bot proposed)</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
+              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Time Utilization</td><td style="padding:8px;">Days on rent &divide; calendar days in active fleet</td><td style="padding:8px;">60% to 75%</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
+              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Dollar Utilization</td><td style="padding:8px;">Annual rental revenue &divide; total fleet OEC</td><td style="padding:8px;">55% or more</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
+              <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Revenue Per Unit (by class)</td><td style="padding:8px;">Class revenue &divide; unit count</td><td style="padding:8px;">$0 or more net contribution per unit</td><td style="padding:8px;">PASS/FAIL</td></tr>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Rate Realization</td><td style="padding:8px;">Actual rate &divide; rack rate</td><td style="padding:8px;">&ge; 90%</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Damage Recovery Rate</td><td style="padding:8px;">Collected &divide; repair cost</td><td style="padding:8px;">&ge; 85%</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
               <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:8px; font-weight:600;">Fleet Downtime %</td><td style="padding:8px;">Down days &divide; days available for rent</td><td style="padding:8px;">&lt; 8%</td><td style="padding:8px;">PASS/WARN/FAIL</td></tr>
@@ -2109,8 +2109,8 @@ table {
       <div class="card">
         <div class="card-title">Enter Your Branch Numbers: Time Utilization</div>
         <div class="form-group">
-          <label for="dm1_avail_days">Total Available Rentable Days (units &times; 365 &minus; overhaul days)</label>
-          <input type="number" id="dm1_avail_days" value="4260" placeholder="Enter total available days" oninput="calcMod1()">
+          <label for="dm1_avail_days">Calendar Days in Active Fleet (units &times; 365, shop days stay in)</label>
+          <input type="number" id="dm1_avail_days" value="4380" placeholder="Enter total available days" oninput="calcMod1()">
 </div>
         <div class="form-group">
           <label for="dm1_on_rent_days">Total Days On Rent</label>
@@ -2130,7 +2130,7 @@ table {
           <div class="card-title">Time Utilization Diagnostic</div>
           <div class="metric-box">
             <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">TIME UTILIZATION %</div>
-            <div class="metric-val" id="dm1_res_time">70.0%</div>
+            <div class="metric-val" id="dm1_res_time">68.0%</div>
             <div id="dm1_status" class="metric-status status-pass">PASS</div>
 </div>
           <div class="metric-box">
@@ -2144,8 +2144,8 @@ table {
           <ul class="checklist">
             <li><input type="checkbox" id="dm1_chk1"> Verified Rental Contract Detail Extract (trailing 12 months)</li>
             <li><input type="checkbox" id="dm1_chk2"> Verified Fleet Availability Calendar (trailing 365 days by unit)</li>
-            <li><input type="checkbox" id="dm1_chk3"> Verified major overhaul days excluded</li>
-            <li><input type="checkbox" id="dm1_chk4"> Verified Total Available Days = units &times; 365 &minus; overhaul days</li>
+            <li><input type="checkbox" id="dm1_chk3"> Verified shop and overhaul days kept in the count</li>
+            <li><input type="checkbox" id="dm1_chk4"> Verified Calendar Days in Active Fleet = units &times; 365, less only retired or disposed units</li>
             <li><input type="checkbox" id="dm1_chk5"> Verified yard inventory count for idle fleet %</li>
           </ul>
 </div>
@@ -2558,13 +2558,13 @@ table {
             <tr style="border-bottom:1px solid var(--border-color);">
               <td style="padding:10px; font-weight:600;">Time Utilization</td>
               <td style="padding:10px;" id="s_val_time">--</td>
-              <td style="padding:10px;">65% to 75%</td>
+              <td style="padding:10px;">60% to 75%</td>
               <td style="padding:10px;" id="s_stat_time">--</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border-color);">
               <td style="padding:10px; font-weight:600;">Dollar Utilization</td>
               <td style="padding:10px;" id="s_val_dollar">--</td>
-              <td style="padding:10px;">55% or more (WARN 50 to 54.9%, bot proposed)</td>
+              <td style="padding:10px;">55% or more (WARN 50 to 54.9%)</td>
               <td style="padding:10px;" id="s_stat_dollar">--</td>
             </tr>
             <tr style="border-bottom:1px solid var(--border-color);">
@@ -2607,7 +2607,7 @@ table {
             <tr style="border-bottom:1px solid var(--border-color);">
               <td style="padding:10px; font-weight:600;">Net Contribution per Unit (average across classes)</td>
               <td style="padding:10px;" id="s_val_rpu">--</td>
-              <td style="padding:10px;">More than $5,000 per unit (bot proposed)</td>
+              <td style="padding:10px;">$0 or more per unit</td>
               <td style="padding:10px;" id="s_stat_rpu">--</td>
             </tr>
             <tr>
@@ -2906,8 +2906,8 @@ function switchMainSection(secId, btnEl) {
       var timeUtil = (onRentDays / availDays) * 100;
       document.getElementById('dm1_res_time').innerText = timeUtil.toFixed(1) + '%';
       document.getElementById('s_val_time').innerText = timeUtil.toFixed(1) + '%';
-      if (timeUtil >= 65 && timeUtil <= 75) { setStatus('dm1_status', 'PASS', 'status-pass'); setScoreStatus('s_stat_time', '<span class="metric-status status-pass">PASS</span>', '', '', 'pass'); }
-      else if ((timeUtil >= 55 && timeUtil < 65) || (timeUtil > 75 && timeUtil <= 85)) { setStatus('dm1_status', 'WARN', 'status-warn'); setScoreStatus('s_stat_time', '', '<span class="metric-status status-warn">WARN</span>', '', 'warn'); }
+      if (timeUtil >= 60 && timeUtil <= 75) { setStatus('dm1_status', 'PASS', 'status-pass'); setScoreStatus('s_stat_time', '<span class="metric-status status-pass">PASS</span>', '', '', 'pass'); }
+      else if ((timeUtil >= 55 && timeUtil < 60) || (timeUtil > 75)) { setStatus('dm1_status', 'WARN', 'status-warn'); setScoreStatus('s_stat_time', '', '<span class="metric-status status-warn">WARN</span>', '', 'warn'); }
       else { setStatus('dm1_status', 'FAIL', 'status-fail'); setScoreStatus('s_stat_time', '', '', '<span class="metric-status status-fail">FAIL</span>', 'fail'); }
     }
     if (totalUnits > 0) {
@@ -2962,8 +2962,7 @@ function switchMainSection(secId, btnEl) {
       totalUnits += row.units;
       if (netUnit < 0) negCount++;
       var statusClass, statusText;
-      if (netUnit > 5000) { statusClass = 'status-pass'; statusText = 'PASS'; }
-      else if (netUnit >= 0) { statusClass = 'status-warn'; statusText = 'WARN'; }
+      if (netUnit >= 0) { statusClass = 'status-pass'; statusText = 'PASS'; }
       else { statusClass = 'status-fail'; statusText = 'FAIL'; }
       var tr = document.createElement('tr');
       tr.id = 'class_row_' + i;
@@ -3017,8 +3016,7 @@ function switchMainSection(secId, btnEl) {
         if (rev_cell) rev_cell.textContent = '$' + revUnit.toLocaleString();
         if (cost_cell) cost_cell.textContent = '$' + costUnit.toLocaleString();
         var statusClass, statusText;
-        if (netUnit > 5000) { statusClass = 'status-pass'; statusText = 'PASS'; }
-        else if (netUnit >= 0) { statusClass = 'status-warn'; statusText = 'WARN'; }
+        if (netUnit >= 0) { statusClass = 'status-pass'; statusText = 'PASS'; }
         else { statusClass = 'status-fail'; statusText = 'FAIL'; }
         if (net_cell) {
           net_cell.style.color = netUnit >= 0 ? 'var(--success)' : 'var(--danger)';
@@ -3504,12 +3502,12 @@ function switchMainSection(secId, btnEl) {
     "module": "Module 2: Fleet Utilization",
     "module_id": "c_m2",
     "type": "calc",
-    "question": "A class of 12 excavators has 4,260 net available days (12 × 365 − 120 overhaul days). The units were on rent for 2,980 days. What is the time utilization percentage?",
+    "question": "A class of 12 excavators has 4,380 calendar days in the active fleet (12 × 365). That includes 120 overhaul days. The units were on rent for 2,980 days. What is the time utilization percentage?",
     "options": [
       "65.0%",
       "75.0%",
       "80.0%",
-      "70.0%"
+      "68.0%"
     ]
   
 },
@@ -3522,7 +3520,7 @@ function switchMainSection(secId, btnEl) {
     "options": [
       "45% to 55%",
       "55% to 65%",
-      "65% to 75%",
+      "60% to 75%",
       "85% to 95%"
     ]
   
@@ -3534,7 +3532,7 @@ function switchMainSection(secId, btnEl) {
     "type": "mc",
     "question": "Which calculation gives time utilization for a rental class?",
     "options": [
-      "Days on rent divided by available rentable days, times 100",
+      "Days on rent divided by calendar days in the active fleet, times 100",
       "Annual rental revenue divided by total OEC, times 100",
       "Actual invoiced rate divided by rack rate, times 100",
       "Down days divided by days available for rent, times 100"
@@ -3560,7 +3558,7 @@ function switchMainSection(secId, btnEl) {
     "module": "Module 2: Fleet Utilization",
     "module_id": "c_m2",
     "type": "scenario",
-    "question": "Your light tower class has 8 units and only 1,200 days on rent out of 2,920 available days (41.1% time utilization). Under standard practice, what is the correct action?",
+    "question": "Your light tower class has 8 units and only 1,200 days on rent out of 2,920 calendar days in the active fleet (41.1% time utilization). Under standard practice, what is the correct action?",
     "options": [
       "Buy more light towers, the class is under-supplied",
       "Sell underperforming light towers, the class is over-supplied for your market",
@@ -3700,7 +3698,7 @@ function switchMainSection(secId, btnEl) {
     "module": "Module 3: Rate Strategy",
     "module_id": "c_m3",
     "type": "mc",
-    "question": "HEDS uses a bot proposed range here. What is the typical average rental duration for construction equipment?",
+    "question": "What is the typical average rental duration for construction equipment?",
     "options": [
       "3-7 days",
       "14-28 days",

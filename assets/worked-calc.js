@@ -59,7 +59,7 @@
       kpi: 'time_utilization', format: 'pct', resultLabel: 'Time Utilization',
       inputs: [
         { id: 'onrent', label: 'Total days units were on rent', value: 2980 },
-        { id: 'avail', label: 'Net available rentable days', value: 4260 }
+        { id: 'avail', label: 'Calendar days in the active fleet (units times 365)', value: 4380 }
       ],
       compute: function (v) { return v.avail ? (v.onrent / v.avail) * 100 : null; },
       sync: function (res, v) { setDash('dm1_on_rent_days', v.onrent); setDash('dm1_avail_days', v.avail); }

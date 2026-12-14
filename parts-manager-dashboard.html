@@ -1141,7 +1141,7 @@ table {
           <div class="example-badge">KPI 8: Parts-to-Labor Ratio</div>
           <div class="formula-expr">Shop Parts $ / Total Work Order Labor $ (customer, warranty and internal)</div>
           <p class="formula-note">Work orders only (no counter sales). One dealer-wide ratio, not split by cat class.</p>
-          <div class="formula-result">$120K / $100K = $1.20:1 (Target: $1:$1. The PASS band of $1.00 to $1.50 is bot proposed.)</div>
+          <div class="formula-result">$120K / $100K = $1.20:1 (Target: $1:$1)</div>
           <p class="formula-note">Service shop partnership. The classic rule of thumb is $1 of parts sales for every $1 of labor sales on work orders, which supports profit in both departments. Below $1:1 indicates missed parts quotes or external buying. Well above $1:1, check that all labor is being billed.</p>
         </div>
         <div class="formula-card">
@@ -1275,7 +1275,7 @@ table {
     <div class="metric-box kpi-tile"><div class="kpi-label">05 Gross Turns</div><div class="metric-val" id="m5_res">3.6x</div><div id="m5_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: 3.0x to 4.0x</div><div class="kpi-desc" id="m5_note" style="color:var(--warning);"></div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">06 Stock Order</div><div class="metric-val" id="m6_res">75.0%</div><div id="m6_status" class="metric-status status-warn">WARN</div><div class="kpi-desc">Target: &ge; 80%</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">07 Obsolescence</div><div class="metric-val" id="m7_res">9.0%</div><div id="m7_status" class="metric-status status-warn">WARN</div><div class="kpi-desc">Target: &lt; 5% (WARN 5 to 10%, FAIL over 10%)</div></div>
-    <div class="metric-box kpi-tile"><div class="kpi-label">08 Parts/Labor (secondary)</div><div class="metric-val" id="m8_res">$1.20 : $1</div><div id="m8_status" class="metric-status status-pass">PASS</div><div class="kpi-desc">Target: $1:$1 (PASS $1.00 to $1.50, bot proposed)</div></div>
+    <div class="metric-box kpi-tile"><div class="kpi-label">08 Parts/Labor (secondary)</div><div class="metric-val" id="m8_res">$1.20 : $1</div><div id="m8_status" class="metric-status">No grade</div><div class="kpi-desc">Target: $1:$1</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">09 First-Time Fill Rate</div><div class="metric-val" id="m9_res">92.4%</div><div id="m9_status" class="metric-status status-pass">PASS</div><div class="kpi-desc" id="m9_views">Target &ge; 90%. Counter 90.0%, service 94.7% (lines filled from stock divided by lines requested)</div></div>
     <div class="metric-box kpi-tile"><div class="kpi-label">10 Days of Supply (blended)</div><div class="metric-val" id="s_val_m10">101 days</div><div id="s_stat_m10"><span class="metric-status status-warn">WARN</span></div><div class="kpi-desc">Blended average for the whole inventory, plus each part&#39;s own days judged by its movement. 90 days or less blended is the HEDS starting point</div></div>
   </div>
@@ -1446,8 +1446,8 @@ table {
         <div class="metric-box">
           <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">PARTS-TO-LABOR RATIO</div>
           <div class="metric-val" id="dash_m8_hero">$1.20 : $1</div>
-          <div id="dash_m8_status" class="metric-status status-pass">PASS</div>
-          <div class="kpi-desc">Target: $1 : $1. PASS $1.00 to $1.50, bot proposed.</div>
+          <div id="dash_m8_status" class="metric-status">No grade</div>
+          <div class="kpi-desc">Target: $1 : $1.</div>
           <div class="kpi-desc">Work orders only (no counter sales). One dealer-wide ratio.</div>
         </div>
       </div>
@@ -1513,7 +1513,7 @@ table {
             <tr><td>Parts Salaries as a Percent of Parts Gross Profit</td><td id="s_val_m4">26.7%</td><td>&le; 30%</td><td id="s_stat_m4"><span class="metric-status status-pass">PASS</span></td></tr>
             <tr><td colspan="4" style="padding:12px 10px 6px 10px; font-weight:800; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted);">Secondary measures (3)</td></tr>
             <tr><td>Parts Share of Dealership Gross Margin</td><td id="s_val_m3">25.0%</td><td>25%-30%</td><td id="s_stat_m3"><span class="metric-status status-pass">PASS</span></td></tr>
-            <tr><td>Parts to Labor Ratio</td><td id="s_val_m8">$1.20 : $1</td><td>$1 : $1</td><td id="s_stat_m8"><span class="metric-status status-pass">PASS</span></td></tr>
+            <tr><td>Parts to Labor Ratio</td><td id="s_val_m8">$1.20 : $1</td><td>$1 : $1</td><td id="s_stat_m8"><span class="metric-status">No grade</span></td></tr>
             <tr id="kpi-days-of-supply"><td>Days of Supply</td><td id="s_val_m10_sub">101 days</td><td>Two measures. The blended average days of supply for the whole inventory, with 90 days or less as the HEDS starting point, and each part&#39;s own days of supply, judged by how fast that part moves.</td><td id="s_stat_m10_sub"><span class="metric-status status-warn">WARN</span></td></tr>
           </tbody>
         </table>
@@ -1679,14 +1679,14 @@ table {
       });
     }
 
-    var STATUS_CLASS = { PASS: 'status-pass', WARN: 'status-warn', FAIL: 'status-fail' };
+    var STATUS_CLASS = { PASS: 'status-pass', WARN: 'status-warn', FAIL: 'status-fail', 'No grade': '' };
     function statusSpan(grade) { return '<span class="metric-status ' + STATUS_CLASS[grade] + '">' + grade + '</span>'; }
 
     function setStatus(elId, statusText) {
       var el = document.getElementById(elId);
       if (el) {
         el.innerText = statusText;
-        el.className = 'metric-status ' + (STATUS_CLASS[statusText] || 'status-fail');
+        el.className = 'metric-status ' + (statusText in STATUS_CLASS ? STATUS_CLASS[statusText] : 'status-fail');
       }
     }
 
@@ -1731,7 +1731,7 @@ table {
       }
     }
 
-    // KPI 4: parts salary target is 30% of parts gross profit or less (HEDS standard). WARN band up to 32% is bot proposed.
+    // KPI 4: parts salary target is 30% of parts gross profit or less (HEDS standard). WARN up to 32%.
     function calcMod4() {
       var salary = parseFloat(document.getElementById('m4_salary').value) || 0;
       var gp = parseFloat(document.getElementById('m4_gp').value) || 0;
@@ -1756,7 +1756,7 @@ table {
       calcMod10();
     }
 
-    // KPI 6: stock order target is 80% of receipts (HEDS standard). WARN floor of 65% is bot proposed.
+    // KPI 6: stock order target is 80% of receipts (HEDS standard). WARN floor of 65%.
     function calcMod6() {
       var stock = parseFloat(document.getElementById('m6_stock_receipts').value) || 0;
       var total = parseFloat(document.getElementById('m6_total_receipts').value) || 0;
@@ -1784,14 +1784,8 @@ table {
       if (labor > 0) {
         var ratio = parts / labor;
         var ratioStr = '$' + ratio.toFixed(2) + ' : $1';
-        // Target 1:1 on all work order labor. Bands are bot proposed: PASS 1.00-1.50, WARN 0.90-0.99 or 1.51-2.00, FAIL under 0.90 or over 2.00. Grades the displayed value.
-        ratio = Math.round(ratio * 100) / 100;
-        var g;
-        if (ratio >= 1.0 && ratio <= 1.5) g = 'PASS';
-        else if (ratio >= 0.90 && ratio < 1.0) g = 'WARN';
-        else if (ratio > 1.5 && ratio <= 2.0) g = 'WARN';
-        else g = 'FAIL';
-        showKpi(8, ratioStr, g);
+        // Target 1:1 on all work order labor. No grade until HEDS sets the bands.
+        showKpi(8, ratioStr, 'No grade');
       }
     }
 
