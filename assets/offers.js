@@ -7,7 +7,7 @@
   'use strict';
 
   var BOOK = 'https://calendar.app.google/8R2rX7THVQffsytT8';
-  var FINE = 'Your quote covers the agreed scope, plus any travel, lodging or meals.';
+  var FINE = 'Your quote covers the agreed scope, plus any travel, lodging, or meals.';
   var FINE_REMOTE = 'Your quote covers the agreed scope.';
   var QUOTE_TOPICS = {
     analysis: 'oha',
@@ -28,16 +28,16 @@
 
     analysis: {
       title: 'Financial and Operational Health Analysis',
-      lead: 'This is a remote review of one branch. There is no onsite visit.',
+      lead: 'This is a remote review of one branch.',
       steps: [
         { h: 'Send your reports', t: 'You send your P&L and the standard service and parts reports for the branch from your dealer system.' },
-        { h: 'We review the numbers', t: 'HEDS reviews the branch reports remotely against our benchmarks and identifies where performance is falling short.' },
+        { h: 'We review the numbers', t: 'We check the branch reports remotely against our benchmarks and find where performance falls short.' },
         { h: 'Receive your report', t: 'You receive a written report on the branch with recommendations.' }
       ],
       deliver: 'Your branch performance against HEDS benchmarks, a projection of what closing each gap is worth in dollars calculated from your own numbers, and a written report with recommendations for the branch.',
       see: { links: [{ t: 'Dealer KPI Library', h: 'dealer-kpi-library.html' }], then: 'then, when findings are presented, talk about the ', next: { t: '90-day pilot implementation', h: 'index.html#pilot' } },
       price: [ { label: 'Financial and Operational Health Analysis, one branch, remote' } ],
-      note: 'If you want an onsite review, the Single Location Audit is the onsite option.',
+      note: 'If you want an onsite review, the Single-Location Audit is the onsite option.',
       extra: true, travel: false,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -54,7 +54,7 @@
       deliver: 'A findings report with dollar quantified leaks, a department by department scorecard against industry benchmarks, and a prioritized fix list ranked by dollar impact and ease of implementation.',
       see: { links: [{ t: 'Due Diligence Scorecard', h: 'due-diligence-scorecard.html' }], then: 'then book the ', next: { t: 'Financial and Operational Health Analysis', h: 'index.html#health-analysis' } },
       price: [
-        { label: 'Single Location Audit, 8 hours' },
+        { label: 'Single-Location Audit, 8 hours' },
         { label: 'Full Branch Audit, 16 hours' },
         { label: 'Multi-Branch Audit, 1 day per site' },
         { label: 'Multi-Branch Audit, 2 days per site' },
@@ -71,13 +71,13 @@
       steps: [
         { h: 'Take the assessment', t: 'Step one: the Management Readiness Score shows where to focus with each manager. Each manager sits the proctored 50 question assessment and gets a score report.' },
         { h: 'Scope the course', t: 'You book a discovery call, and HEDS recommends the right track and agrees the dates for the manager or managers who will attend.' },
-        { h: 'Send the pre-work', t: 'Three to five days before the course, you send four standard reports, and HEDS returns a one page Current State Scorecard.' },
+        { h: 'Send the pre-work', t: 'Three to five days before the course, you send four standard reports, and HEDS returns a one-page Current State Scorecard.' },
         { h: 'Five days onsite', t: 'The manager spends five days at your location with classroom work, floor time and live process redesign using your real data.' },
         { h: 'Leave with a plan', t: 'By the end of the week the manager has built a personal scorecard and a written 90 day action plan from your own numbers.' }
       ],
-      deliver: 'A personal scorecard, a signed and dated 90 day action plan, an interactive dashboard you keep, the 50 question Management Readiness Score assessment with a score report and implementation templates.',
+      deliver: 'A personal scorecard, a signed and dated 90-day action plan, an interactive dashboard you keep, the 50 question Management Readiness Score assessment with a score report and implementation templates.',
       see: { links: [{ t: 'Service Manager', h: 'service-manager-dashboard.html' }, { t: 'Parts Manager', h: 'parts-manager-dashboard.html' }, { t: 'Rental Manager', h: 'rental-manager-dashboard.html' }, { t: 'Rental Service Manager', h: 'rental-service-manager-dashboard.html' }], then: 'then book a discovery call to choose your course.' },
-      price: [ { label: 'Any one of the four courses' } ],
+      price: [ { label: 'Any one of the four live courses' } ],
       priceList: ['Service Manager', 'Parts Manager', 'Rental Manager', 'Rental Service Manager'],
       note: 'Location packages for several managers are scoped on a discovery call. Branch Manager and Regional and Executive Leadership courses are in development.',
       extra: true, travel: true,
@@ -102,12 +102,11 @@
 
     fleet: {
       title: 'HEDS for Fleet Owners',
-      lead: 'For construction companies, municipal fleets and utility fleets that own heavy equipment and want to manage it on the fleet KPIs the industry uses.',
       steps: [
         { h: 'Talk with HEDS', t: 'You book a discovery call to agree which machines and equipment classes you want reviewed.' },
         { h: 'Send the history', t: 'You send each machine\u2019s engine hours, working hours, down days and total repair and maintenance cost for the period you want to judge.' },
         { h: 'HEDS reads the record', t: 'HEDS works out utilization, availability, cost per operating hour and repair and maintenance cost against replacement value, and reviews preventive maintenance compliance and the causes of downtime.' },
-        { h: 'You decide', t: 'You use the findings to decide whether to repair, rebuild, replace, rent or buy.' }
+        { h: 'You decide', t: 'You use the findings to decide whether to repair, rebuild, replace, rent, or buy.' }
       ],
       deliver: 'A written read of your fleet against the fleet KPIs on this page, with the cost and downtime history for each machine you want to judge.',
       see: { links: [{ t: 'fleet KPI table', h: 'index.html#fleet-kpis' }], then: 'then book a discovery call to talk about your fleet.' },
@@ -123,7 +122,7 @@
       steps: [
         { h: 'Findings are presented', t: 'HEDS presents the findings from the Financial and Operational Health Analysis or an onsite audit. You agree which leaks the 90-day term will address first.' },
         { h: 'Agree the term', t: 'You and HEDS agree the 90-day scope, the managers we will coach, the onsite days, and the weekly operating rhythm for the term.' },
-        { h: 'We lead the work', t: 'HEDS leads the turnaround for the fixed 90-day term and coaches the service and parts managers as the work proceeds.' },
+        { h: 'We lead the work', t: 'We lead the turnaround and coach the service and parts managers as the work proceeds.' },
         { h: 'Review the term', t: 'At the end of the 90 days you review the work against the plan and decide whether to continue with further implementation work or an operating seat.' }
       ],
       deliver: 'HEDS leads the operational turnaround for a fixed 90-day term and coaches the service and parts managers through that term.',
@@ -131,7 +130,6 @@
       price: [
         { label: '90-day pilot implementation' }
       ],
-      note: 'The 90-day term is scoped after the findings are presented.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     },
@@ -149,7 +147,7 @@
       price: [
         { label: 'Fractional Executive seat' }
       ],
-      note: 'This applies to every seat, from General Manager and Fleet Manager to senior operations, product support, and sales and business development roles.',
+      note: 'This applies to every seat.',
       travel: true,
       cta: { label: 'Book a Discovery Call', href: BOOK }
     }
@@ -186,7 +184,7 @@
   OFFERS['analysis-cta'] = {
     title: OFFERS.analysis.title,
     compact: true,
-    lead: 'When a KPI on this page is falling short, the Financial and Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.',
+    lead: 'When a KPI on this page is falling short, the Health Analysis is a practical place to start. This is a remote review of one branch.',
     deliver: OFFERS.analysis.deliver,
     price: OFFERS.analysis.price,
     note: OFFERS.analysis.note,
@@ -356,7 +354,7 @@
       '';
   }
 
-  var GENERIC_LEAD = 'When a KPI on this page is falling short, the Financial and Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.';
+  var GENERIC_LEAD = 'When a KPI on this page is falling short, the Health Analysis is a practical place to start. This is a remote review of one branch.';
 
   function updateOhaHooks() {
     var hooks = document.querySelectorAll('[data-oha-hook]');
@@ -364,7 +362,7 @@
       var hook = hooks[i];
       var name = weakestKpiName(hookScope(hook));
       var next = name
-        ? ('Your numbers flag ' + name + ' as a weak KPI. The Financial and Operational Health Analysis is a practical place to start. This is a remote review of one branch. There is no onsite visit.')
+        ? ('Your numbers flag ' + name + ' as a weak KPI. The Financial and Operational Health Analysis is a practical place to start. This is a remote review of one branch.')
         : GENERIC_LEAD;
       if (hook.textContent !== next) hook.textContent = next;
     }

@@ -29,7 +29,7 @@
     rsd: ['HEDS Rental Service Manager Dashboard', 'rental-service-manager-dashboard.html']
   };
 
-  var oec = T && T.maintenance_cost_oec ? T.maintenance_cost_oec.text : '8% to 10% of OEC. Above 10% is a WARN.';
+  var oec = T && T.maintenance_cost_oec ? T.maintenance_cost_oec.text : '8% to 10% of OEC a year, with a warning above 10%';
 
   var CORE = [
     ['Equipment Utilization',
