@@ -853,8 +853,8 @@ table {
 <!-- ================================================================= -->
 <!-- SECTION 1: TRAINING CURRICULUM (WORKED INDUSTRY EXAMPLES) -->
 <!-- ================================================================= -->
-<div id="sec_curriculum" class="section-container active">
 <p class="heds-example-note">Example: the dollar figures on this page come from a sample dealer. They are not HEDS prices or targets.</p>
+<div id="sec_curriculum" class="section-container active">
   <div class="module-dropdown">
     <button class="dropdown-toggle active" onclick="toggleDropdown()">
       <span id="dropdown-label">▼ MENU - Day 1 Slot 1: Module 1: ERP Report Mapping</span>
@@ -2402,7 +2402,7 @@ table {
       </div>
 
       <div class="floor-rule">
-        <strong>PRO TIP.</strong> The plan is not a suggestion. The participant signs it, dates it, and commits to a 30-day review with their facilitator. No plan, no Management Readiness Score.
+        <strong>PRO TIP.</strong> The plan is not a suggestion. The participant signs it, dates it, and commits to a 30-day review with their HEDS instructor. No plan, no Management Readiness Score.
       </div>
 
       <div class="spec-box">
@@ -2436,7 +2436,6 @@ table {
 <!-- SECTION 2: INTERACTIVE OPERATING DASHBOARD (ENTRY) -->
 <!-- ================================================================= -->
 <div id="sec_dashboard" class="section-container">
-<p class="heds-example-note">Example: the dollar figures on this page come from a sample dealer. They are not HEDS prices or targets.</p>
   <nav class="nav-tabs">
     <button class="tab-btn active" onclick="switchDashTab('dash_m1', this)">M1: Absorption</button>
     <button class="tab-btn" onclick="switchDashTab('dash_ex', this)">Midday Gap</button>
@@ -2953,7 +2952,6 @@ table {
 <!-- SECTION 3: ASSESSMENT TEST                                        -->
 <!-- ================================================================= -->
 <div id="sec_test" class="section-container">
-<p class="heds-example-note">Example: the dollar figures in these questions come from a sample dealer. They are not HEDS prices or targets.</p>
 
   <!-- Sign-in Screen -->
   <div id="test_signin" class="card">
@@ -3132,7 +3130,7 @@ function switchMainSection(secId, btnEl) {
   function calcMod2() {
     const lateCount = parseFloat(document.getElementById('m2_late_count').value) || 0;
     const lateDollars = parseFloat(document.getElementById('m2_late_dollars').value) || 0;
-    // 48-hour close standard (Daniel, Oct 23 2026): count AND dollars of work orders not closed (invoiced) within 48 hours of last labor. No aging tiers.
+    // 48-hour close standard: count AND dollars of work orders not closed (invoiced) within 48 hours of last labor. No aging tiers.
     const onTime = (lateCount === 0 && lateDollars === 0);
     document.getElementById('m2_res_late_count').innerText = lateCount.toLocaleString() + (lateCount === 1 ? ' WO' : ' WOs');
     document.getElementById('m2_res_late_dollars').innerText = '$' + lateDollars.toLocaleString();
@@ -3187,7 +3185,7 @@ function switchMainSection(secId, btnEl) {
       const fe = (fb / fc) * 100;
       document.getElementById('m3_res_field').innerText = fe.toFixed(1) + '%';
       document.getElementById('s_val_field').innerText = fe.toFixed(1) + '%';
-      // Daniel, Oct 23 2026: 80-110% PASS; above 130% WARN (check time coding). 110-130% graded PASS (top performer), a HEDS choice. Grades the displayed value.
+      // 80-110% PASS; above 130% WARN (check time coding). 110-130% graded PASS (top performer). Grades the displayed value.
       const feR = Math.round(fe * 10) / 10;
       if (feR > 130) { setStatus('m3_status_field', 'WARN: CHECK TIME CODING', 'status-warn'); document.getElementById('s_stat_field').innerHTML = '<span class="metric-status status-warn">WARN</span>'; }
       else if (feR > 110) { setStatus('m3_status_field', 'PASS (TOP PERFORMER)', 'status-pass'); document.getElementById('s_stat_field').innerHTML = '<span class="metric-status status-pass">PASS</span>'; }
@@ -3413,7 +3411,7 @@ function switchMainSection(secId, btnEl) {
     "module": "Module 2: Absorption & Margin",
     "module_id": "c_m1",
     "type": "calc",
-    "question": "Your Service Gross Profit is $245,000, your Parts Gross Profit is $315,000 and your Rental Gross Profit is $105,000. Your total expenses, fixed plus variable, are $700,000. What is your Total Product Support Absorption? These are example figures.",
+    "question": "Your Service Gross Profit is $245,000, your Parts Gross Profit is $315,000 and your Rental Gross Profit is $105,000. Your total expenses, fixed plus variable, are $700,000. What is your Total Product Support Absorption?",
     "options": [
       "95.0%",
       "80.0%",
@@ -4252,7 +4250,7 @@ function switchMainSection(secId, btnEl) {
   var HEDS_RELAY_MSG = {
     pending: 'Sending your answers to HEDS\u2026',
     ok: 'Your answers were sent to HEDS. HEDS will grade them and return your result.',
-    fail: 'We could not confirm that your answers reached HEDS. Use the email button below to send them, or print this page and give it to your facilitator.'
+    fail: 'We could not confirm that your answers reached HEDS. Use the email button below to send them, or print this page and give it to your HEDS instructor.'
   };
   function hedsRenderRelayStatus(state) {
     var el = document.getElementById('result_relay_status');

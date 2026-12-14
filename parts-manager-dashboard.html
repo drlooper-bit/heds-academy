@@ -853,8 +853,8 @@ table {
 <!-- ================================================================= -->
 <!-- SECTION 1: TRAINING CURRICULUM (WORKED INDUSTRY EXAMPLES) -->
 <!-- ================================================================= -->
-<div id="sec_curriculum" class="section-container active">
 <p class="heds-example-note">Example: the dollar figures on this page come from a sample dealer. They are not HEDS prices or targets.</p>
+<div id="sec_curriculum" class="section-container active">
 
   <div class="trajectory-bar">
     <div>
@@ -1216,7 +1216,7 @@ table {
 
       <div class="floor-rule">
         <div class="floor-rule-title">PRO TIP</div>
-        The plan is not a suggestion. The Parts Manager signs it, dates it, and commits to a 30-day review with their facilitator. No plan, no Management Readiness Score.
+        The plan is not a suggestion. The Parts Manager signs it, dates it, and commits to a 30-day review with their HEDS instructor. No plan, no Management Readiness Score.
       </div>
 
       <div class="diploma-frame" id="cert_doc">
@@ -1225,17 +1225,17 @@ table {
         <div style="font-size:0.85rem; color:var(--muted); margin-bottom:18px;">HEDS Operating Discipline Academy</div>
         <div style="font-size:1.8rem; font-weight:800; color:var(--accent-color); margin-bottom:18px;">Management Readiness Score</div>
         <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">HEDS issues this Management Readiness Score to</div>
-        <div id="cert_name" style="font-size:1.6rem; font-weight:700; color:var(--fg); margin:0 auto 18px; border-bottom:1px solid var(--border-color); padding-bottom:10px; max-width:480px;">[Participant Name]</div>
+        <div id="cert_name" style="font-size:1.6rem; font-weight:700; color:var(--fg); margin:0 auto 18px; border-bottom:1px solid var(--border-color); padding-bottom:10px; max-width:480px;">Sample Manager</div>
         <p style="font-size:0.9rem; color:var(--muted); max-width:560px; margin:0 auto 24px;">after the manager completes all 6 Parts Manager curriculum modules covering the 7 core KPIs, the capstone 90-day action plan, and the assessment.</p>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid var(--border-color); padding-top:18px; flex-wrap:wrap;">
           <div style="text-align:left;">
             <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">Issue Date</div>
-            <strong id="cert_date">[Issue Date]</strong>
+            <strong id="cert_date">Sample Date</strong>
           </div>
           <div class="diploma-seal">HEDS<br>SCORE<br>SUMMARY</div>
           <div style="text-align:right;">
             <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">Management Readiness Score</div>
-            <strong id="cert_score" style="color:var(--accent-color);">[Score]</strong>
+            <strong id="cert_score" style="color:var(--accent-color);">Sample Score</strong>
           </div>
         </div>
       </div>
@@ -1247,7 +1247,6 @@ table {
 <!-- SECTION 2: INTERACTIVE OPERATING DASHBOARD (ENTRY) -->
 <!-- ================================================================= -->
 <div id="sec_dashboard" class="section-container">
-<p class="heds-example-note">Example: the dollar figures on this page come from a sample dealer. They are not HEDS prices or targets.</p>
 
   <div class="card">
     <div class="card-title">
@@ -1546,7 +1545,6 @@ table {
 <!-- SECTION 3: ASSESSMENT TEST                                        -->
 <!-- ================================================================= -->
 <div id="sec_test" class="section-container">
-<p class="heds-example-note">Example: the dollar figures in these questions come from a sample dealer. They are not HEDS prices or targets.</p>
 
   <!-- Sign-in Screen -->
   <div id="test_signin" class="card">
@@ -1702,7 +1700,7 @@ table {
       if (s) s.innerHTML = statusSpan(grade);
     }
 
-    // === CALCULATOR FUNCTIONS (math preserved; targets per settled HEDS standards) ===
+    // === CALCULATOR FUNCTIONS (math preserved; targets per HEDS standards) ===
     function calcMod1() {
       var rev = parseFloat(document.getElementById('m1_parts_rev').value) || 0;
       var cost = parseFloat(document.getElementById('m1_parts_cost').value) || 0;
@@ -1750,7 +1748,7 @@ table {
       if (inv > 0) {
         var turns = cos / inv;
         var turnsR = Math.round(turns * 10) / 10; // grade the value that is displayed
-        // B2 (Daniel, Oct 23 2026): 3-4x PASS; below 3x WARN (too much stock); above 4x WARN (generally too little stock). No FAIL for being high.
+        // 3-4x PASS; below 3x WARN (too much stock); above 4x WARN (generally too little stock). No FAIL for being high.
         var m5note = document.getElementById('m5_note');
         if (m5note) m5note.innerText = turnsR < 3 ? 'Below 3x: too much stock' : (turnsR > 4 ? 'Above 4x: generally too little stock' : '');
         showKpi(5, turns.toFixed(1) + 'x', (turnsR >= 3 && turnsR <= 4) ? 'PASS' : 'WARN');
@@ -1775,7 +1773,7 @@ table {
       if (total > 0) {
         var pct = (obs / total) * 100;
         var pctR = Math.round(pct * 10) / 10; // grade the value that is displayed
-        // B1 (Daniel, Oct 23 2026): PASS under 5%, WARN 5-10%, FAIL over 10%
+        // PASS under 5%, WARN 5-10%, FAIL over 10%
         showKpi(7, pct.toFixed(1) + '%', pctR < 5 ? 'PASS' : (pctR <= 10 ? 'WARN' : 'FAIL'));
       }
     }
@@ -1786,7 +1784,7 @@ table {
       if (labor > 0) {
         var ratio = parts / labor;
         var ratioStr = '$' + ratio.toFixed(2) + ' : $1';
-        // Daniel, Oct 23 2026: target 1:1 on all work order labor. Bands are bot proposed: PASS 1.00-1.50, WARN 0.90-0.99 or 1.51-2.00, FAIL under 0.90 or over 2.00. Grades the displayed value.
+        // Target 1:1 on all work order labor. Bands are bot proposed: PASS 1.00-1.50, WARN 0.90-0.99 or 1.51-2.00, FAIL under 0.90 or over 2.00. Grades the displayed value.
         ratio = Math.round(ratio * 100) / 100;
         var g;
         if (ratio >= 1.0 && ratio <= 1.5) g = 'PASS';
@@ -1798,7 +1796,7 @@ table {
     }
 
     function calcMod9() {
-      // First-Time Fill Rate (Daniel, Dec 10 2026): one number, lines filled from stock divided by lines requested. Pass 90% or more, warn 85 to 89.9%, fail below 85%.
+      // First-Time Fill Rate: one number, lines filled from stock divided by lines requested. Pass 90% or more, warn 85 to 89.9%, fail below 85%.
       // Counter and service are two views of that number, with no separate targets. Grades use the displayed (rounded) value.
       function grade(pct) { return pct >= 90 ? 'PASS' : (pct >= 85 ? 'WARN' : 'FAIL'); }
       var cf = parseFloat(document.getElementById('m9_counter_filled').value) || 0;
@@ -1832,7 +1830,7 @@ table {
         var el2 = document.getElementById('s_val_m10_sub');
         if (el1) el1.innerText = dayStr;
         if (el2) el2.innerText = dayStr;
-        // Daniel, Nov 24 2026: this is the blended average for the whole inventory. Each part's own days are judged by its movement. Blended: PASS at or under 90 days (as displayed); over 90 is WARN.
+        // This is the blended average for the whole inventory. Each part's own days are judged by its movement. Blended: PASS at or under 90 days (as displayed); over 90 is WARN.
         var statHtml = statusSpan(Math.round(days) <= 90 ? 'PASS' : 'WARN');
         var s1 = document.getElementById('s_stat_m10');
         var s2 = document.getElementById('s_stat_m10_sub');
@@ -2016,7 +2014,7 @@ table {
       }
     }
 
-    // === ASSESSMENT ENGINE WITH SANITIZED 50 QUESTIONS ===
+    // === ASSESSMENT ENGINE, 50 QUESTIONS ===
     var testQuestions = [
   {
     "id": "q01",
@@ -2087,7 +2085,7 @@ table {
     "id": "q06",
     "module": "Module 1: Financials",
     "type": "calc",
-    "question": "Your parts gross profit is $150,000 and your total expenses, fixed plus variable, are $330,000. These are example figures. What is your Parts Absorption Rate?",
+    "question": "Your parts gross profit is $150,000 and your total expenses, fixed plus variable, are $330,000. What is your Parts Absorption Rate?",
     "options": [
       "220.0%",
       "45.5%",
@@ -2815,7 +2813,7 @@ table {
   var HEDS_RELAY_MSG = {
     pending: 'Sending your answers to HEDS\u2026',
     ok: 'Your answers were sent to HEDS. HEDS will grade them and return your result.',
-    fail: 'We could not confirm that your answers reached HEDS. Use the email button below to send them, or print this page and give it to your facilitator.'
+    fail: 'We could not confirm that your answers reached HEDS. Use the email button below to send them, or print this page and give it to your HEDS instructor.'
   };
   function hedsRenderRelayStatus(state) {
     var el = document.getElementById('result_relay_status');

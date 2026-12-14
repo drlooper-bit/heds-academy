@@ -48,7 +48,7 @@
       steps: [
         { h: 'Scope the audit', t: 'You book a Discovery Call, and HEDS agrees the locations, the departments and the number of days with you.' },
         { h: 'Send your reports', t: 'You pull four standard ERP or DMS reports, and HEDS builds a baseline snapshot before arriving onsite.' },
-        { h: 'We audit onsite', t: 'Our team walks the shop floor, reviews the parts counter and the rental yard, verifies the ERP reports and interviews your managers.' },
+        { h: 'We audit onsite', t: 'Daniel walks the shop floor, reviews the parts counter and the rental yard, verifies the ERP reports and interviews your managers.' },
         { h: 'Receive your findings report', t: 'HEDS delivers the findings report within 5 business days, and the report is included with every audit.' }
       ],
       deliver: 'A findings report with dollar quantified leaks, a department by department scorecard against industry benchmarks, and a prioritized fix list ranked by dollar impact and ease of implementation.',
@@ -56,8 +56,8 @@
       price: [
         { label: 'Single Location Audit, 8 hours' },
         { label: 'Full Branch Audit, 16 hours' },
-        { label: 'Multi Branch Audit, 1 day per site' },
-        { label: 'Multi Branch Audit, 2 days per site' },
+        { label: 'Multi-Branch Audit, 1 day per site' },
+        { label: 'Multi-Branch Audit, 2 days per site' },
         { label: 'Acquisition Due Diligence, 3 days' },
         { label: 'Acquisition Due Diligence, 5 days' }
       ],
@@ -67,7 +67,7 @@
 
     training: {
       title: 'Onsite Training Course, 5 Days',
-      lead: 'Training is a supporting offer, not the first ask. Each course is five days onsite for one manager, one on one with a HEDS Qualified Instructor, built on your real data.',
+      lead: 'Training is a supporting offer. Each course is five days onsite for one manager, one on one with a HEDS Qualified Instructor, built on your real data.',
       steps: [
         { h: 'Take the assessment', t: 'Step one: the Management Readiness Score shows where to focus with each manager. Each manager sits the proctored 50 question assessment and gets a score report.' },
         { h: 'Scope the course', t: 'You book a discovery call, and HEDS recommends the right track and agrees the dates for the manager or managers who will attend.' },

@@ -3,8 +3,6 @@
   Change a target here and both the Dealer and Rental calculators change with it.
   A rule is checked in order against the result rounded to one decimal. The first rule that
   matches sets the grade. If none match, the "otherwise" grade applies.
-  A "pending" note marks a target that Daniel has not settled. The calculator follows the live
-  dashboards for any pending item.
 */
 (function (root) {
   var LAB_TXT = 'Check time coding';
@@ -22,8 +20,7 @@
     technician_recovery: { name: 'Technician Utilization', unit: '%', formula: 'Hours on work orders divided by paid payroll hours, times 100',
       text: '95% to 100%',
       rules: [{ op: 'gt', v: 100, grade: 'WARN', label: LAB_TXT }, { op: 'gte', v: 95, grade: 'PASS' }, { op: 'gt', v: 85, grade: 'WARN' }],
-      otherwise: { grade: 'FAIL', label: 'Red flag' },
-      pending: 'Above-band grading. The live dashboards warn above 100%. The settled rule says above the band passes.' },
+      otherwise: { grade: 'FAIL', label: 'Red flag' } },
     labor_utilization: { name: 'Labor Efficiency', unit: '%', formula: 'Hours invoiced on work orders divided by hours on work orders, times 100',
       text: '100% to 110%. Above 110% passes. 85% or below is a red flag.',
       rules: [{ op: 'gte', v: 100, grade: 'PASS' }, { op: 'gt', v: 85, grade: 'WARN' }],
@@ -48,22 +45,19 @@
     /* ---- Dealer: Parts ---- */
     parts_gross_margin: { name: 'Parts Gross Margin', unit: '%',
       text: '33% to 37%',
-      rules: [{ op: 'gte', v: 33, grade: 'PASS' }], otherwise: { grade: 'FAIL' },
-      pending: 'Target value. The canvas simulation says 30% to 35%. The live site says 33% to 37%.' },
+      rules: [{ op: 'gte', v: 33, grade: 'PASS' }], otherwise: { grade: 'FAIL' } },
     parts_share_of_gross_margin: { name: 'Parts Share of Dealership Gross Margin', unit: '%',
       text: '25% to 30% of total dealership gross margin, not percent of sales',
       rules: [{ op: 'gte', v: 25, grade: 'PASS' }, { op: 'gte', v: 20, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
     parts_salaries_pct_gp: { name: 'Parts Salaries as a Percent of Parts Gross Profit', unit: '%',
       text: '30% or less. The WARN band from 30% to 32% is bot proposed.',
-      rules: [{ op: 'lte', v: 30, grade: 'PASS' }, { op: 'lte', v: 32, grade: 'WARN' }], otherwise: { grade: 'FAIL' },
-      pending: 'Red line. The canvas simulation turns red above 30%. The live dashboard warns to 32% and fails above 32%.' },
+      rules: [{ op: 'lte', v: 30, grade: 'PASS' }, { op: 'lte', v: 32, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
     gross_parts_turns: { name: 'Gross Parts Turns', unit: 'turns',
       text: '3 to 4 turns a year, reported overall and by ABC class',
       rules: [{ op: 'lt', v: 3, grade: 'WARN', label: 'Too much stock' }, { op: 'gt', v: 4, grade: 'WARN', label: 'Too little stock' }], otherwise: { grade: 'PASS' } },
     stock_order_percent: { name: 'Stock Order Percent', unit: '%',
       text: '80%. The WARN band of 65% to 79% is bot proposed.',
-      rules: [{ op: 'gte', v: 80, grade: 'PASS' }, { op: 'gte', v: 65, grade: 'WARN' }], otherwise: { grade: 'FAIL' },
-      pending: 'Target value. The canvas simulation says 70% or better. The live site says 80%.' },
+      rules: [{ op: 'gte', v: 80, grade: 'PASS' }, { op: 'gte', v: 65, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
     obsolete_excess_stock: { name: 'Obsolete and Excess Stock', unit: '%',
       text: 'Under 5% of parts inventory',
       rules: [{ op: 'lt', v: 5, grade: 'PASS' }, { op: 'lte', v: 10, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
@@ -78,13 +72,11 @@
       short: '65% to 75% passes',
       text: '65% to 75% passes. WARN at 55% to 64% or above 75%, and FAIL above 85%, are bot proposed.',
       rules: [{ op: 'gt', v: 85, grade: 'FAIL' }, { op: 'gt', v: 75, grade: 'WARN', label: 'Check fleet size' }, { op: 'gte', v: 65, grade: 'PASS' }, { op: 'gte', v: 55, grade: 'WARN' }],
-      otherwise: { grade: 'FAIL' },
-      pending: 'Whether rental targets show in the calculator and library. Above-band grading warns above 75%.' },
+      otherwise: { grade: 'FAIL' } },
     dollar_utilization: { name: 'Dollar Utilization', unit: '%',
       short: '55% or more passes',
       text: '55% or more passes. The WARN band of 50% to 54% is bot proposed.',
-      rules: [{ op: 'gte', v: 55, grade: 'PASS' }, { op: 'gte', v: 50, grade: 'WARN' }], otherwise: { grade: 'FAIL' },
-      pending: 'Whether rental targets show in the calculator and library.' },
+      rules: [{ op: 'gte', v: 55, grade: 'PASS' }, { op: 'gte', v: 50, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
     maintenance_cost_oec: { name: 'Maintenance Cost as a Percent of OEC', unit: '%',
       text: '8% to 10% of OEC. Above 10% is a WARN.',
       rules: [{ op: 'lte', v: 10, grade: 'PASS' }], otherwise: { grade: 'WARN', label: 'Above 10%' } },
@@ -105,8 +97,7 @@
       rules: [{ op: 'lt', v: 0.8, grade: 'FAIL', label: 'Under supplied' }, { op: 'lt', v: 0.9, grade: 'WARN', label: 'Under supplied' }, { op: 'lte', v: 1.2, grade: 'PASS' }, { op: 'lte', v: 1.5, grade: 'WARN', label: 'Over supplied' }], otherwise: { grade: 'FAIL', label: 'Over supplied' } },
     customer_churn: { name: 'Customer Churn (quarterly)', unit: '%',
       text: 'Under 10% passes.',
-      rules: [{ op: 'lt', v: 10, grade: 'PASS' }, { op: 'lte', v: 15, grade: 'WARN' }], otherwise: { grade: 'FAIL' },
-      pending: 'Whether rental targets show in the calculator and library.' },
+      rules: [{ op: 'lt', v: 10, grade: 'PASS' }, { op: 'lte', v: 15, grade: 'WARN' }], otherwise: { grade: 'FAIL' } },
     /* ---- Rental Service ---- */
     rent_ready_turnaround: { name: 'Off Rent to Rent-Ready', unit: 'hrs',
       short: '48 hours or less passes',
@@ -192,7 +183,6 @@
   /*
     Core KPIs per section. Each department scorecard shows these (8 at most) as core.
     Every other entry is a secondary measure: it stays in the library with its definition, but it is not on the core scorecard.
-    Daniel approved 8 core KPIs per department on November 20, 2026.
   */
   var CORE = {
     service: ['technician_recovery', 'labor_utilization', 'shop_efficiency', 'effective_labor_rate', 'last_labor_to_invoice', 'service_absorption', 'first_time_fix_rate', 'service_labor_gross_margin'],

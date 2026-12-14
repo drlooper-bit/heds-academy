@@ -854,8 +854,8 @@ table {
 <!-- ================================================================= -->
 <!-- SECTION 1: TRAINING CURRICULUM -->
 <!-- ================================================================= -->
-<div id="sec_curriculum" class="section-container active">
 <p class="heds-example-note">Example: the dollar figures on this page come from a sample rental company. They are not HEDS prices or targets.</p>
+<div id="sec_curriculum" class="section-container active">
   <div class="module-dropdown">
     <button class="dropdown-toggle active" onclick="toggleDropdown()">
       <span id="dropdown-label">▼ MENU - Module 1: The Rental Manager's Commercial Mindset</span>
@@ -2079,7 +2079,7 @@ table {
 
       <div class="floor-rule">
         <div class="floor-rule-title">PRO TIP</div>
-        The plan is not a suggestion. The Rental Manager signs it, dates it, and commits to a 30-day review with their facilitator. No plan, no Management Readiness Score.
+        The plan is not a suggestion. The Rental Manager signs it, dates it, and commits to a 30-day review with their HEDS instructor. No plan, no Management Readiness Score.
 </div>
 </div>
 </div>
@@ -2089,7 +2089,6 @@ table {
 <!-- SECTION 2: INTERACTIVE OPERATING DASHBOARD -->
 <!-- ================================================================= -->
 <div id="sec_dashboard" class="section-container">
-<p class="heds-example-note">Example: the dollar figures on this page come from a sample rental company. They are not HEDS prices or targets.</p>
   <nav class="nav-tabs">
     <button class="tab-btn active" onclick="switchDashTab('dash_m1', this)">M1: Time Utilization</button>
     <button class="tab-btn" onclick="switchDashTab('dash_m2', this)">M2: Dollar Utilization</button>
@@ -2765,7 +2764,6 @@ table {
 <!-- SECTION 3: ASSESSMENT TEST -->
 <!-- ================================================================= -->
 <div id="sec_test" class="section-container">
-<p class="heds-example-note">Example: the dollar figures in these questions come from a sample rental company. They are not HEDS prices or targets.</p>
 
   <!-- Sign-in Screen -->
   <div id="test_signin" class="card">
@@ -4255,7 +4253,7 @@ function switchMainSection(secId, btnEl) {
   var HEDS_RELAY_MSG = {
     pending: 'Sending your answers to HEDS\u2026',
     ok: 'Your answers were sent to HEDS. HEDS will grade them and return your result.',
-    fail: 'We could not confirm that your answers reached HEDS. Use the email button below to send them, or print this page and give it to your facilitator.'
+    fail: 'We could not confirm that your answers reached HEDS. Use the email button below to send them, or print this page and give it to your HEDS instructor.'
   };
   function hedsRenderRelayStatus(state) {
     var el = document.getElementById('result_relay_status');
