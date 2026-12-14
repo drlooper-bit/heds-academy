@@ -243,7 +243,7 @@
     var html =
       '<section class="heds-offer" data-offer-id="' + id + '" aria-label="' + esc(o.title) + ': how it works">' +
         '<p class="ho-kicker">How it works</p>' +
-        '<h3 class="ho-title">' + esc(o.title) + '</h3>' +
+        (id === 'fleet' ? '' : '<h3 class="ho-title">' + esc(o.title) + '</h3>') +
         (o.lead ? '<p class="ho-lead">' + esc(o.lead) + '</p>' : '') +
         '<ol class="ho-steps">' + steps + '</ol>' +
         '<div class="ho-foot">' +
