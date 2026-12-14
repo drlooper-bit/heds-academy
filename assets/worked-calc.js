@@ -74,13 +74,12 @@
       sync: function (res, v) { setDash('dm1_idle_units', v.idle); setDash('dm1_total_units', v.total); }
     },
     net_contribution: {
-      kpi: 'net_contribution_per_unit', format: 'money', resultLabel: 'Net Contribution per Unit',
+      kpi: 'dollar_utilization_by_class', format: 'pct', resultLabel: 'Dollar Utilization by Class',
       inputs: [
         { id: 'rev', label: 'Annual rental revenue for the class ($)', value: 1360000 },
-        { id: 'cost', label: 'Annual ownership cost for the class ($)', value: 384000 },
-        { id: 'units', label: 'Unit count in the class', value: 8 }
+        { id: 'oec', label: 'Class OEC ($)', value: 1920000 }
       ],
-      compute: function (v) { return v.units ? (v.rev / v.units) - (v.cost / v.units) : null; }
+      compute: function (v) { return v.oec ? (v.rev / v.oec) * 100 : null; }
     },
     rack_rate: {
       format: 'money', resultLabel: 'Daily Rack Rate',
@@ -150,16 +149,16 @@
       inputs: [
         { id: 'rev', label: 'Total lifetime rental revenue ($)', value: 112000 },
         { id: 'oec', label: 'OEC ($)', value: 95000 },
-        { id: 'net', label: 'Annual net contribution ($)', value: -4200 },
+        { id: 'du', label: 'Class Dollar Utilization (%)', value: 19.8 },
         { id: 'repair', label: 'Next required major repair ($)', value: 18000 }
       ],
       results: function (v) {
         var roi = v.oec ? (v.rev / v.oec) * 100 : null;
         var decision = '';
-        if (roi != null && v.net != null) {
-          if (roi > 100 && v.net < 0) decision = 'Disposition trigger met: recommend disposition, do not invest the next major repair.';
-          else if (roi < 100 && v.net > 0) decision = 'Keep and monitor.';
-          else if (roi < 100 && v.net < 0) decision = 'Review for major overhaul vs. disposition.';
+        if (roi != null && v.du != null) {
+          if (roi > 100 && v.du < 50) decision = 'Disposition trigger met: recommend disposition, do not invest the next major repair.';
+          else if (roi < 100 && v.du >= 50) decision = 'Keep and monitor.';
+          else if (roi < 100 && v.du < 50) decision = 'Review for major overhaul vs. disposition.';
         }
         var out = [{ label: 'Cumulative Revenue to OEC', value: roi, format: 'pct' }];
         if (decision) out.push({ label: 'Decision (from the stated trigger)', text: decision });
