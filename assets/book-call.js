@@ -45,6 +45,8 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (a.closest && a.closest('[data-heds-book-bar]')) continue;
+      // Preview branch only: keep the Book a Discovery Call button in the featured Fractional Executive card.
+      if (a.classList && a.classList.contains('ff-book')) continue;
       // Keep an inline text link in a blog article body whose label is the URL itself (a cited link, not a second booking button).
       if (a.closest && a.closest('.article-body') && /^https?:\/\//.test((a.textContent || '').trim())) continue;
       var parent = a.parentNode;

@@ -907,6 +907,16 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
   .hero-top .cta-btn { width: 100%; }
 }
 
+.ff-featured { border-width: 2px; }
+.ff-featured .ff-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ff-featured .ff-cta-row .cta-secondary { margin-top: 0; }
+.ff-featured .ff-cta-row .ff-book { background: var(--accent); color: var(--bg-dark); font-weight: 700; }
+.ff-featured p .cta-secondary + .cta-secondary { margin-left: 8px; }
+/* Preview branch: keep all five home nav items visible on phones. */
+@media (max-width: 767px) {
+  .site-header-group > nav.tab-nav:not(.sub-nav) { flex-wrap: wrap !important; overflow-x: visible !important; }
+  .site-header-group > nav.tab-nav:not(.sub-nav) .tab-btn { flex: 1 1 auto !important; justify-content: center; padding-left: 4px !important; padding-right: 4px !important; font-size: 0.72rem !important; }
+}
 </style>
 <noscript>
 <style>
@@ -941,6 +951,7 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
 <nav class="tab-nav" role="tablist" aria-label="Main sections">
   <button class="tab-btn active" role="tab" aria-selected="true" data-sec="overview" onclick="showSection('overview', this)">Overview</button>
   <button class="tab-btn" role="tab" aria-selected="false" aria-expanded="false" aria-controls="sub-nav" id="services-parent" data-parent="services" onclick="showServices()">Services We Offer</button>
+  <a class="tab-btn" href="case-studies.html">Case Studies</a>
   <a class="tab-btn" href="blog/index.html">Blog</a>
   <a class="tab-btn" href="contact.html">Contact</a>
 </nav>
@@ -972,14 +983,15 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
     <p>Heavy Equipment Dealer Solutions is an operating practice built for the companies that sell, rent, and run heavy equipment. We place experienced fractional leaders into the seats that determine results—General Manager, Fleet Manager, Product Support, Sales, or senior operations—and install the standards, scorecards, and daily rhythm that turn real numbers into consistent performance. The work is grounded in multi-location product support and rental operations leadership. It serves heavy equipment dealers, including construction, agricultural, and truck dealers. It also serves rental companies, municipal and utility fleets, contractors who own their equipment, and the private equity and search-fund buyers who acquire these businesses. We quantify where margin is created or lost, lead the work on the floor when needed, and leave the organization with the discipline and accountability to hold the gains.</p>
   </div>
 
-  <p class="services-lead">You can start in two ways. The Financial and Operational Health Analysis is a remote review of one branch. A Fractional Executive seat places an experienced operating executive in the role.</p>
-
-  <div data-slide="Services in Brief" class="card" style="border-color:var(--accent);">
+  <div data-slide="Services in Brief" class="card ff-featured" style="border-color:var(--accent);">
     <h2>Fractional Executive</h2>
     <p>Senior leadership for your whole equipment business, without the full-time hire. We place an experienced operating executive in the seat that runs your dealership, rental company, or fleet.</p>
     <p>The role can be General Manager, VP of Operations, Fleet Manager, head of Product Support, or head of sales and business development. We write the operating plan, run it with your managers, and report the numbers to you every week.</p>
-    <p><a class="cta-secondary" href="#fractional" onclick="showSection('fractional'); return false;">Open the Fractional Executive tab</a></p>
+    <p class="ff-cta-row"><a class="cta-secondary ff-book" href="https://calendar.app.google/8R2rX7THVQffsytT8" target="_blank" rel="noopener">Book a Discovery Call<span class="sr-only"> (opens in a new tab)</span></a> <a class="cta-secondary" href="quote.html?topic=fractional-executive">Request a quote</a></p>
+    <p><a class="cta-secondary" href="#fractional" onclick="showSection('fractional'); return false;">Open the Fractional Executive tab</a> <a class="cta-secondary" href="case-studies.html">Case Studies</a></p>
   </div>
+
+  <p class="services-lead">You can start in two ways. The Financial and Operational Health Analysis is a remote review of one branch. A Fractional Executive seat places an experienced operating executive in the role.</p>
 
   <!-- ===== ENTRY: OPERATIONAL HEALTH ANALYSIS ===== -->
   <div class="card" style="border-color:var(--accent);">
@@ -1262,7 +1274,7 @@ a.tab-btn { text-decoration: none; display: inline-flex; align-items: center; }
 
   <div data-slide="The Seat Offer" data-offer="seats" data-offer-nocta><noscript><p>HEDS holds one named seat for an agreed term. <a class="ho-quote" href="quote.html?topic=fractional-executive">Request a quote</a>. Call (352) 724-5603 to talk about a seat.</p></noscript></div>
 
-  <p style="font-size:0.85rem;margin-top:12px;text-align:center;"><a href="#health-analysis" onclick="applyHash('#health-analysis'); return false;" style="color:var(--muted);">Financial and Operational Health Analysis</a></p>
+  <p style="font-size:0.85rem;margin-top:12px;text-align:center;"><a href="case-studies.html" style="color:var(--muted);">Case Studies</a> &nbsp;|&nbsp; <a href="#health-analysis" onclick="applyHash('#health-analysis'); return false;" style="color:var(--muted);">Financial and Operational Health Analysis</a></p>
 </div>
 
 <!-- ===== DUE DILIGENCE SECTION ===== -->
