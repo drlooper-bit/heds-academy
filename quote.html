@@ -52,6 +52,7 @@
     border-radius:var(--radius); padding:10px 12px; font:inherit; font-size:1rem;
   }
   .field textarea { min-height:120px; resize:vertical; }
+  .field input[type="date"] { color-scheme:dark; }
   .field input:focus, .field select:focus, .field textarea:focus {
     outline:2px solid var(--accent-color); outline-offset:1px;
   }
@@ -127,6 +128,14 @@
     <div class="field">
       <label for="q-phone">Phone</label>
       <input id="q-phone" name="phone" type="tel" autocomplete="tel">
+    </div>
+    <div class="field">
+      <label for="q-start">Planned start date</label>
+      <input id="q-start" name="start_date" type="date">
+    </div>
+    <div class="field">
+      <label for="q-finish">Planned finish date</label>
+      <input id="q-finish" name="finish_date" type="date">
     </div>
     <div class="field">
       <label for="q-message">Message</label>

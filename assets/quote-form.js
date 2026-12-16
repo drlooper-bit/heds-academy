@@ -132,13 +132,17 @@
     var sel = form.elements.topic;
     var label = sel.options[sel.selectedIndex].getAttribute('data-label') || sel.options[sel.selectedIndex].text;
     var msg = val(form, 'message');
+    var startDate = val(form, 'start_date'), finishDate = val(form, 'finish_date');
+    var dates = '';
+    if (startDate) dates += '\nPlanned start date: ' + startDate;
+    if (finishDate) dates += '\nPlanned finish date: ' + finishDate;
     var body = new URLSearchParams();
     body.append(F.name, name);
     body.append(F.company, val(form, 'company') || 'Not given');
     body.append(F.email, email);
     body.append(F.phone, val(form, 'phone'));
     body.append(F.need, NEED[topic] || NEED_DEFAULT);
-    body.append(F.message, 'Quote request topic: ' + label + '\nSent from: ' + window.location.pathname + '\n\n' + (msg || 'No message.'));
+    body.append(F.message, 'Quote request topic: ' + label + '\nSent from: ' + window.location.pathname + dates + '\n\n' + (msg || 'No message.'));
     var btn = $(form, '.q-submit');
     btn.disabled = true;
     btn.textContent = 'Sending';
@@ -156,6 +160,8 @@
       if (form.classList.contains('contact-form')) { form.addEventListener('submit', onContactSubmit); continue; }
       preselect(form);
       form.elements.topic.addEventListener('change', function (e) { showHelp(e.target.form); });
+      var st = form.elements.start_date, fi = form.elements.finish_date;
+      if (st && fi) st.addEventListener('change', function () { if (st.value) fi.min = st.value; else fi.removeAttribute('min'); });
       form.addEventListener('submit', onSubmit);
     }
   }
